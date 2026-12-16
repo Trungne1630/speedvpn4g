@@ -1,109 +1,211 @@
 <!DOCTYPE html>
-<html lang="vi" class="dark scroll-smooth">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SpeedVPN 4G — Data 4G Tốc Độ Cao | Liquid Glass</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        canvas: '#070b14',
-                        ink: '#F8FAFC',
-                        muted: '#CBD5E1',
-                    },
-                    animation: {
-                        'aurora-1': 'aurora1 22s infinite alternate ease-in-out',
-                        'aurora-2': 'aurora2 26s infinite alternate ease-in-out',
-                        'aurora-3': 'aurora3 24s infinite alternate ease-in-out',
-                    },
-                    keyframes: {
-                        aurora1: {
-                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '50%': { transform: 'translate(45px, -30px) scale(1.08)' },
-                            '100%': { transform: 'translate(-25px, 40px) scale(0.96)' },
-                        },
-                        aurora2: {
-                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '50%': { transform: 'translate(-50px, 35px) scale(1.12)' },
-                            '100%': { transform: 'translate(30px, -45px) scale(0.94)' },
-                        },
-                        aurora3: {
-                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '50%': { transform: 'translate(35px, 45px) scale(1.06)' },
-                            '100%': { transform: 'translate(-35px, -25px) scale(1.02)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
     <style>
-        body {
-            background-color: #070b14;
-            color: #F8FAFC;
-            overflow-x: hidden;
+        /* =====================================================================
+           1. RESET & BIẾN THIẾT KẾ CỐT LÕI (LIQUID GLASS / visionOS)
+           ===================================================================== */
+        :root {
+            --bg-canvas: #060811;
+            --text-primary: #F8FAFC;
+            --text-secondary: #CBD5E1;
+            --text-muted: #94A3B8;
+            --accent-cyan: #00F0FF;
+            --accent-sky: #38BDF8;
+            --accent-indigo: #6366F1;
+            --accent-purple: #9333EA;
+            --accent-emerald: #10B981;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
             -webkit-font-smoothing: antialiased;
         }
 
-        /* ================= NOISE OVERLAY TẠO CHIỀU SÂU KÍNH ================= */
-        .noise-overlay {
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.6;
         }
 
-        /* ================= LIQUID GLASS SYSTEM (visionOS / iOS 26) ================= */
-        
-        /* Thanh điều hướng & viên thuốc kính mờ */
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit;
+        }
+
+        input {
+            font-family: inherit;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060811;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 240, 255, 0.4);
+        }
+
+        /* =====================================================================
+           2. NỀN CỰC QUANG AURORA ORBS & NHIỄU HẠT VẬT LÝ
+           ===================================================================== */
+        .aurora-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 0%, #0d152c 0%, #060811 70%);
+        }
+
+        .aurora-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(115px);
+            opacity: 0.42;
+            will-change: transform;
+        }
+
+        .orb-1 {
+            width: 520px;
+            height: 520px;
+            background: #00F0FF;
+            top: -140px;
+            left: -100px;
+            animation: floatOrb1 22s infinite alternate ease-in-out;
+        }
+
+        .orb-2 {
+            width: 580px;
+            height: 580px;
+            background: #4F46E5;
+            top: 15%;
+            right: -150px;
+            animation: floatOrb2 26s infinite alternate ease-in-out;
+        }
+
+        .orb-3 {
+            width: 500px;
+            height: 500px;
+            background: #9333EA;
+            bottom: 5%;
+            left: 10%;
+            animation: floatOrb3 24s infinite alternate ease-in-out;
+        }
+
+        .orb-4 {
+            width: 440px;
+            height: 440px;
+            background: #10B981;
+            bottom: -120px;
+            right: 12%;
+            opacity: 0.28;
+            animation: floatOrb1 28s infinite alternate-reverse ease-in-out;
+        }
+
+        @keyframes floatOrb1 {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(55px, 35px) scale(1.08); }
+            100% { transform: translate(-30px, 60px) scale(0.95); }
+        }
+
+        @keyframes floatOrb2 {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-60px, 45px) scale(1.1); }
+            100% { transform: translate(35px, -40px) scale(0.94); }
+        }
+
+        @keyframes floatOrb3 {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(45px, -45px) scale(1.06); }
+            100% { transform: translate(-40px, 25px) scale(0.98); }
+        }
+
+        .noise-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* =====================================================================
+           3. HỆ VẬT LIỆU KÍNH LỎNG (LIQUID GLASS SYSTEM)
+           ===================================================================== */
+        .container {
+            width: 100%;
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Thanh điều hướng dạng viên thuốc nổi */
         .liquid-pill {
-            background: rgba(15, 23, 42, 0.55);
-            backdrop-filter: blur(24px) saturate(180%);
-            -webkit-backdrop-filter: blur(24px) saturate(180%);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            box-shadow: 
-                0 14px 36px -10px rgba(0, 0, 0, 0.65),
-                inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
-                inset 1px 0 0 0 rgba(255, 255, 255, 0.12);
+            background: rgba(13, 20, 38, 0.62);
+            backdrop-filter: blur(26px) saturate(185%);
+            -webkit-backdrop-filter: blur(26px) saturate(185%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow:
+                0 16px 40px -10px rgba(0, 0, 0, 0.72),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
+                inset 1px 0 0 0 rgba(255, 255, 255, 0.14);
         }
 
-        /* Thẻ Kính Lỏng chuẩn xác với viền gradient phản xạ ánh sáng 1px */
+        /* Thẻ kính lỏng đa tầng với phản xạ ánh sáng theo tọa độ chuột */
         .liquid-card {
             position: relative;
             background: linear-gradient(
                 145deg,
-                rgba(255, 255, 255, 0.075) 0%,
-                rgba(255, 255, 255, 0.035) 55%,
+                rgba(255, 255, 255, 0.08) 0%,
+                rgba(255, 255, 255, 0.03) 55%,
                 rgba(255, 255, 255, 0.055) 100%
             );
             backdrop-filter: blur(24px) saturate(180%);
             -webkit-backdrop-filter: blur(24px) saturate(180%);
             border-radius: 26px;
-            box-shadow: 
-                0 20px 44px -14px rgba(0, 0, 0, 0.65),
-                0 4px 16px -4px rgba(0, 0, 0, 0.35),
-                inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
-                inset 1px 0 0 0 rgba(255, 255, 255, 0.18);
+            box-shadow:
+                0 22px 48px -14px rgba(0, 0, 0, 0.7),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
+                inset 1px 0 0 0 rgba(255, 255, 255, 0.16);
             transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
             overflow: hidden;
         }
 
-        /* Viền phản xạ ánh sáng 1px gradient (trên/trái sáng, dưới/phải mờ) */
+        /* Viền sáng Rim Light 1px */
         .liquid-card::after {
             content: "";
             position: absolute;
@@ -112,8 +214,8 @@
             padding: 1px;
             background: linear-gradient(
                 135deg,
-                rgba(255, 255, 255, 0.38) 0%,
-                rgba(255, 255, 255, 0.12) 45%,
+                rgba(255, 255, 255, 0.42) 0%,
+                rgba(255, 255, 255, 0.12) 48%,
                 rgba(255, 255, 255, 0.04) 100%
             );
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -123,18 +225,18 @@
             z-index: 2;
         }
 
-        /* Hiệu ứng ánh sáng lướt theo con trỏ chuột (Specular Hover) */
+        /* Đốm sáng lướt theo con trỏ chuột */
         .liquid-card::before {
             content: "";
             position: absolute;
             inset: 0;
             background: radial-gradient(
-                480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                rgba(255, 255, 255, 0.11),
-                transparent 45%
+                460px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(255, 255, 255, 0.13),
+                transparent 46%
             );
             opacity: 0;
-            transition: opacity 0.35s ease;
+            transition: opacity 0.3s ease;
             pointer-events: none;
             z-index: 1;
         }
@@ -145,10 +247,10 @@
 
         .liquid-card:hover {
             transform: translateY(-4px);
-            box-shadow: 
-                0 26px 54px -14px rgba(0, 0, 0, 0.75),
-                0 0 28px -6px rgba(56, 189, 248, 0.18),
-                inset 0 1px 0 0 rgba(255, 255, 255, 0.45);
+            box-shadow:
+                0 28px 56px -14px rgba(0, 0, 0, 0.8),
+                0 0 32px -6px rgba(0, 240, 255, 0.18),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.48);
         }
 
         .liquid-card > * {
@@ -156,715 +258,1672 @@
             z-index: 3;
         }
 
-        /* Gói Phổ Biến Nhất: Viền sáng nổi bật tinh tế */
+        /* Gói cước nổi bật (49.000đ) */
         .liquid-featured {
             background: linear-gradient(
                 145deg,
-                rgba(56, 189, 248, 0.13) 0%,
-                rgba(99, 102, 241, 0.08) 55%,
-                rgba(168, 85, 247, 0.10) 100%
+                rgba(0, 240, 255, 0.14) 0%,
+                rgba(99, 102, 241, 0.09) 55%,
+                rgba(147, 51, 234, 0.11) 100%
             );
-            box-shadow: 
-                0 24px 52px -12px rgba(56, 189, 248, 0.25),
-                inset 0 1px 0 0 rgba(255, 255, 255, 0.5),
-                inset 1px 0 0 0 rgba(186, 230, 253, 0.35);
+            box-shadow:
+                0 26px 54px -12px rgba(0, 240, 255, 0.24),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.55),
+                inset 1px 0 0 0 rgba(0, 240, 255, 0.35);
         }
 
         .liquid-featured::after {
             background: linear-gradient(
                 135deg,
-                rgba(125, 211, 252, 0.75) 0%,
-                rgba(167, 139, 250, 0.45) 50%,
-                rgba(56, 189, 248, 0.25) 100%
+                rgba(0, 240, 255, 0.85) 0%,
+                rgba(129, 140, 248, 0.5) 50%,
+                rgba(0, 240, 255, 0.25) 100%
             );
         }
 
-        /* Hốc kính lõm bên trong (Recessed Glass Well) */
+        /* Hốc kính lõm bên trong */
         .liquid-well {
-            background: rgba(7, 11, 20, 0.52);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 
-                inset 0 2px 5px rgba(0, 0, 0, 0.45),
+            background: rgba(6, 8, 17, 0.58);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow:
+                inset 0 2px 6px rgba(0, 0, 0, 0.5),
                 0 1px 0 rgba(255, 255, 255, 0.08);
         }
 
-        /* Nút bấm chính (Sáng rõ, tương phản cao) */
-        .btn-liquid-primary {
-            background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
-            border: 1px solid rgba(255, 255, 255, 0.38);
-            box-shadow: 
-                0 10px 24px -6px rgba(56, 189, 248, 0.45),
-                inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        /* Nút bấm chính & phụ */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #00F0FF 0%, #4F46E5 100%);
             color: #ffffff;
-            transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+            font-weight: 700;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.42);
+            box-shadow:
+                0 10px 26px -6px rgba(0, 240, 255, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
         }
 
-        .btn-liquid-primary:hover {
-            transform: translateY(-1.5px);
-            box-shadow: 
-                0 14px 30px -6px rgba(99, 102, 241, 0.58),
-                inset 0 1px 0 rgba(255, 255, 255, 0.75);
-            filter: brightness(1.06);
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.07);
+            box-shadow:
+                0 16px 32px -6px rgba(79, 70, 229, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
         }
 
-        .btn-liquid-primary:active {
+        .btn-primary:active {
             transform: scale(0.98);
         }
 
-        /* Nút bấm kính phụ */
-        .btn-liquid-glass {
-            background: rgba(255, 255, 255, 0.07);
+        .btn-glass {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.075);
+            color: var(--text-primary);
+            font-weight: 600;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            transition: all 0.25s ease;
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.34);
+            transform: translateY(-2px);
+        }
+
+        /* =====================================================================
+           4. THANH ĐIỀU HƯỚNG VIÊN THUỐC & MENU ≡ DUY NHẤT
+           ===================================================================== */
+        .navbar-wrapper {
+            position: sticky;
+            top: 16px;
+            z-index: 50;
+            padding: 0 16px;
+        }
+
+        .navbar-inner {
+            max-width: 1160px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .navbar-bar {
+            height: 64px;
+            border-radius: 999px;
+            padding: 0 18px 0 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.25), rgba(79, 70, 229, 0.45), rgba(147, 51, 234, 0.4));
+            border: 1px solid rgba(255, 255, 255, 0.38);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.32);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-cyan);
+            transition: transform 0.25s ease;
+        }
+
+        .brand-logo:hover .brand-icon {
+            transform: scale(1.06);
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            color: #fff;
+        }
+
+        .brand-title span {
+            color: var(--accent-cyan);
+        }
+
+        .brand-sub {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 0.18em;
+            color: rgba(255, 255, 255, 0.52);
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .menu-trigger {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 22px;
+            line-height: 1;
+            transition: all 0.25s ease;
+        }
+
+        .menu-trigger:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(0, 240, 255, 0.55);
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
+        }
+
+        /* Dropdown Kính Mờ */
+        .menu-dropdown {
+            position: absolute;
+            right: 0;
+            top: 74px;
+            width: 310px;
+            max-width: calc(100vw - 32px);
+            background: rgba(12, 18, 34, 0.86);
+            backdrop-filter: blur(32px) saturate(195%);
+            -webkit-backdrop-filter: blur(32px) saturate(195%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 26px;
+            padding: 14px;
+            box-shadow:
+                0 30px 70px -15px rgba(0, 0, 0, 0.88),
+                inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px) scale(0.96);
+            transform-origin: top right;
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 60;
+        }
+
+        .menu-dropdown.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .dropdown-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 14px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: background 0.2s ease, transform 0.2s ease;
+            margin-bottom: 4px;
+        }
+
+        .dropdown-link:hover {
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        .dropdown-link-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dropdown-badge-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.12);
+            margin: 10px 0 12px;
+        }
+
+        /* =====================================================================
+           5. HERO SECTION & LIVE NETWORK TELEMETRY CARD
+           ===================================================================== */
+        .hero-section {
+            padding: 56px 0 64px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 44px;
+            align-items: center;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 12px;
+            font-weight: 600;
+            color: #7DD3FC;
+            margin-bottom: 22px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10B981;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulseGreen 2s infinite;
+        }
+
+        @keyframes pulseGreen {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .hero-title {
+            font-size: clamp(34px, 4.5vw, 52px);
+            font-weight: 800;
+            line-height: 1.14;
+            letter-spacing: -0.025em;
+            margin-bottom: 18px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #00F0FF 0%, #A5F3FC 45%, #818CF8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 26px;
+            max-width: 530px;
+        }
+
+        .carrier-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .carrier-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .dot-carrier {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .hero-actions .btn-primary,
+        .hero-actions .btn-glass {
+            padding: 14px 28px;
+            font-size: 15px;
+        }
+
+        /* Live Telemetry Card */
+        .telemetry-card {
+            padding: 26px;
+        }
+
+        .telemetry-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 18px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            gap: 12px;
+        }
+
+        .telemetry-title-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .telemetry-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            background: rgba(0, 240, 255, 0.14);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Công tắc Bật/Tắt VPN trực tiếp */
+        .vpn-toggle-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .vpn-status-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #6EE7B7;
+            transition: all 0.25s ease;
+        }
+
+        .vpn-status-label.off {
+            background: rgba(244, 63, 94, 0.16);
+            border-color: rgba(244, 63, 94, 0.35);
+            color: #FDA4AF;
+        }
+
+        .ios-switch {
+            width: 50px;
+            height: 28px;
+            border-radius: 999px;
+            background: #10B981;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            position: relative;
+            transition: background 0.28s ease;
+            flex-shrink: 0;
+        }
+
+        .ios-switch::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 24px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+            transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .ios-switch.off {
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .ios-switch.off::after {
+            left: 2px;
+        }
+
+        /* 3 chỉ số tốc độ */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .metric-box {
+            border-radius: 18px;
+            padding: 14px;
+        }
+
+        .metric-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 4px;
+        }
+
+        .metric-value {
+            font-family: var(--font-mono);
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .metric-unit {
+            font-size: 11px;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        /* Biểu đồ sóng trực quan */
+        .wave-panel {
+            border-radius: 18px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+        }
+
+        .wave-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-family: var(--font-mono);
+        }
+
+        /* Chọn cụm máy chủ */
+        .server-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .server-item {
+            padding: 11px 13px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .server-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .server-item.active {
+            background: rgba(0, 240, 255, 0.14);
+            border-color: rgba(0, 240, 255, 0.45);
+        }
+
+        .server-info {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .server-code {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 6px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        /* =====================================================================
+           6. SECTIONS: BENTO FEATURES, BẢNG GIÁ, HƯỚNG DẪN, FAQ, FOOTER
+           ===================================================================== */
+        .section-block {
+            padding: 64px 0;
+        }
+
+        .section-head {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 44px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--accent-cyan);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(26px, 3.4vw, 38px);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+
+        .section-sub {
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        /* Bento Grid 4 tính năng */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .bento-card {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .bento-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bento-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .bento-card p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        /* Bảng giá 4 gói cước */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            align-items: stretch;
+        }
+
+        .plan-card {
+            padding: 26px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .plan-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .plan-tag {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--text-secondary);
+        }
+
+        .plan-tag.featured {
+            background: rgba(0, 240, 255, 0.2);
+            border-color: rgba(0, 240, 255, 0.45);
+            color: #A5F3FC;
+        }
+
+        .plan-name {
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .plan-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            min-height: 40px;
+        }
+
+        .plan-price-wrap {
+            padding-bottom: 18px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .plan-price {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .plan-period {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .plan-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 26px;
+            font-size: 13.5px;
+            color: var(--text-secondary);
+        }
+
+        .plan-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+        }
+
+        .plan-features svg {
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .plan-btn {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 14px;
+        }
+
+        /* Segmented Control Hướng dẫn cài đặt */
+        .segmented-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 36px;
+        }
+
+        .segmented-control {
+            display: inline-flex;
+            padding: 5px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.065);
             border: 1px solid rgba(255, 255, 255, 0.16);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-            color: #F8FAFC;
-            transition: all 0.24s ease;
+            backdrop-filter: blur(20px);
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px;
         }
 
-        .btn-liquid-glass:hover {
-            background: rgba(255, 255, 255, 0.13);
-            border-color: rgba(255, 255, 255, 0.3);
-            transform: translateY(-1.5px);
+        .seg-btn {
+            padding: 9px 20px;
+            border-radius: 999px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.22s ease;
         }
 
-        /* Modal Kính Lỏng visionOS */
-        .liquid-modal {
-            background: rgba(13, 19, 36, 0.86);
+        .seg-btn:hover {
+            color: #fff;
+        }
+
+        .seg-btn.active {
+            background: #ffffff;
+            color: #060811;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .step-card {
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .step-num {
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .step-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .step-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .step-footer {
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* FAQ Accordion */
+        .faq-list {
+            max-width: 780px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .faq-item {
+            border-radius: 22px;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            text-align: left;
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .faq-chevron {
+            transition: transform 0.28s ease;
+            color: var(--accent-cyan);
+            flex-shrink: 0;
+        }
+
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 24px 20px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 14px;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        /* Footer */
+        .footer-wrap {
+            padding: 20px 16px 36px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-bar {
+            max-width: 1160px;
+            margin: 0 auto;
+            border-radius: 26px;
+            padding: 24px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* =====================================================================
+           7. MODALS (THANH TOÁN QR + CẤP LINK & ĐĂNG NHẬP/ĐĂNG KÝ) + TOAST
+           ===================================================================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(3, 5, 12, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 500px;
+            max-height: 92vh;
+            overflow-y: auto;
+            border-radius: 28px;
+            padding: 28px;
+            position: relative;
+            background: rgba(13, 19, 36, 0.9);
             backdrop-filter: blur(32px) saturate(190%);
             -webkit-backdrop-filter: blur(32px) saturate(190%);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            box-shadow: 
-                0 32px 80px -16px rgba(0, 0, 0, 0.85),
-                inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow:
+                0 34px 80px -16px rgba(0, 0, 0, 0.9),
+                inset 0 1px 0 rgba(255, 255, 255, 0.36);
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 7px;
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
         }
-        ::-webkit-scrollbar-track {
-    <!-- ================= 2. FLOATING PILL NAVBAR ================= -->
-    <header class="sticky top-4 z-40 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-6xl mx-auto relative">
-            <div class="liquid-glass rounded-full px-4 sm:px-6 h-16 flex items-center justify-between">
-                <!-- Logo SpeedVPN 4G -->
-                <a href="#" class="flex items-center gap-3 group">
-                    <div class="relative w-10 h-10 rounded-full bg-gradient-to-br from-[#00F0FF]/30 via-[#4F46E5]/40 to-[#9333EA]/40 border border-white/40 flex items-center justify-center shadow-[0_0_20px_rgba(0,240,255,0.3)] group-hover:scale-105 transition-transform">
-                        <i data-lucide="shield-zap" class="w-5 h-5 text-[#00F0FF]"></i>
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-bottom: 7px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 14px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-input:focus {
+            border-color: var(--accent-cyan);
+        }
+
+        .choice-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .choice-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .choice-btn {
+            padding: 10px 12px;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: all 0.2s ease;
+        }
+
+        .choice-btn.active {
+            background: rgba(0, 240, 255, 0.18);
+            border-color: var(--accent-cyan);
+            color: #fff;
+        }
+
+        .qr-panel {
+            border-radius: 18px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .qr-box {
+            width: 112px;
+            height: 112px;
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 8px;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .qr-badge {
+            position: absolute;
+            bottom: -7px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0284C7;
+            color: #fff;
+            font-size: 9px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .sub-link-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        /* Toast notification */
+        .toast-container {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .toast-item {
+            pointer-events: auto;
+            background: rgba(13, 19, 36, 0.94);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 16px;
+            font-size: 13.5px;
+            font-weight: 600;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideToast 0.28s ease;
+        }
+
+        @keyframes slideToast {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =====================================================================
+           8. RESPONSIVE BREAKPOINTS (MOBILE, TABLET, DESKTOP)
+           ===================================================================== */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+            .bento-grid,
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-section {
+                padding: 36px 0 44px;
+            }
+            .bento-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            .metrics-grid {
+                gap: 8px;
+            }
+            .metric-value {
+                font-size: 17px;
+            }
+            .server-grid {
+                grid-template-columns: 1fr;
+            }
+            .qr-panel {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-bar {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= 1. NỀN AURORA ORBS + NHIỄU HẠT ================= -->
+    <div class="aurora-backdrop" aria-hidden="true">
+        <div class="aurora-orb orb-1"></div>
+        <div class="aurora-orb orb-2"></div>
+        <div class="aurora-orb orb-3"></div>
+        <div class="aurora-orb orb-4"></div>
+    </div>
+    <div class="noise-layer" aria-hidden="true"></div>
+
+    <!-- Container thông báo Toast -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- ================= 2. FLOATING PILL NAVBAR (CHỈ LOGO + NÚT ≡) ================= -->
+    <header class="navbar-wrapper">
+        <div class="navbar-inner">
+            <div class="liquid-pill navbar-bar">
+                <!-- Logo trái -->
+                <a href="#" class="brand-logo">
+                    <div class="brand-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M13 7l-3 5h4l-2 5"/>
+                        </svg>
                     </div>
-                    <div class="flex flex-col">
-                        <span class="font-extrabold text-lg tracking-tight text-white leading-none">
-                            SpeedVPN <span class="text-[#00F0FF]">4G</span>
-                        </span>
-                        <span class="text-[10px] font-mono text-white/55 tracking-widest uppercase mt-0.5">Liquid Core</span>
+                    <div>
+                        <div class="brand-title">SpeedVPN <span>4G</span></div>
+                        <div class="brand-sub">Liquid Core</div>
                     </div>
                 </a>
 
-                <!-- Unified Hamburger Menu Button (≡) cho mọi kích thước màn hình -->
-                <button id="unified-menu-btn" onclick="toggleUnifiedMenu(event)" aria-label="Mở menu điều hướng" aria-expanded="false" class="liquid-btn-glass w-11 h-11 rounded-full flex items-center justify-center text-white hover:border-[#00F0FF]/50 transition-all cursor-pointer">
-                    <span id="icon-hamburger" class="flex items-center justify-center transition-transform duration-300">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-                            <line x1="4" y1="6" x2="20" y2="6"></line>
-                            <line x1="4" y1="12" x2="20" y2="12"></line>
-                            <line x1="4" y1="18" x2="20" y2="18"></line>
-                        </svg>
-                    </span>
-                    <span id="icon-close" class="hidden items-center justify-center transition-transform duration-300">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-                            <line x1="6" y1="6" x2="18" y2="18"></line>
-                            <line x1="18" y1="6" x2="6" y2="18"></line>
-                        </svg>
-                    </span>
+                <!-- Nút menu ≡ duy nhất góc phải cho mọi kích thước màn hình -->
+                <button type="button" id="menu-toggle-btn" class="menu-trigger" aria-label="Mở menu điều hướng" aria-expanded="false" onclick="toggleMenu(event)">
+                    <span id="menu-icon-symbol">≡</span>
                 </button>
             </div>
 
-            <!-- Unified Liquid Glass Dropdown Drawer (Hiển thị trên cả Desktop & Mobile) -->
-            <div id="unified-menu-drawer" class="hidden absolute right-0 mt-3 w-full sm:w-80 liquid-modal rounded-[28px] p-4 space-y-1.5 z-50 transition-all duration-300 opacity-0 -translate-y-2 scale-95 origin-top-right">
-                <a href="#features" onclick="closeUnifiedMenu()" class="flex items-center justify-between px-4 py-3 rounded-2xl text-white/90 hover:text-white hover:bg-white/10 font-medium text-sm transition group">
-                    <span class="flex items-center gap-3">
-                        <span class="w-8 h-8 rounded-xl bg-[#00F0FF]/15 border border-[#00F0FF]/30 flex items-center justify-center text-[#00F0FF]">
-                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <!-- Menu Dropdown Kính Mờ -->
+            <nav id="nav-dropdown" class="menu-dropdown" aria-label="Menu chính">
+                <a href="#features" class="dropdown-link" onclick="closeMenu()">
+                    <span class="dropdown-link-left">
+                        <span class="dropdown-badge-icon" style="background: rgba(0,240,255,0.14); border: 1px solid rgba(0,240,255,0.3); color: #00F0FF;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                         </span>
                         <span>Tính năng</span>
                     </span>
-                    <i data-lucide="chevron-right" class="w-4 h-4 text-white/40 group-hover:text-[#00F0FF] group-hover:translate-x-0.5 transition-all"></i>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
                 </a>
 
-                <a href="#pricing" onclick="closeUnifiedMenu()" class="flex items-center justify-between px-4 py-3 rounded-2xl text-white/90 hover:text-white hover:bg-white/10 font-medium text-sm transition group">
-                    <span class="flex items-center gap-3">
-                        <span class="w-8 h-8 rounded-xl bg-[#818CF8]/15 border border-[#818CF8]/30 flex items-center justify-center text-[#818CF8]">
-                            <i data-lucide="layers" class="w-4 h-4"></i>
+                <a href="#pricing" class="dropdown-link" onclick="closeMenu()">
+                    <span class="dropdown-link-left">
+                        <span class="dropdown-badge-icon" style="background: rgba(99,102,241,0.18); border: 1px solid rgba(99,102,241,0.35); color: #A5B4FC;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
                         </span>
                         <span>Bảng giá</span>
                     </span>
-                    <i data-lucide="chevron-right" class="w-4 h-4 text-white/40 group-hover:text-[#00F0FF] group-hover:translate-x-0.5 transition-all"></i>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
                 </a>
 
-                <a href="#guide" onclick="closeUnifiedMenu()" class="flex items-center justify-between px-4 py-3 rounded-2xl text-white/90 hover:text-white hover:bg-white/10 font-medium text-sm transition group">
-                    <span class="flex items-center gap-3">
-                        <span class="w-8 h-8 rounded-xl bg-[#9333EA]/20 border border-[#9333EA]/35 flex items-center justify-center text-purple-300">
-                            <i data-lucide="smartphone" class="w-4 h-4"></i>
+                <a href="#guide" class="dropdown-link" onclick="closeMenu()">
+                    <span class="dropdown-link-left">
+                        <span class="dropdown-badge-icon" style="background: rgba(147,51,234,0.2); border: 1px solid rgba(147,51,234,0.38); color: #D8B4FE;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
                         </span>
                         <span>Cài đặt</span>
                     </span>
-                    <i data-lucide="chevron-right" class="w-4 h-4 text-white/40 group-hover:text-[#00F0FF] group-hover:translate-x-0.5 transition-all"></i>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
                 </a>
 
-                <a href="#faq" onclick="closeUnifiedMenu()" class="flex items-center justify-between px-4 py-3 rounded-2xl text-white/90 hover:text-white hover:bg-white/10 font-medium text-sm transition group">
-                    <span class="flex items-center gap-3">
-                        <span class="w-8 h-8 rounded-xl bg-[#10B981]/15 border border-[#10B981]/30 flex items-center justify-center text-[#10B981]">
-                            <i data-lucide="help-circle" class="w-4 h-4"></i>
+                <a href="#faq" class="dropdown-link" onclick="closeMenu()">
+                    <span class="dropdown-link-left">
+                        <span class="dropdown-badge-icon" style="background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.34); color: #6EE7B7;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                         </span>
                         <span>Hỏi đáp</span>
                     </span>
-                    <i data-lucide="chevron-right" class="w-4 h-4 text-white/40 group-hover:text-[#00F0FF] group-hover:translate-x-0.5 transition-all"></i>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
                 </a>
 
-                <!-- Divider & Tài khoản / Đăng nhập -->
-                <div class="pt-3 mt-2 border-t border-white/12">
-                    <button onclick="closeUnifiedMenu(); openAuthModal('login')" class="liquid-btn-primary w-full py-3.5 px-4 rounded-full text-sm flex items-center justify-center gap-2">
-                        <i data-lucide="user-circle" class="w-4 h-4"></i>
-                        <span>Tài khoản / Đăng nhập</span>
-                    </button>
-                </div>
-            </div>
+                <div class="dropdown-divider"></div>
+
+                <button type="button" class="btn-primary" style="width: 100%; padding: 12px 16px; font-size: 13.5px;" onclick="closeMenu(); openAuthModal('login')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span>Tài khoản / Đăng nhập</span>
+                </button>
+            </nav>
         </div>
     </header>
 
-    <main class="flex-grow relative z-10">
-        <!-- ================= 2. HERO SECTION (2 CỘT CÂN ĐỐI) ================= -->
-        <section id="home" class="pt-12 pb-16 lg:pt-20 lg:pb-24">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                    
-                    <!-- Cột Trái: Thông điệp chính & CTA -->
-                    <div class="lg:col-span-6 text-center lg:text-left">
-                        <!-- Badge trạng thái máy chủ trực tuyến -->
-                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 backdrop-blur-md text-xs font-medium text-sky-300 mb-6">
-                            <span class="relative flex h-2 w-2">
-                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-                            </span>
-                            <span>Máy chủ trực tuyến 99.98% • VLESS & Trojan Reality</span>
+    <main>
+        <!-- ================= 3. HERO SECTION 2 CỘT + TELEMETRY ================= -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-grid">
+                    <!-- Cột trái -->
+                    <div>
+                        <div class="status-pill">
+                            <span class="pulse-dot"></span>
+                            <span>Hạ tầng 10Gbps • VLESS &amp; Trojan Reality TLS 1.3</span>
                         </div>
 
-                        <h1 class="font-display text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.14] text-ink mb-5">
-                            Data 4G Tốc Độ Cao <br class="hidden sm:inline">
-                            <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-300 via-cyan-200 to-indigo-300">
-                                Không Giới Hạn
-                            </span>
+                        <h1 class="hero-title">
+                            Data 4G Tốc Độ Cao <br>
+                            <span class="gradient-text">Không Giới Hạn Băng Thông</span>
                         </h1>
 
-                        <p class="text-base sm:text-[17px] text-muted leading-relaxed mb-7 max-w-xl mx-auto lg:mx-0">
-                            Mở khóa toàn bộ băng thông 4G/5G cho thuê bao <strong class="text-ink font-semibold">Viettel, VinaPhone, MobiFone</strong>. Độ trễ siêu thấp chỉ từ 18ms, xem video 4K mượt mà và bảo mật tuyệt đối.
+                        <p class="hero-desc">
+                            Mở khóa tối đa tốc độ 4G/5G cho thuê bao <strong>Viettel, VinaPhone, MobiFone</strong>. Độ trễ siêu thấp chỉ 18ms, chiến game mượt mà và xem video 4K không giật lag.
                         </p>
 
-                        <!-- Nhà mạng hỗ trợ -->
-                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-8">
-                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-xs font-medium text-ink">
-                                <span class="w-2 h-2 rounded-full bg-rose-400"></span> Viettel 4G/5G
-                            </span>
-                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-xs font-medium text-ink">
-                                <span class="w-2 h-2 rounded-full bg-sky-400"></span> VinaPhone
-                            </span>
-                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-xs font-medium text-ink">
-                                <span class="w-2 h-2 rounded-full bg-amber-400"></span> MobiFone
-                            </span>
+                        <div class="carrier-tags">
+                            <span class="carrier-tag"><span class="dot-carrier" style="background:#FB7185;"></span> Viettel 4G/5G</span>
+                            <span class="carrier-tag"><span class="dot-carrier" style="background:#38BDF8;"></span> VinaPhone</span>
+                            <span class="carrier-tag"><span class="dot-carrier" style="background:#FBBF24;"></span> MobiFone</span>
                         </div>
 
-                        <!-- 2 Nút CTA -->
-                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
-                            <a href="#pricing" class="btn-liquid-primary w-full sm:w-auto px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-bolt"></i> Chọn gói ngay
+                        <div class="hero-actions">
+                            <a href="#pricing" class="btn-primary">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                <span>Đăng ký gói ngay</span>
                             </a>
-                            <a href="#guide" class="btn-liquid-glass w-full sm:w-auto px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base flex items-center justify-center gap-2">
-                                <i class="fa-regular fa-circle-play text-sky-300"></i> Xem hướng dẫn
+                            <a href="#guide" class="btn-glass">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                                <span>Hướng dẫn cài đặt</span>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Cột Phải: Widget Mô phỏng kết nối 4G VPN tương tác -->
-                    <div class="lg:col-span-6">
-                        <div class="liquid-card p-6 sm:p-7">
-                            <!-- Header Widget -->
-                            <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
-                                <div class="flex items-center gap-2.5">
-                                    <div class="w-8 h-8 rounded-xl bg-sky-400/15 border border-sky-400/30 flex items-center justify-center text-sky-300">
-                                        <i class="fa-solid fa-shield-halved text-sm"></i>
-                                    </div>
-                                    <div>
-                                        <div class="text-sm font-semibold text-ink">Trạng thái kết nối 4G</div>
-                                        <div id="widget-protocol" class="text-[11px] font-mono text-sky-300">VLESS / Trojan Reality • TLS 1.3</div>
-                                    </div>
+                    <!-- Cột phải: Thẻ Live Network Telemetry tương tác -->
+                    <div class="liquid-card telemetry-card">
+                        <div class="telemetry-header">
+                            <div class="telemetry-title-group">
+                                <div class="telemetry-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
                                 </div>
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 text-xs font-mono font-medium">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Đã mã hóa
+                                <div>
+                                    <div style="font-size:14px; font-weight:700;">Live Network Telemetry</div>
+                                    <div id="telemetry-sub" style="font-family:var(--font-mono); font-size:11px; color:#00F0FF;">VLESS Reality • Tunnel Active</div>
+                                </div>
+                            </div>
+
+                            <!-- Công tắc Bật/Tắt VPN -->
+                            <div class="vpn-toggle-wrap">
+                                <span id="vpn-state-badge" class="vpn-status-label">CONNECTED</span>
+                                <button type="button" id="vpn-power-switch" class="ios-switch" aria-label="Bật hoặc tắt mô phỏng VPN" onclick="toggleVpnSimulation()"></button>
+                            </div>
+                        </div>
+
+                        <!-- 3 thông số Download / Upload / Ping -->
+                        <div class="metrics-grid">
+                            <div class="liquid-well metric-box">
+                                <div class="metric-label">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                                    Download
+                                </div>
+                                <div class="metric-value"><span id="val-download">385.4</span> <span class="metric-unit">Mbps</span></div>
+                            </div>
+                            <div class="liquid-well metric-box">
+                                <div class="metric-label">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#818CF8" stroke-width="2.5"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                                    Upload
+                                </div>
+                                <div class="metric-value"><span id="val-upload">142.8</span> <span class="metric-unit">Mbps</span></div>
+                            </div>
+                            <div class="liquid-well metric-box">
+                                <div class="metric-label">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                                    Ping
+                                </div>
+                                <div class="metric-value" style="color:#6EE7B7;"><span id="val-ping">18</span> <span class="metric-unit">ms</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Sóng lưu lượng trực quan -->
+                        <div class="liquid-well wave-panel">
+                            <div class="wave-header">
+                                <span>THROUGHPUT MONITOR</span>
+                                <span id="active-node-name" style="color:#00F0FF;">VN - Hà Nội IPLC</span>
+                            </div>
+                            <svg id="throughput-wave" viewBox="0 0 360 46" width="100%" height="46" preserveAspectRatio="none">
+                                <defs>
+                                    <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#00F0FF"/>
+                                        <stop offset="50%" stop-color="#6366F1"/>
+                                        <stop offset="100%" stop-color="#10B981"/>
+                                    </linearGradient>
+                                </defs>
+                                <path id="wave-path" d="M0,32 Q30,12 60,26 T120,18 T180,28 T240,10 T300,22 T360,14" fill="none" stroke="url(#waveGrad)" stroke-width="2.8" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <!-- 4 cụm máy chủ chọn nhanh -->
+                        <div class="server-grid">
+                            <button type="button" class="server-item active" onclick="selectServer(this, 'VN - Hà Nội IPLC', '385.4', '142.8', '18')">
+                                <span class="server-info">
+                                    <span class="server-code">VN</span>
+                                    <span>
+                                        <strong style="display:block; font-size:12.5px;">Việt Nam IPLC</strong>
+                                        <small style="font-size:11px; color:var(--text-muted);">Gaming &amp; TikTok</small>
+                                    </span>
                                 </span>
-                            </div>
+                                <span style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:#6EE7B7;">18ms</span>
+                            </button>
 
-                            <!-- 3 Chỉ số: Download, Upload, Ping -->
-                            <div class="grid grid-cols-3 gap-3 mb-5">
-                                <div class="liquid-well rounded-2xl p-3.5">
-                                    <div class="text-[11px] text-muted mb-1 flex items-center gap-1">
-                                        <i class="fa-solid fa-arrow-down text-sky-400 text-[10px]"></i> Download
-                                    </div>
-                                    <div class="font-mono font-bold text-lg sm:text-xl text-ink">
-                                        <span id="stat-download">384.5</span> <span class="text-[11px] font-normal text-muted">Mbps</span>
-                                    </div>
-                                </div>
-                                <div class="liquid-well rounded-2xl p-3.5">
-                                    <div class="text-[11px] text-muted mb-1 flex items-center gap-1">
-                                        <i class="fa-solid fa-arrow-up text-indigo-400 text-[10px]"></i> Upload
-                                    </div>
-                                    <div class="font-mono font-bold text-lg sm:text-xl text-ink">
-                                        <span id="stat-upload">142.8</span> <span class="text-[11px] font-normal text-muted">Mbps</span>
-                                    </div>
-                                </div>
-                                <div class="liquid-well rounded-2xl p-3.5">
-                                    <div class="text-[11px] text-muted mb-1 flex items-center gap-1">
-                                        <i class="fa-solid fa-wave-square text-emerald-400 text-[10px]"></i> Ping
-                                    </div>
-                                    <div class="font-mono font-bold text-lg sm:text-xl text-emerald-300">
-                                        <span id="stat-ping">18</span> <span class="text-[11px] font-normal text-muted">ms</span>
-                                    </div>
-                                </div>
-                            </div>
+                            <button type="button" class="server-item" onclick="selectServer(this, 'SG - Singapore 01', '412.0', '168.5', '29')">
+                                <span class="server-info">
+                                    <span class="server-code">SG</span>
+                                    <span>
+                                        <strong style="display:block; font-size:12.5px;">Singapore Pro</strong>
+                                        <small style="font-size:11px; color:var(--text-muted);">Netflix 4K &amp; AI</small>
+                                    </span>
+                                </span>
+                                <span style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:#6EE7B7;">29ms</span>
+                            </button>
 
-                            <!-- Danh sách Server tương tác (Bấm để đổi thông số) -->
-                            <div>
-                                <div class="flex items-center justify-between text-xs text-muted mb-2.5 px-1">
-                                    <span>Chọn cụm máy chủ để kiểm tra:</span>
-                                    <span id="active-server-label" class="font-mono text-sky-300">VN - Hà Nội / HCM</span>
-                                </div>
+                            <button type="button" class="server-item" onclick="selectServer(this, 'HK - HongKong CN2', '396.2', '154.0', '34')">
+                                <span class="server-info">
+                                    <span class="server-code">HK</span>
+                                    <span>
+                                        <strong style="display:block; font-size:12.5px;">Hồng Kông CN2</strong>
+                                        <small style="font-size:11px; color:var(--text-muted);">YouTube 4K HDR</small>
+                                    </span>
+                                </span>
+                                <span style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:#6EE7B7;">34ms</span>
+                            </button>
 
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="server-selector-list">
-                                    <!-- Server 1: Việt Nam -->
-                                    <button type="button" onclick="selectHeroServer(this, 'VN - Hà Nội / HCM', '384.5', '142.8', '18')" class="server-btn active-server text-left p-3 rounded-2xl bg-sky-400/15 border border-sky-400/40 flex items-center justify-between transition">
-                                        <div class="flex items-center gap-2.5">
-                                            <span class="text-lg">🇻🇳</span>
-                                            <div>
-                                                <div class="text-xs font-semibold text-ink">Việt Nam IPLC</div>
-                                                <div class="text-[11px] text-muted">Gaming & TikTok</div>
-                                            </div>
-                                        </div>
-                                        <span class="text-xs font-mono font-semibold text-emerald-300">18ms</span>
-                                    </button>
-
-                                    <!-- Server 2: Singapore -->
-                                    <button type="button" onclick="selectHeroServer(this, 'SG - Singapore 01', '412.0', '165.4', '29')" class="server-btn text-left p-3 rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 flex items-center justify-between transition">
-                                        <div class="flex items-center gap-2.5">
-                                            <span class="text-lg">🇸🇬</span>
-                                            <div>
-                                                <div class="text-xs font-semibold text-ink">Singapore Pro</div>
-                                                <div class="text-[11px] text-muted">Netflix 4K & AI</div>
-                                            </div>
-                                        </div>
-                                        <span class="text-xs font-mono font-semibold text-emerald-300">29ms</span>
-                                    </button>
-
-                                    <!-- Server 3: Nhật Bản -->
-                                    <button type="button" onclick="selectHeroServer(this, 'JP - Tokyo BGP', '356.2', '128.0', '46')" class="server-btn text-left p-3 rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 flex items-center justify-between transition">
-                                        <div class="flex items-center gap-2.5">
-                                            <span class="text-lg">🇯🇵</span>
-                                            <div>
-                                                <div class="text-xs font-semibold text-ink">Nhật Bản Tokyo</div>
-                                                <div class="text-[11px] text-muted">Tải file quốc tế</div>
-                                            </div>
-                                        </div>
-                                        <span class="text-xs font-mono font-semibold text-sky-300">46ms</span>
-                                    </button>
-
-                                    <!-- Server 4: Hồng Kông -->
-                                    <button type="button" onclick="selectHeroServer(this, 'HK - HongKong CN2', '398.7', '151.9', '34')" class="server-btn text-left p-3 rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 flex items-center justify-between transition">
-                                        <div class="flex items-center gap-2.5">
-                                            <span class="text-lg">🇭🇰</span>
-                                            <div>
-                                                <div class="text-xs font-semibold text-ink">Hồng Kông CN2</div>
-                                                <div class="text-[11px] text-muted">YouTube 4K HDR</div>
-                                            </div>
-                                        </div>
-                                        <span class="text-xs font-mono font-semibold text-emerald-300">34ms</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= 3. LƯỚI TÍNH NĂNG NỔI BẬT (4 THẺ NHỎ GỌN) ================= -->
-        <section id="features" class="py-12">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    <!-- Tính năng 1 -->
-                    <div class="liquid-card p-5 flex items-start gap-4">
-                        <div class="w-10 h-10 rounded-2xl bg-sky-400/15 border border-sky-400/30 flex items-center justify-center text-sky-300 flex-shrink-0">
-                            <i class="fa-solid fa-gauge-high"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-display font-bold text-sm text-ink mb-1">Tốc độ 10Gbps</h3>
-                            <p class="text-xs text-muted leading-relaxed">Cổng mạng vật lý 10Gbps chịu tải lớn, không nghẽn mạng giờ cao điểm.</p>
-                        </div>
-                    </div>
-
-                    <!-- Tính năng 2 -->
-                    <div class="liquid-card p-5 flex items-start gap-4">
-                        <div class="w-10 h-10 rounded-2xl bg-indigo-400/15 border border-indigo-400/30 flex items-center justify-center text-indigo-300 flex-shrink-0">
-                            <i class="fa-solid fa-infinity"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-display font-bold text-sm text-ink mb-1">Không giới hạn băng thông</h3>
-                            <p class="text-xs text-muted leading-relaxed">Truy cập 4G/5G thả ga không bóp tốc độ nền trên mọi ứng dụng.</p>
-                        </div>
-                    </div>
-
-                    <!-- Tính năng 3 -->
-                    <div class="liquid-card p-5 flex items-start gap-4">
-                        <div class="w-10 h-10 rounded-2xl bg-cyan-400/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300 flex-shrink-0">
-                            <i class="fa-solid fa-shield-virus"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-display font-bold text-sm text-ink mb-1">Chống chặn DPI/SNI</h3>
-                            <p class="text-xs text-muted leading-relaxed">Giao thức Reality thế hệ mới vượt tường lửa nhà mạng ổn định 24/7.</p>
-                        </div>
-                    </div>
-
-                    <!-- Tính năng 4 -->
-                    <div class="liquid-card p-5 flex items-start gap-4">
-                        <div class="w-10 h-10 rounded-2xl bg-emerald-400/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 flex-shrink-0">
-                            <i class="fa-solid fa-laptop-mobile fa-mobile-screen"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-display font-bold text-sm text-ink mb-1">Hỗ trợ đa thiết bị</h3>
-                            <p class="text-xs text-muted leading-relaxed">Đồng bộ 1 liên kết duy nhất cho iOS, Android, Windows và macOS.</p>
+                            <button type="button" class="server-item" onclick="selectServer(this, 'JP - Tokyo BGP', '358.9', '131.4', '46')">
+                                <span class="server-info">
+                                    <span class="server-code">JP</span>
+                                    <span>
+                                        <strong style="display:block; font-size:12.5px;">Nhật Bản Tokyo</strong>
+                                        <small style="font-size:11px; color:var(--text-muted);">Quốc tế ổn định</small>
+                                    </span>
+                                </span>
+                                <span style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:#7DD3FC;">46ms</span>
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ================= 4. BẢNG GIÁ 4 GÓI CƯỚC (4 CỘT THẲNG HÀNG ĐÁY) ================= -->
-        <section id="pricing" class="py-16 lg:py-20">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="text-center max-w-2xl mx-auto mb-12">
-                    <span class="inline-block px-3.5 py-1 rounded-full bg-white/[0.06] border border-white/15 text-sky-300 font-mono text-xs font-medium mb-3">
-                        BẢNG GIÁ GÓI CƯỚC
-                    </span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ink mb-3">Chọn Gói 4G Phù Hợp Với Bạn</h2>
-                    <p class="text-sm sm:text-base text-muted">
-                        Kích hoạt tự động ngay sau khi thanh toán. Hỗ trợ đổi cụm máy chủ linh hoạt bất cứ lúc nào.
-                    </p>
+        <!-- ================= 4. BENTO GRID 4 TÍNH NĂNG ================= -->
+        <section id="features" class="section-block">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-badge">CÔNG NGHỆ LÕI</span>
+                    <h2 class="section-title">Hạ Tầng Mạng Thế Hệ Mới</h2>
+                    <p class="section-sub">Tối ưu hóa chuyên sâu cho mạng di động 4G/5G tại Việt Nam với độ ổn định vượt trội.</p>
                 </div>
 
-                <!-- Grid 4 cột đều nhau, nút bấm căn thẳng hàng dưới đáy -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-                    
-                    <!-- Gói 1: Gói Cơ Bản -->
-                    <div class="liquid-card p-6 flex flex-col justify-between">
+                <div class="bento-grid">
+                    <div class="liquid-card bento-card">
+                        <div class="bento-icon" style="background:rgba(0,240,255,0.14); border:1px solid rgba(0,240,255,0.32); color:#00F0FF;">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
+                        </div>
+                        <h3>Băng thông 10Gbps</h3>
+                        <p>Cổng kết nối vật lý 10Gbps chịu tải cực lớn, cam kết không nghẽn mạng vào khung giờ cao điểm.</p>
+                    </div>
+
+                    <div class="liquid-card bento-card">
+                        <div class="bento-icon" style="background:rgba(99,102,241,0.16); border:1px solid rgba(99,102,241,0.35); color:#A5B4FC;">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>
+                        </div>
+                        <h3>Không giới hạn tốc độ</h3>
+                        <p>Mở khóa toàn bộ băng thông 4G/5G, xem video 4K, livestream và tải tệp tin dung lượng lớn tức thì.</p>
+                    </div>
+
+                    <div class="liquid-card bento-card">
+                        <div class="bento-icon" style="background:rgba(147,51,234,0.18); border:1px solid rgba(147,51,234,0.36); color:#D8B4FE;">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <h3>Chống chặn DPI/SNI</h3>
+                        <p>Giao thức VLESS &amp; Trojan Reality ngụy trang lưu lượng TLS 1.3 tự nhiên, hoạt động bền bỉ 24/7.</p>
+                    </div>
+
+                    <div class="liquid-card bento-card">
+                        <div class="bento-icon" style="background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.34); color:#6EE7B7;">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        </div>
+                        <h3>Đa nền tảng đồng bộ</h3>
+                        <p>Chỉ cần 1 Subscription Link duy nhất để sử dụng đồng thời trên iPhone, Android, Windows và macOS.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 5. BẢNG GIÁ 4 GÓI CƯỚC ================= -->
+        <section id="pricing" class="section-block">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-badge">BẢNG GIÁ GÓI CƯỚC</span>
+                    <h2 class="section-title">Chọn Gói Cước Phù Hợp</h2>
+                    <p class="section-sub">Kích hoạt tự động ngay sau khi thanh toán. Nâng cấp hoặc gia hạn dễ dàng chỉ với 1 chạm.</p>
+                </div>
+
+                <div class="pricing-grid">
+                    <!-- Gói 1: 25.000đ -->
+                    <div class="liquid-card plan-card">
                         <div>
-                            <div class="flex items-center justify-between mb-4">
-                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.07] text-muted border border-white/10">Tiết kiệm</span>
-                                <i class="fa-solid fa-paper-plane text-sky-300 text-sm"></i>
+                            <div class="plan-top-row">
+                                <span class="plan-tag">Cơ bản</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                             </div>
-                            <h3 class="font-display text-lg font-bold text-ink mb-1">Gói Cơ Bản</h3>
-                            <p class="text-xs text-muted mb-5">Lướt web, mạng xã hội, học tập trực tuyến hàng ngày.</p>
+                            <h3 class="plan-name">Gói Cơ Bản</h3>
+                            <p class="plan-desc">Phù hợp lướt web, mạng xã hội, học tập trực tuyến hàng ngày.</p>
 
-                            <div class="pb-5 mb-5 border-b border-white/10">
-                                <span class="font-display text-3xl font-extrabold text-ink">15.000đ</span>
-                                <span class="text-xs text-muted">/ tháng</span>
+                            <div class="plan-price-wrap">
+                                <span class="plan-price">25.000đ</span>
+                                <span class="plan-period">/ tháng</span>
                             </div>
 
-                            <ul class="space-y-3 text-sm text-muted mb-7">
-                                <li class="flex items-center gap-2.5">
-                                    <i class="fa-solid fa-circle-check text-sky-400 text-xs"></i>
-                                    <span>Dung lượng: <strong class="text-ink">100 GB</strong></span>
+                            <ul class="plan-features">
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Dung lượng: <strong>150 GB / tháng</strong></span>
                                 </li>
-                                <li class="flex items-center gap-2.5">
-                                    <i class="fa-solid fa-circle-check text-sky-400 text-xs"></i>
-                                    <span>Hỗ trợ <strong class="text-ink">2 thiết bị</strong> cùng lúc</span>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Hỗ trợ <strong>2 thiết bị</strong> cùng lúc</span>
                                 </li>
-                                <li class="flex items-center gap-2.5">
-                                    <i class="fa-solid fa-circle-check text-sky-400 text-xs"></i>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                                     <span>Tốc độ tối đa 150 Mbps</span>
                                 </li>
-                                <li class="flex items-center gap-2.5">
-                                    <i class="fa-solid fa-circle-check text-sky-400 text-xs"></i>
-                                    <span>Server Việt Nam & Singapore</span>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Cụm server Việt Nam &amp; Singapore</span>
                                 </li>
                             </ul>
                         </div>
 
-                        <button onclick="openCheckoutModal('Gói Cơ Bản (100GB/Tháng)', '15.000đ')" class="btn-liquid-glass w-full py-3 rounded-full text-sm font-semibold mt-auto">
+                        <button type="button" class="btn-glass plan-btn" onclick="openCheckoutModal('Gói Cơ Bản (150GB/Tháng)', '25.000đ')">
                             Đăng ký gói này
                         </button>
                     </div>
 
-                    <!-- Gói 2: Gói Phổ Biến (Nổi bật với viền sáng & badge) -->
-                    <div class="liquid-card liquid-featured p-6 flex flex-col justify-between">
+                    <!-- Gói 2: 49.000đ (NỔI BẬT) -->
+                    <div class="liquid-card liquid-featured plan-card">
                         <div>
-                            <div class="flex items-center justify-between mb-4">
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-400/20 text-sky-200 border border-sky-300/40">
-                                    ★ Phổ biến nhất
-                                </span>
-                                <i class="fa-solid fa-fire text-sky-300 text-sm"></i>
+                            <div class="plan-top-row">
+                                <span class="plan-tag featured">★ Phổ biến nhất</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                             </div>
-                            <h3 class="font-display text-lg font-bold text-ink mb-1">Gói Phổ Biến</h3>
-                            <p class="text-xs text-muted mb-5">Xem YouTube 4K, TikTok, tải tài liệu nhanh chóng.</p>
+                            <h3 class="plan-name">Gói Phổ Biến</h3>
+                            <p class="plan-desc">Xem YouTube 4K, TikTok, làm việc từ xa và tải dữ liệu tốc độ cao.</p>
 
-                            <div class="pb-5 mb-5 border-b border-white/15">
-                                <span class="font-display text-3xl font-extrabold text-sky-300">35.000đ</span>
-                                <span class="text-xs text-muted">/ tháng</span>
+                            <div class="plan-price-wrap">
+                                <span class="plan-price" style="color:#00F0FF;">49.000đ</span>
+                                <span class="plan-period">/ tháng</span>
                             </div>
 
-                            <ul class="space-y-3 text-sm text-ink/90 mb-7">
-                                <li class="flex items-center gap-2.5">
-                                    <i class="fa-solid fa-circle-check text-sky-300 text-xs"></i>
-                                    <span>Dung lượng: <strong class="text-sky-200">300 GB</strong></span>
+                            <ul class="plan-features">
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Dung lượng: <strong style="color:#A5F3FC;">400 GB / tháng</strong></span>
                                 </li>
-                                <li class="flex items-center gap-2.5">
-                                    <i class="fa-solid fa-circle-check text-sky-300 text-xs"></i>
-                                    <span>Hỗ trợ <strong class="text-ink">5 thiết bị</strong> cùng lúc</span>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Hỗ trợ <strong>5 thiết bị</strong> cùng lúc</span>
                                 </li>
-                                <li class="flex items-center gap-2.5">
-                                    <i class="fa-solid fa-circle-check text-sky-300 text-xs"></i>
-                                    <span>Tốc độ tối đa 300 Mbps</span>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Tốc độ tối đa 350 Mbps</span>
                                 </li>
-                                <li class="flex items-center gap-2.5">
-                                    <i class="fa-solid fa-circle-check text-sky-300 text-xs"></i>
-                                    <span>Mở khóa Netflix 4K, ChatGPT</span>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Mở khóa Netflix 4K, ChatGPT, Claude</span>
                                 </li>
                             </ul>
                         </div>
 
-                        <button onclick="openCheckoutModal('Gói Phổ Biến (300GB/Tháng)', '35.000đ')" class="btn-liquid-primary w-full py-3 rounded-full text-sm font-semibold mt-auto">
+                        <button type="button" class="btn-primary plan-btn" onclick="openCheckoutModal('Gói Phổ Biến (400GB/Tháng)', '49.000đ')">
                             Đăng ký gói này
                         </button>
                     </div>
 
-                    <!-- Gói 3: Gói VIP Gaming/4K -->
-                    <div class="liquid-card p-6 flex flex-col justify-between">
+                    <!-- Gói 3: 79.000đ -->
+                    <div class="liquid-card plan-card">
                         <div>
-                            <div class="flex items-center justify-between mb-4">
-                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-indigo-400/15 text-indigo-200 border border-indigo-400/30">IPLC Riêng</span>
-                                <i class="fa-solid fa-gamepad text-indigo-300 text-sm"></i>
+                            <div class="plan-top-row">
+                                <span class="plan-tag" style="color:#C4B5FD; border-color:rgba(167,139,250,0.35);">IPLC Chuyên Dụng</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.2"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="13" r="1"/><circle cx="18" cy="11" r="1"/></svg>
                             </div>
-                            <h3 class="font-display text-lg font-bold text-ink mb-1">Gói VIP Gaming/4K</h3>
-                            <p class="text-xs text-muted mb-5">Đường truyền ưu tiên IPLC chống lag, ping game siêu thấp.</p>
+                            <h3 class="plan-name">Gói VIP Gaming/4K</h3>
+                            <p class="plan-desc">Đường truyền ưu tiên IPLC chống lag, ping game siêu ổn định.</p>
 
-                            <div class="pb-5 mb-5 border-b border-white/10">
-                                <span class="font-display text-3xl font-extrabold text-ink">65.000đ</span>
-                                <span class="text-xs text-muted">/ tháng</span>
+                            <div class="plan-price-wrap">
+                                <span class="plan-price">79.000đ</span>
+                                <span class="plan-period">/ tháng</span>
                             </div>
 
-                            <ul class="space-y-3 text-sm text-muted mb-7">
-                                <li class="flex items-center gap-2.5">
-                                    <i class="fa-solid fa-circle-check text-indigo-400 text-xs"></i>
-                                    <span>Dung lượng: <strong class="text-ink">Không giới hạn</strong></span>
+                            <ul class="plan-features">
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Dung lượng: <strong>Không giới hạn</strong></span>
                                 </li>
-                                <li class="flex items-center gap-2.5">
-                                    <i class="fa-solid fa-circle-check text-indigo-400 text-xs"></i>
-                                    <span>Hỗ trợ <strong class="text-ink">10 thiết bị</strong> + Phát WiFi</span>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Hỗ trợ <strong>10 thiết bị</strong> + Phát WiFi</span>
                                 </li>
-                                <li class="flex items-center gap-2.5">
-                                    <i class="fa-solid fa-circle-check text-indigo-400 text-xs"></i>
-                                    <span>Server IPLC riêng tốc độ 500+ Mbps</span>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Tốc độ không giới hạn (500+ Mbps)</span>
                                 </li>
-                                <li class="flex items-center gap-2.5">
-                                    <i class="fa-solid fa-circle-check text-indigo-400 text-xs"></i>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                                     <span>Ping Liên Quân / PUBG &lt; 18ms</span>
                                 </li>
                             </ul>
                         </div>
 
-                        <button onclick="openCheckoutModal('Gói VIP Gaming/4K (Unlimited)', '65.000đ')" class="btn-liquid-glass w-full py-3 rounded-full text-sm font-semibold mt-auto">
+                        <button type="button" class="btn-glass plan-btn" onclick="openCheckoutModal('Gói VIP Gaming/4K (Unlimited)', '79.000đ')">
                             Đăng ký gói này
                         </button>
                     </div>
 
-                    <!-- Gói 4: Gói Năm Tiết Kiệm -->
-                    <div class="liquid-card p-6 flex flex-col justify-between">
+                    <!-- Gói 4: 399.000đ -->
+                    <div class="liquid-card plan-card">
                         <div>
-                            <div class="flex items-center justify-between mb-4">
-                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-400/15 text-emerald-200 border border-emerald-400/30">+2 Tháng Free</span>
-                                <i class="fa-solid fa-crown text-amber-300 text-sm"></i>
+                            <div class="plan-top-row">
+                                <span class="plan-tag" style="color:#6EE7B7; border-color:rgba(16,185,129,0.35);">+2 Tháng Free</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.2"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
                             </div>
-                            <h3 class="font-display text-lg font-bold text-ink mb-1">Gói Năm Tiết Kiệm</h3>
-                            <p class="text-xs text-muted mb-5">Trọn gói 14 tháng sử dụng liên tục, tiết kiệm tối đa.</p>
+                            <h3 class="plan-name">Gói Năm Tiết Kiệm</h3>
+                            <p class="plan-desc">Sử dụng trọn vẹn 14 tháng liên tục, tiết kiệm hơn 45% chi phí.</p>
 
-                            <div class="pb-5 mb-5 border-b border-white/10">
-                                <span class="font-display text-3xl font-extrabold text-ink">299.000đ</span>
-                                <span class="text-xs text-muted">/ năm</span>
+                            <div class="plan-price-wrap">
+                                <span class="plan-price">399.000đ</span>
+                                <span class="plan-period">/ năm</span>
                             </div>
 
-                            <ul class="space-y-3 text-sm text-muted mb-7">
-                                <li class="flex items-center gap-2.5">
-                                    <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
-                                    <span>Dung lượng: <strong class="text-ink">Không giới hạn</strong></span>
+                            <ul class="plan-features">
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Dung lượng: <strong>Không giới hạn</strong></span>
                                 </li>
-                                <li class="flex items-center gap-2.5">
-                                    <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
-                                    <span><strong class="text-emerald-300">Tặng thêm 2 tháng</strong> (14 tháng)</span>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Thời hạn <strong style="color:#6EE7B7;">14 tháng</strong> (Tặng 2 tháng)</span>
                                 </li>
-                                <li class="flex items-center gap-2.5">
-                                    <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
-                                    <span>Hỗ trợ <strong class="text-ink">10 thiết bị</strong> cùng lúc</span>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Hỗ trợ <strong>10 thiết bị</strong> đồng thời</span>
                                 </li>
-                                <li class="flex items-center gap-2.5">
-                                    <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
-                                    <span>Full cụm máy chủ VIP toàn cầu</span>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <span>Full cụm máy chủ VIP &amp; IPLC</span>
                                 </li>
                             </ul>
                         </div>
 
-                        <button onclick="openCheckoutModal('Gói Năm Tiết Kiệm (14 Tháng)', '299.000đ')" class="btn-liquid-glass w-full py-3 rounded-full text-sm font-semibold mt-auto">
+                        <button type="button" class="btn-glass plan-btn" onclick="openCheckoutModal('Gói Năm Tiết Kiệm (14 Tháng)', '399.000đ')">
                             Đăng ký gói này
                         </button>
                     </div>
-
                 </div>
             </div>
         </section>
 
-        <!-- ================= 5. HƯỚNG DẪN CÀI ĐẶT NHANH (iOS SEGMENTED CONTROL) ================= -->
-        <section id="guide" class="py-16 lg:py-20">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="text-center max-w-2xl mx-auto mb-10">
-                    <span class="inline-block px-3.5 py-1 rounded-full bg-white/[0.06] border border-white/15 text-sky-300 font-mono text-xs font-medium mb-3">
-                        CÀI ĐẶT NHANH 60 GIÂY
-                    </span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ink mb-3">Hướng Dẫn Kết Nối</h2>
-                    <p class="text-sm sm:text-base text-muted">
-                        Chọn hệ điều hành của bạn bên dưới để xem ứng dụng và các bước kết nối.
-                    </p>
+        <!-- ================= 6. HƯỚNG DẪN CÀI ĐẶT 3 NỀN TẢNG ================= -->
+        <section id="guide" class="section-block">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-badge">CÀI ĐẶT NHANH 60 GIÂY</span>
+                    <h2 class="section-title">Hướng Dẫn Kết Nối Trên Thiết Bị</h2>
+                    <p class="section-sub">Chọn hệ điều hành bạn đang sử dụng để xem ứng dụng tương thích và các bước thiết lập.</p>
                 </div>
 
-                <!-- Segmented Control kiểu iOS 26 -->
-                <div class="flex justify-center mb-10">
-                    <div class="inline-flex p-1 rounded-full bg-white/[0.06] border border-white/15 backdrop-blur-xl">
-                        <button type="button" onclick="switchPlatform('ios')" id="tab-ios" class="platform-tab px-5 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 bg-white text-slate-950 shadow-sm transition-all">
-                            <i class="fa-brands fa-apple text-sm"></i> iOS (iPhone/iPad)
+                <!-- Segmented Control -->
+                <div class="segmented-wrap">
+                    <div class="segmented-control">
+                        <button type="button" id="seg-ios" class="seg-btn active" onclick="switchPlatform('ios')">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                            <span>iOS (Shadowrocket)</span>
                         </button>
-                        <button type="button" onclick="switchPlatform('android')" id="tab-android" class="platform-tab px-5 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-2 text-muted hover:text-ink transition-all">
-                            <i class="fa-brands fa-android text-sm"></i> Android
+                        <button type="button" id="seg-android" class="seg-btn" onclick="switchPlatform('android')">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6"/></svg>
+                            <span>Android (v2rayNG)</span>
                         </button>
-                        <button type="button" onclick="switchPlatform('desktop')" id="tab-desktop" class="platform-tab px-5 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-2 text-muted hover:text-ink transition-all">
-                            <i class="fa-solid fa-desktop text-xs"></i> Windows / macOS
+                        <button type="button" id="seg-desktop" class="seg-btn" onclick="switchPlatform('desktop')">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                            <span>Windows / macOS (Clash Verge)</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- 3 Bước trực quan -->
-                <div class="grid md:grid-cols-3 gap-6">
+                <div class="steps-grid">
                     <!-- Bước 1 -->
-                    <div class="liquid-card p-6 flex flex-col justify-between">
+                    <div class="liquid-card step-card">
                         <div>
-                            <div class="w-10 h-10 rounded-2xl bg-sky-400/15 border border-sky-400/30 text-sky-300 font-mono font-bold text-sm flex items-center justify-center mb-4">
-                                01
-                            </div>
-                            <h3 class="font-display text-base font-bold text-ink mb-2">Đăng ký & Nhận liên kết</h3>
-                            <p class="text-sm text-muted leading-relaxed">
-                                Chọn gói cước phù hợp và thanh toán. Hệ thống cấp ngay <span class="text-sky-300 font-medium">Subscription Link</span> cá nhân hóa cho bạn.
-                            </p>
+                            <div class="step-num" style="background:rgba(0,240,255,0.14); border:1px solid rgba(0,240,255,0.32); color:#00F0FF;">01</div>
+                            <h3>Đăng ký &amp; Nhận liên kết</h3>
+                            <p>Chọn gói cước phù hợp và hoàn tất thanh toán. Hệ thống tự động tạo <strong>Subscription Link</strong> riêng cho tài khoản của bạn.</p>
                         </div>
-                        <div class="mt-5 pt-4 border-t border-white/10">
-                            <a href="#pricing" class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 hover:text-sky-200 transition">
-                                Xem các gói cước <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                            </a>
+                        <div class="step-footer">
+                            <a href="#pricing" style="font-size:13px; font-weight:700; color:#00F0FF;">Chọn gói cước ngay →</a>
                         </div>
                     </div>
 
                     <!-- Bước 2 -->
-                    <div class="liquid-card p-6 flex flex-col justify-between">
+                    <div class="liquid-card step-card">
                         <div>
-                            <div class="w-10 h-10 rounded-2xl bg-indigo-400/15 border border-indigo-400/30 text-indigo-300 font-mono font-bold text-sm flex items-center justify-center mb-4">
-                                02
-                            </div>
-                            <h3 id="step2-title" class="font-display text-base font-bold text-ink mb-2">Tải ứng dụng Shadowrocket</h3>
-                            <p id="step2-desc" class="text-sm text-muted leading-relaxed">
-                                Cài đặt <strong class="text-ink">Shadowrocket</strong> từ App Store (hỗ trợ cấp ID Apple tải miễn phí sau khi đăng ký gói).
-                            </p>
+                            <div class="step-num" style="background:rgba(99,102,241,0.16); border:1px solid rgba(99,102,241,0.35); color:#A5B4FC;">02</div>
+                            <h3 id="guide-step2-title">Tải ứng dụng Shadowrocket</h3>
+                            <p id="guide-step2-desc">Tải ứng dụng <strong>Shadowrocket</strong> trên App Store (hỗ trợ cấp tài khoản Apple ID tải miễn phí ngay sau khi đăng ký gói).</p>
                         </div>
-                        <div class="mt-5 pt-4 border-t border-white/10">
-                            <button type="button" id="step2-download-btn" onclick="triggerAppDownload('Shadowrocket (iOS)')" class="btn-liquid-glass px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-2">
-                                <i class="fa-solid fa-download text-sky-300"></i> <span id="step2-btn-text">Tải Shadowrocket</span>
+                        <div class="step-footer">
+                            <button type="button" class="btn-glass" style="padding:8px 16px; font-size:12.5px;" onclick="downloadCurrentApp()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                <span id="guide-step2-btn">Tải Shadowrocket (iOS)</span>
                             </button>
                         </div>
                     </div>
 
                     <!-- Bước 3 -->
-                    <div class="liquid-card p-6 flex flex-col justify-between">
+                    <div class="liquid-card step-card">
                         <div>
-                            <div class="w-10 h-10 rounded-2xl bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 font-mono font-bold text-sm flex items-center justify-center mb-4">
-                                03
-                            </div>
-                            <h3 id="step3-title" class="font-display text-base font-bold text-ink mb-2">Dán liên kết & Kết nối</h3>
-                            <p id="step3-desc" class="text-sm text-muted leading-relaxed">
-                                Mở Shadowrocket → bấm dấu <strong class="text-ink">+</strong> → chọn <strong class="text-ink">Subscribe</strong> → dán link và bật công tắc kết nối.
-                            </p>
+                            <div class="step-num" style="background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.34); color:#6EE7B7;">03</div>
+                            <h3 id="guide-step3-title">Dán liên kết &amp; Kết nối</h3>
+                            <p id="guide-step3-desc">Mở Shadowrocket → bấm biểu tượng <strong>+</strong> góc phải → chọn <strong>Subscribe</strong> → dán liên kết và bật công tắc kết nối.</p>
                         </div>
-                        <div class="mt-5 pt-4 border-t border-white/10">
-                            <span class="inline-flex items-center gap-1.5 text-xs text-emerald-300 font-medium">
-                                <i class="fa-solid fa-circle-check"></i> Tự động cập nhật danh sách server
-                            </span>
+                        <div class="step-footer">
+                            <span style="font-size:13px; font-weight:600; color:#6EE7B7;">✓ Tự động đồng bộ danh sách máy chủ</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ================= 6. CÂU HỎI THƯỜNG GẶP (FAQ ACCORDION) ================= -->
-        <section id="faq" class="py-16 lg:py-20">
-            <div class="max-w-3xl mx-auto px-4 sm:px-6">
-                <div class="text-center mb-10">
-                    <span class="inline-block px-3.5 py-1 rounded-full bg-white/[0.06] border border-white/15 text-sky-300 font-mono text-xs font-medium mb-3">
-                        CÂU HỎI THƯỜNG GẶP
-                    </span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ink">Giải Đáp Nhanh</h2>
+        <!-- ================= 7. FAQ ACCORDION ================= -->
+        <section id="faq" class="section-block">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-badge">CÂU HỎI THƯỜNG GẶP</span>
+                    <h2 class="section-title">Giải Đáp Thắc Mắc</h2>
                 </div>
 
-                <div class="space-y-3.5">
-                    <!-- FAQ 1 -->
-                    <div class="liquid-card">
-                        <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4.5 py-4 text-left flex justify-between items-center gap-4 font-semibold text-sm sm:text-base text-ink hover:text-sky-300 transition">
-                            <span>1. SIM hết data tốc độ cao hoặc gói nền nhà mạng có dùng được không?</span>
-                            <i class="fa-solid fa-chevron-down text-sky-300 text-xs transition-transform duration-300 flex-shrink-0"></i>
+                <div class="faq-list">
+                    <div class="liquid-card faq-item open">
+                        <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                            <span>1. SIM hết data tốc độ cao hoặc đang dùng gói nền nhà mạng có dùng được không?</span>
+                            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
                         </button>
-                        <div class="faq-content hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t border-white/10 pt-3.5">
-                            Có. SpeedVPN 4G sử dụng công nghệ định tuyến SNI & VLESS Reality tận dụng băng thông nền của nhà mạng Viettel, VinaPhone, MobiFone để truy cập internet tốc độ cao ổn định.
+                        <div class="faq-answer">
+                            Có. SpeedVPN 4G sử dụng công nghệ định tuyến SNI &amp; VLESS Reality tối ưu cho các gói nền của Viettel, VinaPhone và MobiFone, giúp truy cập internet tốc độ cao ổn định.
                         </div>
                     </div>
 
-                    <!-- FAQ 2 -->
-                    <div class="liquid-card">
-                        <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex justify-between items-center gap-4 font-semibold text-sm sm:text-base text-ink hover:text-sky-300 transition">
+                    <div class="liquid-card faq-item">
+                        <button type="button" class="faq-question" onclick="toggleFaq(this)">
                             <span>2. Một gói cước dùng chung được cho bao nhiêu thiết bị?</span>
-                            <i class="fa-solid fa-chevron-down text-sky-300 text-xs transition-transform duration-300 flex-shrink-0"></i>
+                            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
                         </button>
-                        <div class="faq-content hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t border-white/10 pt-3.5">
-                            Tùy gói cước bạn đăng ký (từ 2 đến 10 thiết bị). Bạn chỉ cần nhập cùng một Subscription Link trên điện thoại, máy tính bảng hoặc laptop để sử dụng đồng thời.
+                        <div class="faq-answer">
+                            Tùy theo gói cước bạn đăng ký (từ 2 đến 10 thiết bị). Bạn chỉ cần dán cùng một Subscription Link vào các thiết bị để sử dụng đồng thời.
                         </div>
                     </div>
 
-                    <!-- FAQ 3 -->
-                    <div class="liquid-card">
-                        <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex justify-between items-center gap-4 font-semibold text-sm sm:text-base text-ink hover:text-sky-300 transition">
+                    <div class="liquid-card faq-item">
+                        <button type="button" class="faq-question" onclick="toggleFaq(this)">
                             <span>3. Độ trễ (Ping) khi chơi game và xem video 4K như thế nào?</span>
-                            <i class="fa-solid fa-chevron-down text-sky-300 text-xs transition-transform duration-300 flex-shrink-0"></i>
+                            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
                         </button>
-                        <div class="faq-content hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t border-white/10 pt-3.5">
-                            Cụm máy chủ đặt trực tiếp tại Việt Nam (IPLC) và Singapore giúp giữ mức Ping ổn định chỉ 18ms - 29ms, chơi mượt Liên Quân, PUBG Mobile và phát video 4K không giật lag.
+                        <div class="faq-answer">
+                            Cụm máy chủ đặt trực tiếp tại Việt Nam (IPLC) và Singapore giúp giữ mức Ping ổn định từ 18ms - 29ms, chơi mượt Liên Quân, PUBG Mobile và phát video 4K không giật lag.
                         </div>
                     </div>
 
-                    <!-- FAQ 4 -->
-                    <div class="liquid-card">
-                        <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex justify-between items-center gap-4 font-semibold text-sm sm:text-base text-ink hover:text-sky-300 transition">
-                            <span>4. Sau khi thanh toán bao lâu thì nhận được liên kết VPN?</span>
-                            <i class="fa-solid fa-chevron-down text-sky-300 text-xs transition-transform duration-300 flex-shrink-0"></i>
+                    <div class="liquid-card faq-item">
+                        <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                            <span>4. Sau khi thanh toán bao lâu thì nhận được Subscription Link?</span>
+                            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
                         </button>
-                        <div class="faq-content hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t border-white/10 pt-3.5">
-                            Hệ thống kích hoạt hoàn toàn tự động trong vòng 5 giây ngay sau khi bạn hoàn tất chuyển khoản VietQR hoặc ví MoMo.
+                        <div class="faq-answer">
+                            Hệ thống kích hoạt hoàn toàn tự động ngay lập tức sau khi bạn xác nhận thanh toán qua VietQR hoặc Ví MoMo.
                         </div>
                     </div>
                 </div>
@@ -872,104 +1931,72 @@
         </section>
     </main>
 
-    <!-- ================= 7. FOOTER GỌN GÀNG ================= -->
-    <footer class="relative z-10 px-4 sm:px-6 pb-8 pt-4">
-        <div class="max-w-6xl mx-auto liquid-pill rounded-3xl px-6 py-7 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div class="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
-                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-sky-400 to-indigo-500 flex items-center justify-center border border-white/30">
-                    <i class="fa-solid fa-bolt text-white text-xs"></i>
+    <!-- ================= 8. FOOTER ================= -->
+    <footer class="footer-wrap">
+        <div class="liquid-pill footer-bar">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <div class="brand-icon" style="width:34px; height:34px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                 </div>
                 <div>
-                    <div class="font-display font-bold text-sm text-ink">SpeedVPN 4G</div>
-                    <div class="text-xs text-muted">© 2026 SpeedVPN 4G. Hệ thống kích hoạt tự động 24/7.</div>
+                    <div style="font-weight:800; font-size:14px;">SpeedVPN 4G</div>
+                    <div style="font-size:12px; color:var(--text-muted);">© 2026 SpeedVPN 4G. Hệ thống kích hoạt tự động 24/7.</div>
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-center gap-3">
-                <a href="https://t.me/" target="_blank" class="btn-liquid-glass px-4 py-2 rounded-full text-xs font-semibold text-sky-300 flex items-center gap-2">
-                    <i class="fa-brands fa-telegram text-sm"></i> Telegram CSKH 24/7
+            <div class="footer-links">
+                <a href="https://t.me/" target="_blank" rel="noopener" class="btn-glass" style="padding:9px 16px; font-size:12.5px; color:#7DD3FC;">
+                    Telegram CSKH 24/7
                 </a>
-                <a href="https://zalo.me/" target="_blank" class="btn-liquid-glass px-4 py-2 rounded-full text-xs font-semibold text-indigo-300 flex items-center gap-2">
-                    <i class="fa-solid fa-comment-dots text-sm"></i> Zalo Hỗ Trợ: 0988.999.4G4
+                <a href="https://zalo.me/" target="_blank" rel="noopener" class="btn-glass" style="padding:9px 16px; font-size:12.5px; color:#A5B4FC;">
+                    Zalo Hỗ Trợ: 0988.999.464
                 </a>
             </div>
         </div>
     </footer>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL 1: ĐĂNG KÝ / THANH TOÁN & CẤP SUBSCRIPTION LINK -->
-    <!-- ===================================================================== -->
-    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-lg">
-        <div class="liquid-modal rounded-3xl max-w-lg w-full p-6 sm:p-7 relative max-h-[92vh] overflow-y-auto">
-            <!-- Nút đóng -->
-            <button type="button" onclick="closeCheckoutModal()" aria-label="Đóng" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-ink flex items-center justify-center transition">
-                <i class="fa-solid fa-xmark text-sm"></i>
-            </button>
+    <!-- =====================================================================
+         MODAL 1: THANH TOÁN QR (VIETQR / MOMO) & TỰ ĐỘNG CẤP SUBSCRIPTION LINK
+         ===================================================================== -->
+    <div id="checkout-modal" class="modal-overlay" onclick="handleBackdropClose(event, 'checkout-modal')">
+        <div class="modal-box">
+            <button type="button" class="modal-close" aria-label="Đóng" onclick="closeCheckoutModal()">✕</button>
 
-            <!-- Màn hình 1: Nhập thông tin & Quét QR Thanh toán -->
-            <div id="checkout-step-form">
-                <span class="inline-block px-3 py-1 rounded-full bg-sky-400/15 border border-sky-400/30 text-sky-300 font-mono text-[11px] font-semibold mb-2">
-                    KÍCH HOẠT TỰ ĐỘNG
-                </span>
-                <h3 class="font-display text-xl sm:text-2xl font-extrabold text-ink" id="modal-plan-name">Gói Phổ Biến</h3>
-                <p class="text-sm text-muted mb-5">Số tiền thanh toán: <strong class="text-sky-300 text-base font-mono" id="modal-plan-price">35.000đ</strong></p>
+            <!-- Bước 1: Thông tin & Mã QR -->
+            <div id="checkout-step-1">
+                <span class="section-badge" style="margin-bottom:8px;">KÍCH HOẠT TỰ ĐỘNG</span>
+                <h3 id="checkout-plan-title" style="font-size:22px; font-weight:800; margin-bottom:4px;">Gói Phổ Biến</h3>
+                <p style="font-size:14px; color:var(--text-secondary); margin-bottom:18px;">
+                    Số tiền thanh toán: <strong id="checkout-plan-price" style="color:#00F0FF; font-family:var(--font-mono); font-size:16px;">49.000đ</strong>
+                </p>
 
-                <form onsubmit="handleConfirmPayment(event)" class="space-y-4">
-                    <!-- Email / SĐT -->
-                    <div>
-                        <label class="block text-xs font-semibold text-muted uppercase tracking-wider mb-1.5">Email hoặc Số điện thoại *</label>
-                        <input type="text" id="customer-contact" required placeholder="Nhập email hoặc SĐT để lưu gói cước"
-                            class="liquid-well w-full px-4 py-2.5 rounded-2xl text-sm text-ink placeholder-slate-400 focus:border-sky-400 focus:outline-none">
+                <form onsubmit="confirmPayment(event)">
+                    <div class="form-group">
+                        <label class="form-label" for="input-contact">Email hoặc Số điện thoại *</label>
+                        <input id="input-contact" type="text" required placeholder="Nhập email hoặc SĐT để lưu gói cước" class="liquid-well form-input">
                     </div>
 
-                    <!-- Nhà mạng -->
-                    <div>
-                        <label class="block text-xs font-semibold text-muted uppercase tracking-wider mb-1.5">Nhà mạng đang sử dụng</label>
-                        <div class="grid grid-cols-3 gap-2.5">
-                            <label class="cursor-pointer">
-                                <input type="radio" name="carrier" value="Viettel" checked class="peer sr-only" onchange="updateOrderMemo()">
-                                <div class="py-2 px-3 rounded-xl border border-white/12 bg-white/[0.04] text-center text-xs sm:text-sm font-semibold text-muted peer-checked:border-rose-400 peer-checked:bg-rose-500/20 peer-checked:text-ink transition">
-                                    Viettel
-                                </div>
-                            </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="carrier" value="VinaPhone" class="peer sr-only" onchange="updateOrderMemo()">
-                                <div class="py-2 px-3 rounded-xl border border-white/12 bg-white/[0.04] text-center text-xs sm:text-sm font-semibold text-muted peer-checked:border-sky-400 peer-checked:bg-sky-500/20 peer-checked:text-ink transition">
-                                    VinaPhone
-                                </div>
-                            </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="carrier" value="MobiFone" class="peer sr-only" onchange="updateOrderMemo()">
-                                <div class="py-2 px-3 rounded-xl border border-white/12 bg-white/[0.04] text-center text-xs sm:text-sm font-semibold text-muted peer-checked:border-amber-400 peer-checked:bg-amber-500/20 peer-checked:text-ink transition">
-                                    MobiFone
-                                </div>
-                            </label>
+                    <div class="form-group">
+                        <label class="form-label">Nhà mạng đang sử dụng</label>
+                        <div class="choice-grid-3">
+                            <button type="button" class="choice-btn active" data-carrier="Viettel" onclick="selectCarrier(this)">Viettel</button>
+                            <button type="button" class="choice-btn" data-carrier="VinaPhone" onclick="selectCarrier(this)">VinaPhone</button>
+                            <button type="button" class="choice-btn" data-carrier="MobiFone" onclick="selectCarrier(this)">MobiFone</button>
                         </div>
                     </div>
 
-                    <!-- Tab Phương thức thanh toán: VietQR & MoMo -->
-                    <div>
-                        <label class="block text-xs font-semibold text-muted uppercase tracking-wider mb-1.5">Phương thức thanh toán</label>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <label class="cursor-pointer">
-                                <input type="radio" name="payment_method" value="bank" checked class="peer sr-only" onchange="switchPaymentTab('bank')">
-                                <div class="py-2.5 px-3 rounded-xl border border-white/12 bg-white/[0.04] flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-muted peer-checked:border-sky-400 peer-checked:bg-sky-400/20 peer-checked:text-ink transition">
-                                    <i class="fa-solid fa-building-columns text-sky-300"></i> QR Ngân hàng
-                                </div>
-                            </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="payment_method" value="momo" class="peer sr-only" onchange="switchPaymentTab('momo')">
-                                <div class="py-2.5 px-3 rounded-xl border border-white/12 bg-white/[0.04] flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-muted peer-checked:border-pink-400 peer-checked:bg-pink-500/20 peer-checked:text-ink transition">
-                                    <i class="fa-solid fa-wallet text-pink-300"></i> Ví MoMo
-                                </div>
-                            </label>
+                    <div class="form-group">
+                        <label class="form-label">Phương thức thanh toán</label>
+                        <div class="choice-grid-2">
+                            <button type="button" class="choice-btn active" data-method="bank" onclick="selectPayMethod(this)">VietQR Ngân hàng</button>
+                            <button type="button" class="choice-btn" data-method="momo" onclick="selectPayMethod(this)">Ví MoMo</button>
                         </div>
                     </div>
 
-                    <!-- Khung QR Code Thanh toán -->
-                    <div class="liquid-well rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
-                        <div class="w-28 h-28 bg-white p-2 rounded-2xl flex-shrink-0 flex items-center justify-center relative shadow-md">
-                            <svg viewBox="0 0 100 100" class="w-full h-full text-slate-950">
+                    <!-- Khung QR -->
+                    <div class="liquid-well qr-panel">
+                        <div class="qr-box">
+                            <svg viewBox="0 0 100 100" width="100%" height="100%" style="color:#060811;">
                                 <rect x="6" y="6" width="24" height="24" fill="none" stroke="currentColor" stroke-width="5"/>
                                 <rect x="12" y="12" width="12" height="12" fill="currentColor"/>
                                 <rect x="70" y="6" width="24" height="24" fill="none" stroke="currentColor" stroke-width="5"/>
@@ -986,55 +2013,49 @@
                                 <rect x="42" y="78" width="22" height="10" fill="currentColor"/>
                                 <rect x="74" y="74" width="16" height="16" fill="currentColor"/>
                             </svg>
-                            <span id="qr-method-badge" class="absolute -bottom-2 bg-sky-600 text-white text-[9px] font-bold px-2.5 py-0.5 rounded-full">VIETQR</span>
+                            <span id="qr-tag-label" class="qr-badge">VIETQR</span>
                         </div>
 
-                        <div class="text-xs space-y-1.5 text-center sm:text-left w-full">
-                            <div id="payment-bank-name" class="font-bold text-sky-300 text-sm">MB BANK — NGÂN HÀNG QUÂN ĐỘI</div>
-                            <div class="text-muted">Số tài khoản: <strong class="font-mono text-ink select-all">999988886666</strong></div>
-                            <div class="text-muted">Chủ tài khoản: <strong class="text-ink">SPEEDVPN VIETNAM</strong></div>
-                            <div class="text-muted">Nội dung CK: 
-                                <span id="transfer-memo" class="font-mono font-bold text-amber-300 bg-amber-400/15 border border-amber-400/30 px-2 py-0.5 rounded-md select-all">SVPN4821</span>
-                            </div>
+                        <div style="font-size:12.5px; line-height:1.65;">
+                            <div id="pay-bank-title" style="font-weight:800; color:#00F0FF; font-size:13.5px;">MB BANK — NGÂN HÀNG QUÂN ĐỘI</div>
+                            <div style="color:var(--text-secondary);">Số tài khoản: <strong style="font-family:var(--font-mono); color:#fff;">999988886666</strong></div>
+                            <div style="color:var(--text-secondary);">Chủ TK: <strong style="color:#fff;">SPEEDVPN VIETNAM</strong></div>
+                            <div style="color:var(--text-secondary);">Nội dung CK: <strong id="pay-memo-code" style="font-family:var(--font-mono); color:#FBBF24;">SVPN4926</strong></div>
                         </div>
                     </div>
 
-                    <button type="submit" class="btn-liquid-primary w-full py-3.5 rounded-full font-semibold text-sm flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-check-circle"></i> Xác nhận đã thanh toán
+                    <button type="submit" class="btn-primary" style="width:100%; padding:13px 20px; font-size:14.5px;">
+                        ✓ Xác nhận đã thanh toán
                     </button>
                 </form>
             </div>
 
-            <!-- Màn hình 2: Thanh toán thành công -> Cấp Subscription Link + QR đồng bộ -->
-            <div id="checkout-step-success" class="hidden text-center">
-                <div class="w-14 h-14 rounded-full bg-emerald-400/15 border border-emerald-400/35 text-emerald-300 flex items-center justify-center text-2xl mx-auto mb-3">
-                    <i class="fa-solid fa-circle-check"></i>
+            <!-- Bước 2: Cấp Subscription Link tự động -->
+            <div id="checkout-step-2" style="display:none; text-align:center;">
+                <div style="width:54px; height:54px; border-radius:50%; background:rgba(16,185,129,0.16); border:1px solid rgba(16,185,129,0.4); color:#6EE7B7; display:flex; align-items:center; justify-content:center; margin:0 auto 14px;">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                 </div>
-                <h3 class="font-display text-xl sm:text-2xl font-extrabold text-ink mb-1">Đăng Ký Thành Công!</h3>
-                <p class="text-xs sm:text-sm text-muted mb-5">
-                    Đã kích hoạt <strong id="success-plan-name" class="text-sky-300">Gói Phổ Biến</strong> cho mạng <strong id="success-carrier" class="text-ink">Viettel</strong>.
+                <h3 style="font-size:21px; font-weight:800; margin-bottom:4px;">Kích Hoạt Gói Thành Công!</h3>
+                <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:18px;">
+                    Đã cấp quyền truy cập <strong id="done-plan-name" style="color:#00F0FF;">Gói Phổ Biến</strong> cho mạng <strong id="done-carrier-name">Viettel</strong>.
                 </p>
 
-                <!-- Hộp Subscription Link + Copy 1 chạm -->
-                <div class="liquid-well rounded-2xl p-4 text-left mb-4">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-[11px] font-mono font-semibold text-sky-300 uppercase">Subscription Link (V2Ray / Clash)</span>
-                        <span class="text-[11px] font-mono text-emerald-300">● Đang hoạt động</span>
+                <div class="liquid-well" style="border-radius:18px; padding:14px; text-align:left; margin-bottom:16px;">
+                    <div style="display:flex; justify-content:space-between; font-size:11px; font-family:var(--font-mono);">
+                        <span style="color:#00F0FF; font-weight:700;">SUBSCRIPTION LINK (V2RAY / CLASH)</span>
+                        <span style="color:#6EE7B7;">● ACTIVE</span>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <input type="text" id="subscription-link-input" readonly
-                            value="https://sub.speedvpn4g.vn/api/v1/subscribe?token=svpn_98a7f6d5e4c3"
-                            class="w-full bg-white/[0.05] border border-white/15 rounded-xl px-3 py-2 text-xs font-mono text-ink focus:outline-none">
-                        <button type="button" onclick="copySubscriptionLink()" class="btn-liquid-primary px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap flex items-center gap-1.5">
-                            <i class="fa-regular fa-copy"></i> Copy
+                    <div class="sub-link-row">
+                        <input id="generated-sub-link" type="text" readonly class="form-input" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); font-family:var(--font-mono); font-size:12px;">
+                        <button type="button" class="btn-primary" style="padding:0 16px; border-radius:13px; font-size:12.5px; white-space:nowrap;" onclick="copySubLink()">
+                            Copy
                         </button>
                     </div>
                 </div>
 
-                <!-- Mã QR đồng bộ trực tiếp trên điện thoại -->
-                <div class="liquid-well rounded-2xl p-4 flex items-center gap-4 text-left mb-5">
-                    <div class="w-20 h-20 bg-white p-1.5 rounded-xl flex-shrink-0 flex items-center justify-center">
-                        <svg viewBox="0 0 100 100" class="w-full h-full text-slate-950">
+                <div class="liquid-well" style="border-radius:18px; padding:14px; display:flex; align-items:center; gap:14px; text-align:left; margin-bottom:18px;">
+                    <div style="width:76px; height:76px; background:#fff; border-radius:12px; padding:6px; flex-shrink:0;">
+                        <svg viewBox="0 0 100 100" width="100%" height="100%" style="color:#060811;">
                             <rect x="6" y="6" width="24" height="24" fill="none" stroke="currentColor" stroke-width="6"/>
                             <rect x="13" y="13" width="10" height="10" fill="currentColor"/>
                             <rect x="70" y="6" width="24" height="24" fill="none" stroke="currentColor" stroke-width="6"/>
@@ -1047,285 +2068,344 @@
                             <rect x="44" y="72" width="18" height="18" fill="currentColor"/>
                         </svg>
                     </div>
-                    <div class="text-xs text-muted space-y-1">
-                        <div class="font-semibold text-ink">Quét QR nhập nhanh cấu hình</div>
-                        <p>Mở ứng dụng <strong class="text-ink">Shadowrocket</strong> hoặc <strong class="text-ink">v2rayNG</strong>, chọn biểu tượng quét mã QR để thêm tự động.</p>
+                    <div style="font-size:12.5px; color:var(--text-secondary);">
+                        <strong style="color:#fff; display:block; margin-bottom:3px;">Quét mã QR nhập nhanh</strong>
+                        Mở Shadowrocket hoặc v2rayNG, chọn biểu tượng quét mã QR để thêm tự động.
                     </div>
                 </div>
 
-                <button type="button" onclick="closeCheckoutModal()" class="btn-liquid-glass w-full py-3 rounded-full text-sm font-semibold">
-                    Hoàn tất & Đóng
+                <button type="button" class="btn-glass" style="width:100%; padding:12px;" onclick="closeCheckoutModal()">
+                    Hoàn tất &amp; Đóng
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL 2: ĐĂNG NHẬP / TẠO TÀI KHOẢN MỚI -->
-    <!-- ===================================================================== -->
-    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-lg">
-        <div class="liquid-modal rounded-3xl max-w-md w-full p-6 sm:p-7 relative">
-            <button type="button" onclick="closeAuthModal()" aria-label="Đóng" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-ink flex items-center justify-center transition">
-                <i class="fa-solid fa-xmark text-sm"></i>
-            </button>
+    <!-- =====================================================================
+         MODAL 2: ĐĂNG NHẬP / ĐĂNG KÝ TÀI KHOẢN
+         ===================================================================== -->
+    <div id="auth-modal" class="modal-overlay" onclick="handleBackdropClose(event, 'auth-modal')">
+        <div class="modal-box" style="max-width:430px;">
+            <button type="button" class="modal-close" aria-label="Đóng" onclick="closeAuthModal()">✕</button>
 
-            <!-- Segmented Control Đăng nhập / Đăng ký -->
-            <div class="inline-flex p-1 rounded-full bg-white/[0.06] border border-white/12 mb-6">
-                <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-950 shadow-sm transition">
-                    Đăng nhập
-                </button>
-                <button type="button" id="auth-tab-register" onclick="switchAuthTab('register')" class="px-5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-muted hover:text-ink transition">
-                    Tạo tài khoản mới
-                </button>
+            <div class="segmented-control" style="margin-bottom:22px;">
+                <button type="button" id="auth-tab-login" class="seg-btn active" onclick="switchAuthMode('login')">Đăng nhập</button>
+                <button type="button" id="auth-tab-register" class="seg-btn" onclick="switchAuthMode('register')">Đăng ký mới</button>
             </div>
 
-            <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-muted uppercase tracking-wider mb-1.5">Email tài khoản</label>
-                    <input type="email" required placeholder="name@example.com"
-                        class="liquid-well w-full px-4 py-2.5 rounded-2xl text-sm text-ink placeholder-slate-400 focus:border-sky-400 focus:outline-none">
+            <form onsubmit="submitAuthForm(event)">
+                <div class="form-group">
+                    <label class="form-label" for="auth-email">Email tài khoản</label>
+                    <input id="auth-email" type="email" required placeholder="ban@example.com" class="liquid-well form-input">
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold text-muted uppercase tracking-wider mb-1.5">Mật khẩu</label>
-                    <input type="password" required placeholder="••••••••"
-                        class="liquid-well w-full px-4 py-2.5 rounded-2xl text-sm text-ink placeholder-slate-400 focus:border-sky-400 focus:outline-none">
+                <div class="form-group">
+                    <label class="form-label" for="auth-pass">Mật khẩu</label>
+                    <input id="auth-pass" type="password" required placeholder="••••••••" class="liquid-well form-input">
                 </div>
-                <div id="auth-confirm-group" class="hidden">
-                    <label class="block text-xs font-semibold text-muted uppercase tracking-wider mb-1.5">Xác nhận mật khẩu</label>
-                    <input type="password" placeholder="••••••••"
-                        class="liquid-well w-full px-4 py-2.5 rounded-2xl text-sm text-ink placeholder-slate-400 focus:border-sky-400 focus:outline-none">
+                <div id="auth-confirm-wrap" class="form-group" style="display:none;">
+                    <label class="form-label" for="auth-pass2">Nhập lại mật khẩu</label>
+                    <input id="auth-pass2" type="password" placeholder="••••••••" class="liquid-well form-input">
                 </div>
 
-                <button type="submit" id="auth-submit-btn" class="btn-liquid-primary w-full py-3 rounded-full text-sm font-semibold mt-2">
-                    Đăng nhập
+                <button type="submit" id="auth-submit-label" class="btn-primary" style="width:100%; padding:13px; font-size:14.5px; margin-top:6px;">
+                    Đăng nhập ngay
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- ================= JAVASCRIPT TƯƠNG TÁC ================= -->
+    <!-- =====================================================================
+         9. JAVASCRIPT TƯƠNG TÁC ĐỘC LẬP (KHÔNG PHỤ THUỘC THƯ VIỆN NGOÀI)
+         ===================================================================== -->
     <script>
-        // 1. Hiệu ứng ánh sáng lướt theo con trỏ chuột (Specular Hover) trên các Liquid Card
-        document.querySelectorAll('.liquid-card').forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        /* 1. Hiệu ứng phản xạ ánh sáng theo tọa độ chuột trên mọi Liquid Card */
+        document.querySelectorAll('.liquid-card').forEach(function (card) {
+            card.addEventListener('mousemove', function (e) {
+                var rect = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+                card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
             });
         });
 
-        // 2. Thông báo Toast kính lỏng (Không dùng alert)
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const iconClass = type === 'success' ? 'fa-circle-check text-emerald-300' : 'fa-circle-info text-sky-300';
+        /* 2. Thông báo Toast kính mờ */
+        function showToast(text) {
+            var container = document.getElementById('toast-container');
+            var el = document.createElement('div');
+            el.className = 'toast-item';
+            el.innerHTML = '<span style="color:#00F0FF;">●</span><span>' + text + '</span>';
+            container.appendChild(el);
+            setTimeout(function () {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(10px)';
+                el.style.transition = 'all 0.25s ease';
+                setTimeout(function () { el.remove(); }, 260);
+            }, 3000);
+        }
 
-            toast.className = 'pointer-events-auto liquid-modal px-4 py-3 rounded-2xl text-xs sm:text-sm font-medium text-ink flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0';
-            toast.innerHTML = `<i class="fa-solid ${iconClass}"></i><span>${message}</span>`;
+        /* 3. Menu ≡ duy nhất góc phải */
+        var menuOpen = false;
+        function toggleMenu(e) {
+            if (e) e.stopPropagation();
+            menuOpen = !menuOpen;
+            var dropdown = document.getElementById('nav-dropdown');
+            var symbol = document.getElementById('menu-icon-symbol');
+            var btn = document.getElementById('menu-toggle-btn');
 
-            container.appendChild(toast);
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
+            if (menuOpen) {
+                dropdown.classList.add('open');
+                symbol.textContent = '✕';
+                btn.setAttribute('aria-expanded', 'true');
+            } else {
+                closeMenu();
+            }
+        }
+
+        function closeMenu() {
+            menuOpen = false;
+            var dropdown = document.getElementById('nav-dropdown');
+            var symbol = document.getElementById('menu-icon-symbol');
+            var btn = document.getElementById('menu-toggle-btn');
+            dropdown.classList.remove('open');
+            symbol.textContent = '≡';
+            btn.setAttribute('aria-expanded', 'false');
+        }
+
+        document.addEventListener('click', function (e) {
+            var dropdown = document.getElementById('nav-dropdown');
+            var btn = document.getElementById('menu-toggle-btn');
+            if (menuOpen && !dropdown.contains(e.target) && !btn.contains(e.target)) {
+                closeMenu();
+            }
+        });
+
+        /* 4. Live Network Telemetry (Bật/Tắt VPN & Đổi Server) */
+        var vpnConnected = true;
+        var currentMetrics = {
+            node: 'VN - Hà Nội IPLC',
+            down: '385.4',
+            up: '142.8',
+            ping: '18'
+        };
+
+        function toggleVpnSimulation() {
+            vpnConnected = !vpnConnected;
+            var sw = document.getElementById('vpn-power-switch');
+            var badge = document.getElementById('vpn-state-badge');
+            var sub = document.getElementById('telemetry-sub');
+            var wave = document.getElementById('wave-path');
+
+            if (vpnConnected) {
+                sw.classList.remove('off');
+                badge.classList.remove('off');
+                badge.textContent = 'CONNECTED';
+                sub.textContent = 'VLESS Reality • Tunnel Active';
+                sub.style.color = '#00F0FF';
+                document.getElementById('val-download').textContent = currentMetrics.down;
+                document.getElementById('val-upload').textContent = currentMetrics.up;
+                document.getElementById('val-ping').textContent = currentMetrics.ping;
+                wave.setAttribute('d', 'M0,32 Q30,12 60,26 T120,18 T180,28 T240,10 T300,22 T360,14');
+                showToast('Đã bật kết nối SpeedVPN 4G (' + currentMetrics.node + ')');
+            } else {
+                sw.classList.add('off');
+                badge.classList.add('off');
+                badge.textContent = 'PAUSED';
+                sub.textContent = 'Tunnel Disconnected';
+                sub.style.color = '#FDA4AF';
+                document.getElementById('val-download').textContent = '0.0';
+                document.getElementById('val-upload').textContent = '0.0';
+                document.getElementById('val-ping').textContent = '--';
+                wave.setAttribute('d', 'M0,36 L360,36');
+                showToast('Đã tạm ngắt kết nối VPN');
+            }
+        }
+
+        function selectServer(btn, nodeName, down, up, ping) {
+            document.querySelectorAll('.server-item').forEach(function (el) {
+                el.classList.remove('active');
             });
+            btn.classList.add('active');
 
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 3200);
+            currentMetrics = { node: nodeName, down: down, up: up, ping: ping };
+            document.getElementById('active-node-name').textContent = nodeName;
+
+            if (!vpnConnected) {
+                toggleVpnSimulation();
+            } else {
+                document.getElementById('val-download').textContent = down;
+                document.getElementById('val-upload').textContent = up;
+                document.getElementById('val-ping').textContent = ping;
+            }
         }
 
-        // 3. Toggle Mobile Menu
-        function toggleMobileMenu() {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-        }
-
-        // 4. Chọn Server tương tác trong Hero Widget
-        function selectHeroServer(btn, label, down, up, ping) {
-            document.querySelectorAll('.server-btn').forEach(el => {
-                el.className = 'server-btn text-left p-3 rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 flex items-center justify-between transition';
-            });
-            btn.className = 'server-btn active-server text-left p-3 rounded-2xl bg-sky-400/15 border border-sky-400/40 flex items-center justify-between transition';
-
-            document.getElementById('active-server-label').innerText = label;
-            document.getElementById('stat-download').innerText = down;
-            document.getElementById('stat-upload').innerText = up;
-            document.getElementById('stat-ping').innerText = ping;
-        }
-
-        // 5. Segmented Control Hướng dẫn cài đặt (iOS / Android / Windows & macOS)
-        const guidePlatformConfig = {
+        /* 5. Hướng dẫn cài đặt 3 nền tảng */
+        var platformData = {
             ios: {
-                title2: 'Tải ứng dụng Shadowrocket',
-                desc2: 'Cài đặt <strong class="text-ink">Shadowrocket</strong> từ App Store (hỗ trợ cấp ID Apple tải miễn phí sau khi đăng ký gói).',
-                btnText: 'Tải Shadowrocket',
-                appName: 'Shadowrocket (iOS)',
-                title3: 'Dán liên kết & Kết nối',
-                desc3: 'Mở Shadowrocket → bấm dấu <strong class="text-ink">+</strong> → chọn <strong class="text-ink">Subscribe</strong> → dán link và bật công tắc kết nối.'
+                t2: 'Tải ứng dụng Shadowrocket',
+                d2: 'Tải ứng dụng <strong>Shadowrocket</strong> trên App Store (hỗ trợ cấp tài khoản Apple ID tải miễn phí ngay sau khi đăng ký gói).',
+                b2: 'Tải Shadowrocket (iOS)',
+                t3: 'Dán liên kết & Kết nối',
+                d3: 'Mở Shadowrocket → bấm biểu tượng <strong>+</strong> góc phải → chọn <strong>Subscribe</strong> → dán liên kết và bật công tắc kết nối.'
             },
             android: {
-                title2: 'Tải v2rayNG hoặc Clash',
-                desc2: 'Cài đặt ứng dụng <strong class="text-ink">v2rayNG</strong> hoặc <strong class="text-ink">Clash Meta</strong> miễn phí trên Google Play hoặc file APK trực tiếp.',
-                btnText: 'Tải v2rayNG APK',
-                appName: 'v2rayNG (Android)',
-                title3: 'Cập nhật nhóm đăng ký',
-                desc3: 'Mở v2rayNG → vào <strong class="text-ink">Nhóm đăng ký</strong> → dán liên kết → bấm <strong class="text-ink">Cập nhật đăng ký</strong> và nhấn nút kết nối.'
+                t2: 'Tải ứng dụng v2rayNG',
+                d2: 'Cài đặt ứng dụng <strong>v2rayNG</strong> miễn phí trên Google Play hoặc tải trực tiếp gói cài đặt APK mới nhất.',
+                b2: 'Tải v2rayNG (Android)',
+                t3: 'Cập nhật nhóm đăng ký',
+                d3: 'Mở v2rayNG → chọn <strong>Nhóm đăng ký</strong> → dán Subscription Link → bấm <strong>Cập nhật đăng ký</strong> và nhấn nút kết nối.'
             },
             desktop: {
-                title2: 'Tải Clash Verge / v2rayN',
-                desc2: 'Tải phần mềm <strong class="text-ink">Clash Verge Rev</strong> cho Windows 10/11 và macOS (hỗ trợ chip Intel & Apple Silicon).',
-                btnText: 'Tải Clash Verge Rev',
-                appName: 'Clash Verge Rev (Windows / macOS)',
-                title3: 'Import Profile & Bật TUN',
-                desc3: 'Mở mục <strong class="text-ink">Profiles</strong> → dán Subscription URL → bấm <strong class="text-ink">Import</strong> và bật <strong class="text-ink">System Proxy</strong>.'
+                t2: 'Tải ứng dụng Clash Verge',
+                d2: 'Cài đặt phần mềm <strong>Clash Verge Rev</strong> cho Windows 10/11 hoặc macOS (hỗ trợ cả chip Intel & Apple Silicon).',
+                b2: 'Tải Clash Verge (PC/Mac)',
+                t3: 'Import Profile & Bật System Proxy',
+                d3: 'Vào mục <strong>Profiles</strong> → dán Subscription URL → bấm <strong>Import</strong> và bật <strong>System Proxy</strong> để sử dụng.'
             }
         };
 
-        let currentDownloadApp = 'Shadowrocket (iOS)';
+        var currentAppLabel = 'Shadowrocket (iOS)';
 
-        function switchPlatform(platform) {
-            document.querySelectorAll('.platform-tab').forEach(tab => {
-                tab.className = 'platform-tab px-5 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-2 text-muted hover:text-ink transition-all';
+        function switchPlatform(key) {
+            document.querySelectorAll('.segmented-control .seg-btn').forEach(function (btn) {
+                btn.classList.remove('active');
             });
-            const active = document.getElementById(`tab-${platform}`);
-            active.className = 'platform-tab px-5 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 bg-white text-slate-950 shadow-sm transition-all';
+            document.getElementById('seg-' + key).classList.add('active');
 
-            const cfg = guidePlatformConfig[platform];
-            document.getElementById('step2-title').innerText = cfg.title2;
-            document.getElementById('step2-desc').innerHTML = cfg.desc2;
-            document.getElementById('step2-btn-text').innerText = cfg.btnText;
-            currentDownloadApp = cfg.appName;
-            document.getElementById('step3-title').innerText = cfg.title3;
-            document.getElementById('step3-desc').innerHTML = cfg.desc3;
+            var item = platformData[key];
+            document.getElementById('guide-step2-title').textContent = item.t2;
+            document.getElementById('guide-step2-desc').innerHTML = item.d2;
+            document.getElementById('guide-step2-btn').textContent = item.b2;
+            document.getElementById('guide-step3-title').textContent = item.t3;
+            document.getElementById('guide-step3-desc').innerHTML = item.d3;
+            currentAppLabel = item.b2;
         }
 
-        function triggerAppDownload() {
-            showToast(`Đang chuẩn bị liên kết tải ${currentDownloadApp}...`, 'info');
+        function downloadCurrentApp() {
+            showToast('Đang chuẩn bị liên kết ' + currentAppLabel + '...');
         }
 
-        // 6. Accordion FAQ
-        // 3. Unified Navigation Drawer (≡) cho cả Desktop & Mobile
-        let isUnifiedMenuOpen = false;
+        /* 6. FAQ Accordion */
+        function toggleFaq(btn) {
+            var item = btn.parentElement;
+            item.classList.toggle('open');
+        }
 
-        function openUnifiedMenu() {
-            const drawer = document.getElementById('unified-menu-drawer');
-            const btn = document.getElementById('unified-menu-btn');
-            const iconHam = document.getElementById('icon-hamburger');
-            const iconClose = document.getElementById('icon-close');
+        /* 7. Modal Thanh toán QR & Cấp Subscription Link */
+        var chosenPlan = 'Gói Phổ Biến (400GB/Tháng)';
+        var chosenCarrier = 'Viettel';
 
-            isUnifiedMenuOpen = true;
-            btn.setAttribute('aria-expanded', 'true');
-            iconHam.classList.add('hidden');
-            iconClose.classList.remove('hidden');
-            iconClose.classList.add('flex');
+        function openCheckoutModal(planName, priceText) {
+            chosenPlan = planName;
+            document.getElementById('checkout-plan-title').textContent = planName;
+            document.getElementById('checkout-plan-price').textContent = priceText;
+            document.getElementById('pay-memo-code').textContent = 'SVPN' + Math.floor(1000 + Math.random() * 9000);
 
-            drawer.classList.remove('hidden');
-            requestAnimationFrame(() => {
-                drawer.classList.remove('opacity-0', '-translate-y-2', 'scale-95');
-                drawer.classList.add('opacity-100', 'translate-y-0', 'scale-100');
+            document.getElementById('checkout-step-1').style.display = 'block';
+            document.getElementById('checkout-step-2').style.display = 'none';
+            document.getElementById('checkout-modal').classList.add('show');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.remove('show');
+        }
+
+        function selectCarrier(btn) {
+            btn.parentElement.querySelectorAll('.choice-btn').forEach(function (el) {
+                el.classList.remove('active');
             });
+            btn.classList.add('active');
+            chosenCarrier = btn.getAttribute('data-carrier');
         }
 
-        function closeUnifiedMenu() {
-            if (!isUnifiedMenuOpen) return;
-            const drawer = document.getElementById('unified-menu-drawer');
-            const btn = document.getElementById('unified-menu-btn');
-            const iconHam = document.getElementById('icon-hamburger');
-            const iconClose = document.getElementById('icon-close');
+        function selectPayMethod(btn) {
+            btn.parentElement.querySelectorAll('.choice-btn').forEach(function (el) {
+                el.classList.remove('active');
+            });
+            btn.classList.add('active');
+            var method = btn.getAttribute('data-method');
+            var tag = document.getElementById('qr-tag-label');
+            var bankTitle = document.getElementById('pay-bank-title');
 
-            isUnifiedMenuOpen = false;
-            btn.setAttribute('aria-expanded', 'false');
-            iconClose.classList.add('hidden');
-            iconClose.classList.remove('flex');
-            iconHam.classList.remove('hidden');
-
-            drawer.classList.remove('opacity-100', 'translate-y-0', 'scale-100');
-            drawer.classList.add('opacity-0', '-translate-y-2', 'scale-95');
-            setTimeout(() => {
-                if (!isUnifiedMenuOpen) drawer.classList.add('hidden');
-            }, 260);
-        }
-
-        function toggleUnifiedMenu(e) {
-            if (e) e.stopPropagation();
-            if (isUnifiedMenuOpen) {
-                closeUnifiedMenu();
+            if (method === 'momo') {
+                tag.textContent = 'MOMO QR';
+                tag.style.background = '#DB2777';
+                bankTitle.textContent = 'VÍ ĐIỆN TỬ MOMO — SPEEDVPN 4G';
+                bankTitle.style.color = '#F472B6';
             } else {
-                openUnifiedMenu();
+                tag.textContent = 'VIETQR';
+                tag.style.background = '#0284C7';
+                bankTitle.textContent = 'MB BANK — NGÂN HÀNG QUÂN ĐỘI';
+                bankTitle.style.color = '#00F0FF';
             }
         }
 
-        function handleConfirmPayment(e) {
+        function confirmPayment(e) {
             e.preventDefault();
-            const contact = document.getElementById('customer-contact').value.trim();
-            const carrier = document.querySelector('input[name="carrier"]:checked').value;
-            const randomToken = Math.random().toString(36).substring(2, 10) + Math.random().toString(36).substring(2, 8);
+            var contact = document.getElementById('input-contact').value.trim();
+            var token = Math.random().toString(36).substring(2, 10) + Math.random().toString(36).substring(2, 8);
+            var subUrl = 'https://sub.speedvpn4g.vn/api/v1/subscribe?token=' + token + '&isp=' + chosenCarrier.toLowerCase();
 
-            document.getElementById('success-plan-name').innerText = selectedPlanName;
-            document.getElementById('success-carrier').innerText = carrier;
-            document.getElementById('subscription-link-input').value = `https://sub.speedvpn4g.vn/api/v1/subscribe?token=${randomToken}&isp=${carrier.toLowerCase()}`;
+            document.getElementById('done-plan-name').textContent = chosenPlan;
+            document.getElementById('done-carrier-name').textContent = chosenCarrier;
+            document.getElementById('generated-sub-link').value = subUrl;
 
-            document.getElementById('checkout-step-form').classList.add('hidden');
-            document.getElementById('checkout-step-success').classList.remove('hidden');
-
-            showToast(`Đã kích hoạt gói cước cho ${contact}!`);
+            document.getElementById('checkout-step-1').style.display = 'none';
+            document.getElementById('checkout-step-2').style.display = 'block';
+            showToast('Đã kích hoạt gói cho ' + contact);
         }
 
-        function copySubscriptionLink() {
-            const input = document.getElementById('subscription-link-input');
+        function copySubLink() {
+            var input = document.getElementById('generated-sub-link');
             input.select();
             input.setSelectionRange(0, 99999);
             try {
                 document.execCommand('copy');
                 showToast('Đã sao chép Subscription Link!');
             } catch (err) {
-                showToast('Vui lòng bôi đen và sao chép thủ công.', 'info');
+                showToast('Vui lòng bôi đen và sao chép thủ công.');
             }
         }
 
-        // 8. Modal Đăng nhập / Tạo tài khoản mới
-        function openAuthModal(mode = 'login') {
-            switchAuthTab(mode);
-            const modal = document.getElementById('auth-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+        /* 8. Modal Đăng nhập / Đăng ký */
+        function openAuthModal(mode) {
+            switchAuthMode(mode || 'login');
+            document.getElementById('auth-modal').classList.add('show');
         }
 
         function closeAuthModal() {
-            const modal = document.getElementById('auth-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            document.getElementById('auth-modal').classList.remove('show');
         }
 
-        function switchAuthTab(mode) {
-            const loginTab = document.getElementById('auth-tab-login');
-            const regTab = document.getElementById('auth-tab-register');
-            const confirmGroup = document.getElementById('auth-confirm-group');
-            const submitBtn = document.getElementById('auth-submit-btn');
+        function switchAuthMode(mode) {
+            var tabLogin = document.getElementById('auth-tab-login');
+            var tabReg = document.getElementById('auth-tab-register');
+            var confirmWrap = document.getElementById('auth-confirm-wrap');
+            var submitBtn = document.getElementById('auth-submit-label');
 
-            if (mode === 'login') {
-                loginTab.className = 'px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-950 shadow-sm transition';
-                regTab.className = 'px-5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-muted hover:text-ink transition';
-                confirmGroup.classList.add('hidden');
-                submitBtn.innerText = 'Đăng nhập';
+            if (mode === 'register') {
+                tabReg.classList.add('active');
+                tabLogin.classList.remove('active');
+                confirmWrap.style.display = 'block';
+                submitBtn.textContent = 'Tạo tài khoản mới';
             } else {
-                regTab.className = 'px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-950 shadow-sm transition';
-                loginTab.className = 'px-5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-muted hover:text-ink transition';
-                confirmGroup.classList.remove('hidden');
-                submitBtn.innerText = 'Tạo tài khoản mới';
+                tabLogin.classList.add('active');
+                tabReg.classList.remove('active');
+                confirmWrap.style.display = 'none';
+                submitBtn.textContent = 'Đăng nhập ngay';
             }
         }
 
-        // Đóng modal & menu ≡ khi click ra ngoài vùng kính
-        window.addEventListener('click', (e) => {
-            if (e.target === document.getElementById('checkout-modal')) closeCheckoutModal();
-            if (e.target === document.getElementById('auth-modal')) closeAuthModal();
+        function submitAuthForm(e) {
+            e.preventDefault();
+            var email = document.getElementById('auth-email').value.trim();
+            closeAuthModal();
+            showToast('Xin chào ' + email + '! Đã đăng nhập thành công.');
+        }
 
-            const drawer = document.getElementById('unified-menu-drawer');
-            const menuBtn = document.getElementById('unified-menu-btn');
-            if (isUnifiedMenuOpen && drawer && !drawer.contains(e.target) && !menuBtn.contains(e.target)) {
-                closeUnifiedMenu();
+        function handleBackdropClose(e, modalId) {
+            if (e.target.id === modalId) {
+                document.getElementById(modalId).classList.remove('show');
             }
-        });
+        }
     </script>
 </body>
 </html>
