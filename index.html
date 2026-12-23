@@ -587,7 +587,7 @@
                                 </div>
                             </div>
                             <div class="well-box" style="display:grid;gap:10px;font-size:13px;">
-                                <div style="display:flex;justify-content:space-between;gap:12px;">
+                                <div id="acc-plan-row" style="display:none;justify-content:space-between;gap:12px;">
                                     <span style="color:var(--ink-muted);">Gói hiện tại</span>
                                     <strong id="acc-profile-plan" style="color:var(--accent-2);">--</strong>
                                 </div>
@@ -829,7 +829,7 @@
                 if (pass !== pass2) return fail('Mật khẩu nhập lại không khớp.');
                 if (users.some(x => x.email === email)) return fail('Tài khoản đã tồn tại.');
                 const token = Math.random().toString(36).slice(2, 10);
-                const user = { name: name || email.split('@')[0], email, pass, plan: 'Gói 5K (7 ngày)', subUrl: `https://speedvpn4g.env.pm/api/v1/sub?token=${token}` };
+                const user = { name: name || email.split('@')[0], email, pass, plan: '', subUrl: `https://speedvpn4g.env.pm/api/v1/sub?token=${token}` };
                 users.push(user);
                 localStorage.setItem(USERS_KEY, JSON.stringify(users));
                 localStorage.setItem(SESSION_KEY, JSON.stringify(user));
@@ -890,7 +890,7 @@
             document.getElementById('rail-user-label').textContent = u ? u.email : 'Khách';
             document.getElementById('rail-logout-btn').style.display = u ? 'inline-flex' : 'none';
             document.getElementById('acc-logout-btn').style.display = u ? 'inline-flex' : 'none';
-            document.getElementById('acc-plan-txt').textContent = u ? `${u.name} • ${u.plan}` : 'Chưa đăng nhập';
+            document.getElementById('acc-plan-txt').textContent = u ? (u.plan ? `${u.name} • ${u.plan}` : u.name) : 'Chưa đăng nhập';
             document.getElementById('acc-sub-txt').textContent = sub;
 
             const authBox = document.getElementById('acc-auth-box');
@@ -904,7 +904,14 @@
                 if (avatar) avatar.textContent = (u.name || u.email || 'U').trim().charAt(0).toUpperCase();
                 document.getElementById('acc-profile-name').textContent = u.name || u.email.split('@')[0];
                 document.getElementById('acc-profile-email').textContent = u.email;
-                document.getElementById('acc-profile-plan').textContent = u.plan || 'Chưa kích hoạt';
+                const planRow = document.getElementById('acc-plan-row');
+                const planEl = document.getElementById('acc-profile-plan');
+                if (u.plan) {
+                    if (planRow) planRow.style.display = 'flex';
+                    if (planEl) planEl.textContent = u.plan;
+                } else {
+                    if (planRow) planRow.style.display = 'none';
+                }
             }
         }
 
@@ -1071,7 +1078,7 @@
                     name: name || email.split('@')[0],
                     email,
                     pass,
-                    plan: 'Gói 5K (7 ngày)',
+                    plan: '',
                     subUrl: `https://speedvpn4g.env.pm/api/v1/sub?token=${token}`
                 };
                 users.push(user);
