@@ -539,15 +539,24 @@
         const USERS_KEY = 'svpn4g_os_users';
         const SESSION_KEY = 'svpn4g_os_session';
         const TITLES = { home: 'Tổng quan', features: 'Tính năng', pricing: 'Bảng giá', guide: 'Cài đặt App', faq: 'Hỏi đáp', account: 'Tài khoản' };
+        const PAGE_PATHS = {
+            home: '/',
+            features: '/tinh-nang',
+            pricing: '/bang-gia',
+            guide: '/cai-dat',
+            faq: '/hoi-dap',
+            account: '/tai-khoan'
+        };
+        const PATH_TO_PAGE = Object.fromEntries(Object.entries(PAGE_PATHS).map(([k, v]) => [v, k]));
         const PLANS = [
-            { name: 'Gói 5K', price: '5.000đ', duration: '7 ngày', spec: '100GB • 1 thiết bị' },
-            { name: 'Gói 15K', price: '15.000đ', duration: '30 ngày', spec: '250GB • 1 thiết bị' },
-            { name: 'Gói 35K', price: '35.000đ', duration: '30 ngày', spec: '600GB • 2 thiết bị' },
-            { name: 'Gói 99K', price: '99.000đ', duration: '30 ngày', spec: 'Không giới hạn • 3 thiết bị' },
-            { name: 'Gói 250K', price: '250.000đ', duration: 'Vĩnh viễn', spec: 'VIP • 2 thiết bị' },
-            { name: 'Gói 500K', price: '500.000đ', duration: 'Vĩnh viễn', spec: 'VIP+ • 4 thiết bị' },
-            { name: 'Gói 900K', price: '900.000đ', duration: 'Vĩnh viễn', spec: 'IPLC • 6 thiết bị' },
-            { name: 'Gói 1.500K', price: '1.500.000đ', duration: 'Vĩnh viễn', spec: 'Max • 10 thiết bị' }
+            { name: 'Gói 5K', duration: '7 ngày', price: '5.000đ', spec: '50GB • 1 thiết bị • Dùng thử' },
+            { name: 'Gói 15K', duration: '30 ngày', price: '15.000đ', spec: '150GB • 1 thiết bị • Cơ bản' },
+            { name: 'Gói 25K', duration: '30 ngày', price: '25.000đ', spec: '300GB • 2 thiết bị • Phổ thông' },
+            { name: 'Gói 39K', duration: '30 ngày', price: '39.000đ', spec: '500GB • 2 thiết bị • Tốc độ cao' },
+            { name: 'Gói 59K', duration: '30 ngày', price: '59.000đ', spec: '1.000GB • 3 thiết bị • IPLC' },
+            { name: 'Gói 99K', duration: '30 ngày', price: '99.000đ', spec: 'Không giới hạn • 5 thiết bị • VIP' },
+            { name: 'Gói 250K', duration: 'Vĩnh viễn', price: '250.000đ', spec: 'Trọn đời • 2 thiết bị • VIP' },
+            { name: 'Gói 399K', duration: 'Vĩnh viễn', price: '399.000đ', spec: 'Trọn đời • 5 thiết bị • Ưu tiên' }
         ];
 
         let tunnelOn = true;
@@ -556,22 +565,48 @@
 
         function toast(msg) {
             const wrap = document.getElementById('toast-wrap');
+            if (!wrap) return;
             const el = document.createElement('div');
             el.className = 'toast-msg';
             el.textContent = msg;
             wrap.appendChild(el);
-            setTimeout(() => el.remove(), 2500);
+            setTimeout(() => el.remove(), 2600);
         }
 
-        function goPage(key) {
+        function goPage(key, pushHistory = true) {
             document.querySelectorAll('.view-pane').forEach(p => p.classList.remove('active'));
             (document.getElementById('pane-' + key) || document.getElementById('pane-home')).classList.add('active');
             document.querySelectorAll('.rail-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === key));
-            document.getElementById('topbar-page-label').textContent = TITLES[key] || 'Tổng quan';
+            const title = TITLES[key] || 'Tổng quan';
+            document.getElementById('topbar-page-label').textContent = title;
+            document.title = `${title} — SpeedVPN 4G`;
             document.getElementById('quick-menu-pop').classList.remove('open');
             document.getElementById('app-shell').classList.remove('mobile-rail-open');
+            if (pushHistory && window.location.protocol !== 'file:') {
+                const targetPath = PAGE_PATHS[key] || '/';
+                if (window.location.pathname !== targetPath) {
+                    window.history.pushState({ page: key }, '', targetPath);
+                }
+            }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+
+        function initCleanUrl() {
+            if (window.location.protocol === 'file:') return;
+            let p = window.location.pathname.replace(/\/+$/, '') || '/';
+            if (p === '/index.html') {
+                p = '/';
+                window.history.replaceState({ page: 'home' }, '', '/');
+            }
+            const pageKey = PATH_TO_PAGE[p] || 'home';
+            goPage(pageKey, false);
+        }
+
+        window.addEventListener('popstate', (e) => {
+            const p = window.location.pathname.replace(/\/+$/, '') || '/';
+            const pageKey = (e.state && e.state.page) || PATH_TO_PAGE[p] || 'home';
+            goPage(pageKey, false);
+        });
 
         function toggleQuickMenu(e) {
             e.stopPropagation();
@@ -758,6 +793,7 @@
         filterPlans('all', document.querySelector('.filter-bar .filter-pill'));
         syncUI();
         syncGate();
+        initCleanUrl();
     </script>
 </body>
 </html>
