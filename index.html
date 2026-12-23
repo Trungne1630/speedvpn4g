@@ -307,6 +307,17 @@
         .modal-backdrop.open { display: flex; }
         .qr-box { background: #fff; padding: 14px; border-radius: 18px; display: inline-flex; margin: 14px auto; }
         .qr-box img { width: 210px; height: 210px; display: block; border-radius: 8px; }
+
+        /* Dashboard (ảnh mẫu) */
+        .dash-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 16px 20px; border-radius: 20px; margin-top: 22px; align-items: center; }
+        .dash-main-grid { display: grid; grid-template-columns: 0.95fr 1.25fr; gap: 18px; margin-top: 16px; }
+        .dash-sub-card { padding: 22px; border-radius: 22px; position: relative; overflow: hidden; }
+        .dash-quick-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+        .dash-quick-btn { padding: 14px 10px; border-radius: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: #f8fafc; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; }
+        .dash-quick-btn:hover { border-color: rgba(0,240,255,0.45); background: rgba(0,240,255,0.1); }
+        .floating-dock { position: fixed; right: 18px; bottom: 18px; z-index: 95; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+        .dock-tip { padding: 8px 12px; border-radius: 12px; font-size: 12px; background: rgba(15,23,42,0.92); border: 1px solid rgba(255,255,255,0.16); color: #f8fafc; }
+        @media (max-width: 900px) { .dash-strip { grid-template-columns: 1fr 1fr; } .dash-main-grid { grid-template-columns: 1fr; } .dash-quick-grid { grid-template-columns: repeat(2, 1fr); } }
     </style>
 </head>
 <body>
@@ -407,6 +418,74 @@
                             <button type="button" class="node-btn" onclick="switchTelemetryNode(this, 'SG-IPLC • Singapore', '448.0', '182.6', '27')"><strong>SG-IPLC</strong><small style="color:#6EE7B7;">27ms</small></button>
                             <button type="button" class="node-btn" onclick="switchTelemetryNode(this, 'HK-VIP • Hồng Kông', '426.8', '171.4', '32')"><strong>HK-VIP</strong><small style="color:#7DD3FC;">32ms</small></button>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Thanh thông tin tài khoản & Cộng đồng -->
+                <div class="liquid-glass dash-strip">
+                    <div><div class="plan-meta">Thông tin tài khoản</div><strong id="dash-user-email">guest@speedvpn4g.env.pm</strong></div>
+                    <div><div class="plan-meta">Ngày tham gia</div><strong id="dash-join-date">26/11/2026</strong></div>
+                    <div><div class="plan-meta">Cộng đồng SpeedVPN 4G</div><div style="display:flex;gap:8px;margin-top:4px;"><a href="https://t.me" target="_blank" rel="noopener" class="btn-primary" style="padding:6px 12px;font-size:12px;">Telegram ↗</a><a href="https://zalo.me" target="_blank" rel="noopener" class="btn-glass" style="padding:6px 12px;font-size:12px;">Zalo ↗</a></div></div>
+                    <div style="text-align:right;"><button type="button" class="btn-glass" style="padding:8px 14px;font-size:12.5px;" onclick="navigatePage('account')">Thông tin Người Dùng ↗</button></div>
+                </div>
+
+                <!-- Gói đang sử dụng & Biểu đồ dung lượng 7 ngày -->
+                <div class="dash-main-grid">
+                    <div class="liquid-card dash-sub-card">
+                        <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11.5px;letter-spacing:0.06em;color:var(--text-secondary);">GÓI ĐANG SỬ DỤNG</span><span class="power-status-pill active">• Đang hoạt động</span></div>
+                        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;"><h3 id="dash-plan-name" style="font-size:26px;font-weight:800;">VNBasic</h3><span class="plan-meta">Hết hạn 12/1/2027</span></div>
+                        <div class="plan-meta">4G / 5G VPN</div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;">
+                            <div><div class="plan-meta">Dung lượng còn lại</div><div style="font-family:var(--font-mono);font-size:30px;font-weight:800;color:#00f0ff;">988,69 GB</div><div class="plan-meta">Đã dùng 11,31 GB / 1.000 GB</div></div>
+                            <div class="liquid-well" style="width:68px;height:68px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:12px;"><strong>1,13%</strong><span style="font-size:9px;color:var(--text-secondary);">đã dùng</span></div>
+                        </div>
+                        <div class="plan-meta" style="margin-top:14px;">Thiết bị Online: <strong style="color:#fff;">0/1</strong></div>
+                        <button type="button" class="btn-glass" style="width:100%;margin-top:16px;padding:12px 16px;justify-content:space-between;" onclick="navigatePage('guide')"><span>☁️ Đồng Bộ Máy Chủ VỀ APP</span><span>→</span></button>
+                    </div>
+
+                    <div class="liquid-card dash-sub-card">
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                            <div><span style="font-size:11.5px;letter-spacing:0.06em;color:var(--text-secondary);">TÀI KHOẢN CỦA BẠN</span><h3 style="font-size:22px;font-weight:800;">Dung lượng sử dụng</h3><div class="plan-meta">7 ngày có dữ liệu gần nhất</div></div>
+                            <div style="font-family:var(--font-mono);font-size:24px;font-weight:800;color:#60a5fa;">4,47 GB</div>
+                        </div>
+                        <div class="liquid-well" style="margin-top:14px;padding:14px;border-radius:16px;">
+                            <svg id="usage-chart-svg" viewBox="0 0 520 155" width="100%" height="155">
+                                <line x1="42" y1="20" x2="500" y2="20" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4"/>
+                                <line x1="42" y1="74" x2="500" y2="74" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4"/>
+                                <line x1="42" y1="128" x2="500" y2="128" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4"/>
+                                <text x="0" y="24" fill="#94a3b8" font-size="10">1.52 GB</text>
+                                <text x="0" y="78" fill="#94a3b8" font-size="10">776 MB</text>
+                                <text x="14" y="132" fill="#94a3b8" font-size="10">0 KB</text>
+                                <polygon points="56,76 130,20 204,64 278,86 352,114 426,126 500,104 500,128 56,128" fill="rgba(59,130,246,0.22)"/>
+                                <polyline fill="none" stroke="#60a5fa" stroke-width="2.5" points="56,76 130,20 204,64 278,86 352,114 426,126 500,104"/>
+                                <circle cx="56" cy="76" r="4" fill="#fff" stroke="#60a5fa" stroke-width="2"><title>16/12: 776 MB</title></circle>
+                                <circle cx="130" cy="20" r="4" fill="#fff" stroke="#60a5fa" stroke-width="2"><title>17/12: 1.52 GB</title></circle>
+                                <circle cx="204" cy="64" r="4" fill="#fff" stroke="#60a5fa" stroke-width="2"><title>18/12: 960 MB</title></circle>
+                                <circle cx="278" cy="86" r="4" fill="#fff" stroke="#60a5fa" stroke-width="2"><title>19/12: 640 MB</title></circle>
+                                <circle cx="352" cy="114" r="4" fill="#fff" stroke="#60a5fa" stroke-width="2"><title>20/12: 240 MB</title></circle>
+                                <circle cx="426" cy="126" r="4" fill="#fff" stroke="#60a5fa" stroke-width="2"><title>21/12: 80 MB</title></circle>
+                                <circle cx="500" cy="104" r="4" fill="#fff" stroke="#60a5fa" stroke-width="2"><title>22/12: 390 MB</title></circle>
+                            </svg>
+                            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);padding:0 12px;">
+                                <span>16/12</span><span>17/12</span><span>18/12</span><span>19/12</span><span>20/12</span><span>21/12</span><span>22/12</span>
+                            </div>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12.5px;color:var(--text-secondary);">
+                            <span>Tải xuống: <strong style="color:#fff;">4,24 GB</strong> • Tải lên: <strong style="color:#fff;">226,68 MB</strong></span>
+                            <button type="button" style="background:none;border:none;color:#60a5fa;cursor:pointer;font-size:12.5px;" onclick="navigatePage('account')">Xem chi tiết →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Truy cập nhanh -->
+                <div style="margin-top:20px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:14px;">Truy cập nhanh</strong><button type="button" style="background:none;border:none;color:#60a5fa;cursor:pointer;font-size:12.5px;" onclick="navigatePage('pricing')">Mua Gói VPN ↗</button></div>
+                    <div class="dash-quick-grid">
+                        <button type="button" class="dash-quick-btn" onclick="navigatePage('pricing')"><span>↺</span><span>Gia hạn gói</span></button>
+                        <button type="button" class="dash-quick-btn" onclick="openQrModal('Lấy ID Apple')"><span></span><span>Lấy ID Apple</span></button>
+                        <button type="button" class="dash-quick-btn" onclick="copyAccountEndpoint()"><span>🔑</span><span>Reset Link Server</span></button>
+                        <button type="button" class="dash-quick-btn" onclick="navigatePage('guide')"><span>📖</span><span>Hướng Dẫn Sử Dụng</span></button>
+                        <button type="button" class="dash-quick-btn" onclick="navigatePage('faq')"><span>🎧</span><span>Trung tâm Ticket Hỗ trợ</span></button>
                     </div>
                 </div>
             </div>
@@ -585,11 +664,11 @@
         <div class="liquid-card" style="width:min(370px,100%);padding:24px;text-align:center;">
             <h3 id="qr-modal-title" style="font-size:18px;font-weight:800;">Quét mã QR</h3>
             <p style="font-size:12.5px;color:var(--text-secondary);margin-top:6px;">Quét mã bằng ứng dụng VPN để tự động thêm cấu hình.</p>
-            <div class="qr-box"><img id="qr-modal-img" src="" alt="Mã QR SpeedVPN 4G" onerror="this.src='https://placehold.co/210x210/ffffff/0f172a?text=QR+Error'"></div>
-            <div style="display:flex;gap:10px;">
-                <button type="button" class="btn-glass" style="flex:1;padding:11px;" onclick="copyAccountEndpoint()">Sao chép Link</button>
-                <button type="button" class="btn-primary" style="flex:1;padding:11px;" onclick="closeQrModal()">Đóng</button>
-            </div>
+    <div class="floating-dock">
+        <div class="dock-tip">Cần giúp thì mở mục Hỗ trợ nhé. 🐹</div>
+        <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-glass" style="padding:8px 14px;font-size:12.5px;background:rgba(124,58,237,0.85);color:#fff;" onclick="playMiniGame()">🎮 Mini game</button>
+            <button type="button" class="btn-primary" style="padding:8px 14px;font-size:12.5px;" onclick="navigatePage('faq')">💬 Hỗ trợ</button>
         </div>
     </div>
 
@@ -878,8 +957,24 @@
             document.getElementById('qr-modal').classList.remove('open');
         }
 
+        function playMiniGame() {
+            const ping = Math.floor(11 + Math.random() * 14);
+            showToast(`Mini game Ping Test: ${ping}ms — Tuyến VN-01 đạt điểm S+!`);
+        }
+
+        function syncDashboardFromSession() {
+            const raw = localStorage.getItem(STORAGE_SESSION);
+            if (!raw) return;
+            try {
+                const u = JSON.parse(raw);
+                document.getElementById('dash-user-email').textContent = u.email || 'guest@speedvpn4g.env.pm';
+                if (u.plan) document.getElementById('dash-plan-name').textContent = u.plan;
+            } catch (_) {}
+        }
+
         renderPlans();
         renderSessionUI();
+        syncDashboardFromSession();
         updateAuthGate();
     </script>
 </body>
