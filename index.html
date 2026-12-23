@@ -486,6 +486,33 @@
             background: none; border: none; color: #cbd5e1; font-size: 12px; cursor: pointer; padding: 0;
         }
         .auth-footer-links button:hover, .auth-footer-links button.active { color: var(--accent); text-decoration: underline; }
+        .gate-page-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+            padding: 5px;
+            border-radius: 12px;
+            background: rgba(7, 10, 16, 0.85);
+            border: 1px solid var(--line);
+            margin-bottom: 16px;
+        }
+        .gate-page-tab {
+            padding: 8px 10px;
+            border-radius: 9px;
+            border: none;
+            background: transparent;
+            color: var(--ink-muted);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+        .gate-page-tab.active {
+            background: #2563eb;
+            color: #fff;
+        }
+        .gate-page-view { display: none; }
+        .gate-page-view.active { display: block; animation: riseIn 0.18s ease; }
         @media (max-width: 780px) {
             .auth-card-split { grid-template-columns: 1fr; }
             .auth-banner-pane { min-height: 170px; border-right: none; border-bottom: 1px solid rgba(148, 163, 184, 0.14); }
@@ -835,76 +862,94 @@
                 <p style="font-size:13px;color:#cbd5e1;line-height:1.55;">Quản lý gói dịch vụ, cấu hình và tài khoản đồng bộ trên mọi thiết bị.</p>
             </div>
             <div class="auth-form-pane">
-                <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;color:var(--ink-muted);text-transform:uppercase;">SpeedVPN 4G</div>
-                <h3 id="gate-heading" style="font-size:22px;font-weight:800;margin:2px 0 16px;">Đăng nhập</h3>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                    <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;color:var(--ink-muted);text-transform:uppercase;">SpeedVPN 4G</div>
+                    <span id="gate-route-badge" style="font-family:var(--font-mono);font-size:11px;color:var(--accent);">/dang-nhap</span>
+                </div>
+                <h3 id="gate-heading" style="font-size:22px;font-weight:800;margin:2px 0 12px;">Đăng nhập</h3>
 
-                <form id="gate-form-login" onsubmit="onGateSubmit(event, 'login')">
-                    <div class="field"><label for="gate-email">Email</label><input id="gate-email" type="text" required placeholder="user@speedvpn4g.env.pm"></div>
-                    <div class="field">
-                        <label for="gate-pass">Mật khẩu</label>
-                        <div class="pass-wrap">
-                            <input id="gate-pass" type="password" required minlength="6" placeholder="••••••••">
-                            <button type="button" class="pass-toggle" onclick="togglePassVisibility('gate-pass', this)">Hiện</button>
-                        </div>
-                    </div>
-                    <div id="gate-err-login" style="display:none;color:var(--danger);font-size:12.5px;margin-bottom:10px;"></div>
-                    <button type="submit" class="auth-primary-btn">Đăng nhập</button>
-                </form>
+                <div class="gate-page-tabs" role="tablist" aria-label="Chọn trang trước khi vào web">
+                    <button type="button" id="gate-tab-login" class="gate-page-tab active" onclick="openGatePage('login')">1. Đăng nhập</button>
+                    <button type="button" id="gate-tab-register" class="gate-page-tab" onclick="openGatePage('register')">2. Đăng ký</button>
+                    <button type="button" id="gate-tab-forgot" class="gate-page-tab" onclick="openGatePage('forgot')">3. Quên mật khẩu</button>
+                </div>
 
-                <form id="gate-form-register" style="display:none;" onsubmit="onGateSubmit(event, 'register')">
-                    <div class="field"><label for="gate-reg-email">Email</label><input id="gate-reg-email" type="text" required placeholder="user@speedvpn4g.env.pm"></div>
-                    <div class="field">
-                        <label for="gate-reg-pass">Mật khẩu</label>
-                        <div class="pass-wrap">
-                            <input id="gate-reg-pass" type="password" required minlength="6" placeholder="Tối thiểu 6 ký tự">
-                            <button type="button" class="pass-toggle" onclick="togglePassVisibility('gate-reg-pass', this)">Hiện</button>
+                <!-- TRANG RIÊNG 1: ĐĂNG NHẬP -->
+                <div id="gate-page-login" class="gate-page-view active">
+                    <form id="gate-form-login" onsubmit="onGateSubmit(event, 'login')">
+                        <div class="field"><label for="gate-email">Email</label><input id="gate-email" type="text" required placeholder="user@speedvpn4g.env.pm"></div>
+                        <div class="field">
+                            <label for="gate-pass">Mật khẩu</label>
+                            <div class="pass-wrap">
+                                <input id="gate-pass" type="password" required minlength="6" placeholder="••••••••">
+                                <button type="button" class="pass-toggle" onclick="togglePassVisibility('gate-pass', this)">Hiện</button>
+                            </div>
                         </div>
-                    </div>
-                    <div class="field">
-                        <label for="gate-reg-pass2">Nhập lại mật khẩu</label>
-                        <div class="pass-wrap">
-                            <input id="gate-reg-pass2" type="password" required minlength="6" placeholder="••••••••">
-                            <button type="button" class="pass-toggle" onclick="togglePassVisibility('gate-reg-pass2', this)">Hiện</button>
-                        </div>
-                    </div>
-                    <div class="field"><label for="gate-reg-invite">Mã mời (nếu có)</label><input id="gate-reg-invite" type="text" placeholder="SVPN4G"></div>
-                    <div id="gate-err-register" style="display:none;color:var(--danger);font-size:12.5px;margin-bottom:10px;"></div>
-                    <button type="submit" class="auth-primary-btn">Đăng ký</button>
-                </form>
+                        <div id="gate-err-login" style="display:none;color:var(--danger);font-size:12.5px;margin-bottom:10px;"></div>
+                        <button type="submit" class="auth-primary-btn">Đăng nhập &amp; Vào web</button>
+                    </form>
+                </div>
 
-                <form id="gate-form-forgot" style="display:none;" onsubmit="onForgotSubmit(event, 'gate')">
-                    <div class="field"><label for="gate-fg-email">Email</label><input id="gate-fg-email" type="text" required placeholder="user@speedvpn4g.env.pm"></div>
-                    <div class="field">
-                        <label for="gate-fg-code">Mã xác nhận email</label>
-                        <div style="display:flex;gap:8px;">
-                            <input id="gate-fg-code" type="text" required placeholder="6 số" style="flex:1;padding:11px 13px;border-radius:var(--radius-md);border:1px solid var(--line);background:#090d16;color:var(--ink);">
-                            <button type="button" class="btn-ghost" onclick="sendResetCode('gate')">Gửi mã</button>
+                <!-- TRANG RIÊNG 2: ĐĂNG KÝ -->
+                <div id="gate-page-register" class="gate-page-view">
+                    <form id="gate-form-register" onsubmit="onGateSubmit(event, 'register')">
+                        <div class="field"><label for="gate-reg-email">Email</label><input id="gate-reg-email" type="text" required placeholder="user@speedvpn4g.env.pm"></div>
+                        <div class="field">
+                            <label for="gate-reg-pass">Mật khẩu</label>
+                            <div class="pass-wrap">
+                                <input id="gate-reg-pass" type="password" required minlength="6" placeholder="Tối thiểu 6 ký tự">
+                                <button type="button" class="pass-toggle" onclick="togglePassVisibility('gate-reg-pass', this)">Hiện</button>
+                            </div>
                         </div>
-                    </div>
-                    <div class="field">
-                        <label for="gate-fg-pass">Mật khẩu mới</label>
-                        <div class="pass-wrap">
-                            <input id="gate-fg-pass" type="password" required minlength="6" placeholder="••••••••">
-                            <button type="button" class="pass-toggle" onclick="togglePassVisibility('gate-fg-pass', this)">Hiện</button>
+                        <div class="field">
+                            <label for="gate-reg-pass2">Nhập lại mật khẩu</label>
+                            <div class="pass-wrap">
+                                <input id="gate-reg-pass2" type="password" required minlength="6" placeholder="••••••••">
+                                <button type="button" class="pass-toggle" onclick="togglePassVisibility('gate-reg-pass2', this)">Hiện</button>
+                            </div>
                         </div>
-                    </div>
-                    <div class="field">
-                        <label for="gate-fg-pass2">Xác nhận mật khẩu mới</label>
-                        <div class="pass-wrap">
-                            <input id="gate-fg-pass2" type="password" required minlength="6" placeholder="••••••••">
-                            <button type="button" class="pass-toggle" onclick="togglePassVisibility('gate-fg-pass2', this)">Hiện</button>
+                        <div class="field"><label for="gate-reg-invite">Mã mời (nếu có)</label><input id="gate-reg-invite" type="text" placeholder="SVPN4G"></div>
+                        <div id="gate-err-register" style="display:none;color:var(--danger);font-size:12.5px;margin-bottom:10px;"></div>
+                        <button type="submit" class="auth-primary-btn">Đăng ký &amp; Vào web</button>
+                    </form>
+                </div>
+
+                <!-- TRANG RIÊNG 3: QUÊN MẬT KHẨU -->
+                <div id="gate-page-forgot" class="gate-page-view">
+                    <form id="gate-form-forgot" onsubmit="onForgotSubmit(event, 'gate')">
+                        <div class="field"><label for="gate-fg-email">Email</label><input id="gate-fg-email" type="text" required placeholder="user@speedvpn4g.env.pm"></div>
+                        <div class="field">
+                            <label for="gate-fg-code">Mã xác nhận email</label>
+                            <div style="display:flex;gap:8px;">
+                                <input id="gate-fg-code" type="text" required placeholder="6 số" style="flex:1;padding:11px 13px;border-radius:var(--radius-md);border:1px solid var(--line);background:#090d16;color:var(--ink);">
+                                <button type="button" class="btn-ghost" onclick="sendResetCode('gate')">Gửi mã</button>
+                            </div>
                         </div>
-                    </div>
-                    <div id="gate-err-forgot" style="display:none;color:var(--danger);font-size:12.5px;margin-bottom:10px;"></div>
-                    <button type="submit" class="auth-primary-btn">Đặt lại mật khẩu</button>
-                </form>
+                        <div class="field">
+                            <label for="gate-fg-pass">Mật khẩu mới</label>
+                            <div class="pass-wrap">
+                                <input id="gate-fg-pass" type="password" required minlength="6" placeholder="••••••••">
+                                <button type="button" class="pass-toggle" onclick="togglePassVisibility('gate-fg-pass', this)">Hiện</button>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="gate-fg-pass2">Xác nhận mật khẩu mới</label>
+                            <div class="pass-wrap">
+                                <input id="gate-fg-pass2" type="password" required minlength="6" placeholder="••••••••">
+                                <button type="button" class="pass-toggle" onclick="togglePassVisibility('gate-fg-pass2', this)">Hiện</button>
+                            </div>
+                        </div>
+                        <div id="gate-err-forgot" style="display:none;color:var(--danger);font-size:12.5px;margin-bottom:10px;"></div>
+                        <button type="submit" class="auth-primary-btn">Đặt lại mật khẩu</button>
+                    </form>
+                </div>
 
                 <div class="auth-footer-links">
-                    <button type="button" id="gate-link-login" class="active" onclick="setGateMode('login')">Đăng nhập</button>
+                    <button type="button" id="gate-link-login" class="active" onclick="openGatePage('login')">Trang Đăng nhập</button>
                     <span>•</span>
-                    <button type="button" id="gate-link-register" onclick="setGateMode('register')">Đăng ký</button>
+                    <button type="button" id="gate-link-register" onclick="openGatePage('register')">Trang Đăng ký</button>
                     <span>•</span>
-                    <button type="button" id="gate-link-forgot" onclick="setGateMode('forgot')">Quên mật khẩu</button>
+                    <button type="button" id="gate-link-forgot" onclick="openGatePage('forgot')">Trang Quên mật khẩu</button>
                 </div>
             </div>
         </div>
@@ -957,37 +1002,37 @@
 
         function applyAuthModeUI(prefix, mode) {
             const headings = { login: 'Đăng nhập', register: 'Đăng ký', forgot: 'Quên mật khẩu' };
+            const routes = { login: '/dang-nhap', register: '/dang-ky', forgot: '/quen-mat-khau' };
             const h = document.getElementById(`${prefix}-heading`);
             if (h) h.textContent = headings[mode] || 'Đăng nhập';
+            if (prefix === 'gate') {
+                const badge = document.getElementById('gate-route-badge');
+                if (badge) badge.textContent = routes[mode] || '/dang-nhap';
+                document.title = `${headings[mode] || 'Đăng nhập'} — SpeedVPN 4G`;
+            }
             ['login', 'register', 'forgot'].forEach(m => {
+                const pageView = document.getElementById(`${prefix}-page-${m}`);
                 const form = document.getElementById(`${prefix}-form-${m}`);
+                const tab = document.getElementById(`${prefix}-tab-${m}`);
                 const link = document.getElementById(`${prefix}-link-${m}`);
                 const err = document.getElementById(`${prefix}-err-${m}`);
-                if (form) form.style.display = m === mode ? 'block' : 'none';
+                if (pageView) pageView.classList.toggle('active', m === mode);
+                if (form) form.style.display = pageView ? 'block' : (m === mode ? 'block' : 'none');
+                if (tab) tab.classList.toggle('active', m === mode);
                 if (link) link.classList.toggle('active', m === mode);
                 if (err) err.style.display = 'none';
             });
         }
-        function setAccountMode(m) {
-            accMode = m;
-            applyAuthModeUI('acc', m);
-        }
-
-        function onAccountSubmit(e, mode) {
-            e.preventDefault();
-            if (mode === 'register') {
-                const email = document.getElementById('acc-reg-email').value.trim().toLowerCase();
-                const pass = document.getElementById('acc-reg-pass').value;
-                const pass2 = document.getElementById('acc-reg-pass2').value;
-                const invite = document.getElementById('acc-reg-invite').value.trim();
-                authAction('register', email.split('@')[0], email, pass, pass2, 'acc-err-register', invite);
-            } else {
-                const email = document.getElementById('acc-email').value.trim().toLowerCase();
-                const pass = document.getElementById('acc-pass').value;
-                authAction('login', '', email, pass, '', 'acc-err-login', '');
+        function openGatePage(mode) {
+            const valid = ['login', 'register', 'forgot'].includes(mode) ? mode : 'login';
+            setGateMode(valid);
+            if (window.location.protocol !== 'file:' && window.location.protocol !== 'blob:') {
+                try {
+                    history.replaceState({ gatePage: valid }, '', '#' + valid);
+                } catch (_) {}
             }
         }
-
+        window.openGatePage = openGatePage;
         function setGateMode(m) {
             gateMode = m;
             applyAuthModeUI('gate', m);
@@ -1041,7 +1086,7 @@
             delete resetCodes[email];
 
             toast('Đã đặt lại mật khẩu thành công!');
-            if (prefix === 'gate') setGateMode('login'); else setAccountMode('login');
+            if (prefix === 'gate') openGatePage('login'); else setAccountMode('login');
         }
 
         // Ghi đè buyPlan để lưu gói cước lên Cloud & đồng bộ nhiều máy
@@ -1096,6 +1141,20 @@
             return true;
         }
         window.guardAuthenticatedAction = guardAuthenticatedAction;
+
+        function signOutUser() {
+            try {
+                localStorage.removeItem(SESSION_KEY);
+            } catch (_) {}
+            if (typeof window.toggleQuickMenu === 'function') {
+                window.toggleQuickMenu(false);
+            }
+            setGateMode('login');
+            syncUI();
+            syncGate();
+            toast('Đã đăng xuất tài khoản.');
+        }
+        window.signOutUser = signOutUser;
 
         function buyPlan(label) {
             if (!guardAuthenticatedAction()) return;
@@ -1303,7 +1362,14 @@
             if (typeof filterPlans === 'function') {
                 filterPlans('all', firstPill);
             }
-            setGateMode('login');
+            const hashMode = (window.location.hash || '').replace('#', '');
+            openGatePage(['login', 'register', 'forgot'].includes(hashMode) ? hashMode : 'login');
+            window.addEventListener('hashchange', () => {
+                const nextMode = (window.location.hash || '').replace('#', '');
+                if (['login', 'register', 'forgot'].includes(nextMode)) {
+                    setGateMode(nextMode);
+                }
+            });
             syncUI();
             syncGate();
             initCleanUrl();
@@ -1313,7 +1379,7 @@
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', bootApp, { once: true });
         } else {
-            bootApp();
+            setTimeout(bootApp, 0);
         }
     </script>
 </body>
