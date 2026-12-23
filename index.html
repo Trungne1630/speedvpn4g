@@ -3,979 +3,763 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SpeedVPN 4G — Trang Chủ | Liquid Glass</title>
-    <link rel="canonical" href="https://speedvpn4g.env.pm/">
+    <title>SpeedVPN 4G — Cyber-Nordic Bento OS</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-deep: #05070e;
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --accent-cyan: #00f0ff;
-            --accent-indigo: #6366f1;
-            --accent-emerald: #10b981;
-            --glass-bg: rgba(15, 23, 42, 0.56);
-            --glass-border: rgba(255, 255, 255, 0.14);
-            --glass-highlight: rgba(255, 255, 255, 0.24);
-            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --bg-canvas: #090b10;
+            --bg-surface: #111520;
+            --bg-surface-2: #171d2c;
+            --line: rgba(148, 163, 184, 0.16);
+            --line-strong: rgba(56, 189, 248, 0.42);
+            --ink: #f1f5f9;
+            --ink-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-2: #a3e635;
+            --accent-3: #f97316;
+            --ok: #22c55e;
+            --danger: #fb7185;
+            --radius-xl: 22px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
             --font-mono: 'JetBrains Mono', ui-monospace, monospace;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        html, body { min-height: 100%; background: var(--bg-deep); color: var(--text-primary); font-family: var(--font-sans); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+        html, body {
+            min-height: 100%;
+            background:
+                radial-gradient(900px 420px at 12% -6%, rgba(56, 189, 248, 0.12), transparent 60%),
+                radial-gradient(760px 380px at 92% 4%, rgba(163, 230, 53, 0.08), transparent 60%),
+                var(--bg-canvas);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
         a { color: inherit; text-decoration: none; }
-        button { font-family: inherit; }
+        button, input, select { font-family: inherit; }
 
-        /* Aurora Background */
-        .aurora-backdrop { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-        .aurora-orb { position: absolute; border-radius: 50%; filter: blur(110px); opacity: 0.42; animation: drift 16s ease-in-out infinite alternate; }
-        .orb-cyan { width: 420px; height: 420px; background: #00f0ff; top: -120px; left: -100px; }
-        .orb-indigo { width: 460px; height: 460px; background: #4f46e5; top: 15%; right: -140px; animation-delay: -4s; }
-        .orb-purple { width: 380px; height: 380px; background: #9333ea; bottom: -100px; left: 18%; animation-delay: -8s; opacity: 0.34; }
-        .orb-emerald { width: 320px; height: 320px; background: #10b981; bottom: -60px; right: 12%; animation-delay: -11s; opacity: 0.26; }
-        @keyframes drift { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(28px, 22px) scale(1.08); } }
+        /* Shell Layout: Left Rail + Workspace */
+        .app-shell {
+            display: grid;
+            grid-template-columns: 248px minmax(0, 1fr);
+            min-height: 100vh;
+            transition: grid-template-columns 0.24s ease;
+        }
+        .app-shell.rail-collapsed { grid-template-columns: 0px minmax(0, 1fr); }
 
-        .grain-overlay {
-            position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.04;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        .left-rail {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow: hidden;
+            background: rgba(13, 17, 26, 0.92);
+            border-right: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 18px 14px;
+            z-index: 40;
         }
-
-        /* Liquid Glass Surfaces */
-        .liquid-glass {
-            background: var(--glass-bg);
-            backdrop-filter: blur(26px) saturate(185%);
-            -webkit-backdrop-filter: blur(26px) saturate(185%);
-            border: 1px solid var(--glass-border);
-            box-shadow: inset 0 1px 0 var(--glass-highlight), 0 18px 45px rgba(0, 0, 0, 0.38);
-        }
-        .liquid-card {
-            position: relative;
-            background: linear-gradient(155deg, rgba(30, 41, 59, 0.58) 0%, rgba(15, 23, 42, 0.62) 100%);
-            backdrop-filter: blur(28px) saturate(190%);
-            -webkit-backdrop-filter: blur(28px) saturate(190%);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 26px;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 24px 55px rgba(0, 0, 0, 0.42);
-        }
-        .liquid-well {
-            background: rgba(2, 6, 23, 0.52);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
-        }
-
-        /* Navbar */
-        .navbar-wrap { position: sticky; top: 14px; z-index: 60; padding: 0 16px; }
-        .navbar-inner { max-width: 1080px; margin: 0 auto; position: relative; }
-        .navbar-pill {
-            border-radius: 999px;
-            padding: 10px 18px 10px 12px;
+        .rail-brand {
             display: flex;
             align-items: center;
-            justify-content: flex-start;
-            gap: 14px;
+            gap: 10px;
+            padding: 6px 8px 16px;
+            border-bottom: 1px solid var(--line);
         }
-        .menu-btn {
-            width: 42px; height: 42px; border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            background: rgba(255, 255, 255, 0.08);
-            color: #fff; font-size: 22px; line-height: 1;
+        .rail-mark {
+            width: 36px; height: 36px; border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #061018;
             display: inline-flex; align-items: center; justify-content: center;
-            cursor: pointer; transition: all 0.2s ease; flex-shrink: 0;
+            font-weight: 800; font-family: var(--font-mono); font-size: 14px;
         }
-        .menu-btn:hover { background: rgba(0, 240, 255, 0.18); border-color: rgba(0, 240, 255, 0.45); transform: scale(1.04); }
-        .brand-link { display: inline-flex; align-items: center; gap: 11px; }
-        .brand-badge {
-            width: 38px; height: 38px; border-radius: 13px;
-            background: linear-gradient(135deg, rgba(0, 240, 255, 0.26), rgba(99, 102, 241, 0.35));
-            border: 1px solid rgba(0, 240, 255, 0.35);
-            display: inline-flex; align-items: center; justify-content: center; color: #00f0ff;
-        }
-        .brand-name { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
-        .brand-name span { color: var(--accent-cyan); }
-        .brand-domain { font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); }
-
-        /* Dropdown */
-        .menu-dropdown {
-            position: absolute; top: calc(100% + 12px); left: 0; right: auto;
-            width: min(300px, calc(100vw - 32px));
-            padding: 12px; border-radius: 24px;
-            background: rgba(10, 15, 30, 0.88);
-            backdrop-filter: blur(30px) saturate(200%);
-            -webkit-backdrop-filter: blur(30px) saturate(200%);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-            opacity: 0; transform: translateY(-10px) scale(0.97);
-            pointer-events: none; transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-            display: flex; flex-direction: column; gap: 4px;
-        }
-        .menu-dropdown.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
-        .dropdown-item {
+        .rail-nav { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+        .rail-btn {
             display: flex; align-items: center; justify-content: space-between;
-            padding: 10px 12px; border-radius: 14px; font-size: 14px; font-weight: 500;
-            color: #e2e8f0; transition: background 0.18s ease;
+            width: 100%; padding: 11px 12px; border-radius: var(--radius-md);
+            border: 1px solid transparent; background: transparent;
+            color: var(--ink-muted); font-size: 13.5px; font-weight: 600;
+            cursor: pointer; transition: all 0.16s ease; text-align: left;
         }
-        .dropdown-item:hover { background: rgba(255, 255, 255, 0.08); }
-        .dropdown-left { display: inline-flex; align-items: center; gap: 12px; }
-        .dropdown-icon-box { width: 32px; height: 32px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; }
-        .dropdown-sep { height: 1px; background: rgba(255, 255, 255, 0.1); margin: 6px 4px; }
-
-        /* Buttons */
-        .btn-primary, .btn-glass {
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            padding: 12px 22px; border-radius: 999px; font-size: 14px; font-weight: 600;
-            cursor: pointer; transition: all 0.2s ease; border: 1px solid transparent;
-        }
-        .btn-primary {
-            background: linear-gradient(135deg, #00d4ff 0%, #4f46e5 100%);
-            color: #fff; box-shadow: 0 10px 26px rgba(0, 212, 255, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-        }
-        .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
-        .btn-glass {
-            background: rgba(255, 255, 255, 0.08); color: #f1f5f9;
-            border-color: rgba(255, 255, 255, 0.16);
-        }
-        .btn-glass:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); }
-
-        /* Hero */
-        main { position: relative; z-index: 2; }
-        .hero-section { padding: 48px 16px 64px; }
-        .container { max-width: 1080px; margin: 0 auto; }
-        .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 36px; align-items: center; }
-        @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
-
-        .live-badge {
-            display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border-radius: 999px;
-            font-size: 12.5px; font-weight: 500; color: #e2e8f0;
-            background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255, 255, 255, 0.14);
-            margin-bottom: 18px;
-        }
-        .pulse-emerald { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 12px #10b981; }
-        .hero-heading { font-size: clamp(32px, 4.8vw, 52px); font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 18px; }
-        .text-gradient { background: linear-gradient(120deg, #00f0ff 0%, #818cf8 55%, #c084fc 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        .hero-lead { font-size: 16px; line-height: 1.65; color: var(--text-secondary); margin-bottom: 22px; max-width: 540px; }
-        .hero-lead strong { color: #f1f5f9; }
-
-        .carrier-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
-        .carrier-pill {
-            display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px;
-            font-size: 12.5px; font-weight: 500; background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12); color: #e2e8f0;
-        }
-        .carrier-dot { width: 7px; height: 7px; border-radius: 50%; }
-        .hero-cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
-
-        /* Telemetry Card */
-        .telemetry-box { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
-        .telemetry-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-        .telemetry-brand { display: flex; align-items: center; gap: 12px; }
-        .telemetry-badge {
-            width: 38px; height: 38px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
-            background: rgba(0, 240, 255, 0.14); border: 1px solid rgba(0, 240, 255, 0.3); font-size: 18px;
-        }
-        .power-control { display: flex; align-items: center; gap: 10px; }
-        .power-status-pill {
-            padding: 4px 10px; border-radius: 999px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
-            letter-spacing: 0.06em; background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.36);
-        }
-        .power-status-pill.off { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border-color: rgba(148, 163, 184, 0.28); }
-        .toggle-switch {
-            position: relative; width: 46px; height: 26px; border-radius: 999px; border: none; cursor: pointer;
-            background: linear-gradient(135deg, #00d4ff, #10b981); transition: background 0.2s ease;
-        }
-        .toggle-switch::after {
-            content: ''; position: absolute; top: 3px; right: 3px; width: 20px; height: 20px;
-            border-radius: 50%; background: #fff; transition: transform 0.2s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.35);
-        }
-        .toggle-switch.off { background: rgba(148, 163, 184, 0.3); }
-        .toggle-switch.off::after { transform: translateX(-20px); }
-
-        .stat-triad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-        .stat-cell { padding: 13px; border-radius: 16px; }
-        .stat-title { font-size: 11px; color: var(--text-secondary); margin-bottom: 5px; }
-        .stat-num { font-family: var(--font-mono); font-size: 17px; font-weight: 700; }
-        .stat-unit { font-size: 11px; font-weight: 500; color: var(--text-secondary); }
-
-        .wave-card { padding: 13px 15px; border-radius: 16px; }
-        .wave-meta { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-secondary); margin-bottom: 8px; }
-
-        .node-selector-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-        .node-btn {
-            padding: 11px 10px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.1);
-            background: rgba(255, 255, 255, 0.05); color: #e2e8f0; cursor: pointer;
-            display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 13px; transition: all 0.2s ease;
-        }
-        .node-btn:hover { background: rgba(255, 255, 255, 0.1); }
-        .node-btn.active { border-color: rgba(0, 240, 255, 0.55); background: rgba(0, 240, 255, 0.12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2); }
-
-        /* Footer */
-        .footer-section { position: relative; z-index: 2; padding: 0 16px 32px; }
-        .footer-pill {
-            max-width: 1080px; margin: 0 auto; border-radius: 22px; padding: 16px 22px;
-            display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-            font-size: 13.5px; color: var(--text-secondary);
-        }
-        .footer-pill strong { color: #fff; }
-
-        /* Toast */
-        .toast-stack { position: fixed; top: 82px; right: 16px; z-index: 100; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
-        .toast-item {
-            padding: 12px 16px; border-radius: 14px; font-size: 13px; font-weight: 500; color: #fff;
-            background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(16px);
-            border: 1px solid rgba(0, 240, 255, 0.35); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-        }
-
-        /* Single-Page Views ("Mỗi mục 1 trang") */
-        .page-view { display: none; padding: 34px 16px 64px; }
-        .page-view.active { display: block; animation: pageFade 0.22s ease; }
-        @keyframes pageFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-
-        .subpage-topbar {
-            border-radius: 999px; padding: 10px 14px 10px 20px;
-            display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-            margin-bottom: 28px;
-        }
-        .breadcrumb-trail { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); }
-        .breadcrumb-current { color: #fff; font-weight: 600; }
-
-        .section-header { text-align: center; margin-bottom: 28px; }
-        .eyebrow-tag {
-            display: inline-block; padding: 5px 14px; border-radius: 999px;
-            font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
-            color: var(--accent-cyan); background: rgba(0, 240, 255, 0.1); border: 1px solid rgba(0, 240, 255, 0.28);
-            margin-bottom: 12px;
-        }
-        .section-h2 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; letter-spacing: -0.025em; }
-
-        /* Pricing & Grid */
-        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-        .plan-card { padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-        .plan-price { font-family: var(--font-mono); font-size: 28px; font-weight: 800; color: #00f0ff; }
-        .plan-meta { font-size: 12.5px; color: var(--text-secondary); }
-
-        /* Account & Auth Gate */
-        .account-panel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-        @media (max-width: 820px) { .account-panel-grid { grid-template-columns: 1fr; } }
-        .segmented-bar {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px;
-            border-radius: 999px; background: rgba(2, 6, 23, 0.6); border: 1px solid rgba(255, 255, 255, 0.1);
-            margin-bottom: 18px;
-        }
-        .seg-tab {
-            padding: 10px 14px; border-radius: 999px; border: none; background: transparent;
-            color: var(--text-secondary); font-size: 13.5px; font-weight: 600; cursor: pointer;
-        }
-        .seg-tab.active {
-            background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(99, 102, 241, 0.32));
+        .rail-btn:hover { background: rgba(255, 255, 255, 0.04); color: var(--ink); }
+        .rail-btn.active {
+            background: rgba(56, 189, 248, 0.12);
+            border-color: rgba(56, 189, 248, 0.35);
             color: #fff;
         }
-        .field-group { display: flex; flex-direction: column; gap: 6px; }
-        .field-label { font-size: 12.5px; font-weight: 600; color: #cbd5e1; }
-        .field-input { width: 100%; padding: 12px 14px; border-radius: 14px; color: #fff; font-size: 14px; outline: none; }
-        .power-status-pill {
-            padding: 4px 11px; border-radius: 999px; font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-            background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.28);
-        }
-        .power-status-pill.active { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.36); }
+        .rail-footer { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
 
-        .auth-gate {
+        .workspace { display: flex; flex-direction: column; min-width: 0; }
+
+        /* Top Bar with menu ≡ on the LEFT */
+        .topbar {
+            position: sticky; top: 0; z-index: 30;
+            height: 64px; padding: 0 20px;
+            background: rgba(9, 11, 16, 0.82);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--line);
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        }
+        .topbar-left { display: flex; align-items: center; gap: 12px; position: relative; }
+        .icon-trigger {
+            width: 38px; height: 38px; border-radius: 10px;
+            border: 1px solid var(--line); background: var(--bg-surface);
+            color: var(--ink); font-size: 20px; line-height: 1;
+            display: inline-flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: border-color 0.16s ease, background 0.16s ease;
+        }
+        .icon-trigger:hover { border-color: var(--line-strong); background: var(--bg-surface-2); }
+
+        .quick-menu-pop {
+            position: absolute; top: calc(100% + 10px); left: 0;
+            width: 260px; padding: 8px; border-radius: 16px;
+            background: #121723; border: 1px solid var(--line-strong);
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+            display: none; flex-direction: column; gap: 4px; z-index: 70;
+        }
+        .quick-menu-pop.open { display: flex; }
+        .quick-menu-item {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 10px 12px; border-radius: 10px; border: none; background: transparent;
+            color: var(--ink); font-size: 13.5px; font-weight: 500; cursor: pointer; text-align: left;
+        }
+        .quick-menu-item:hover { background: rgba(56, 189, 248, 0.12); }
+
+        .chip-status {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 6px 12px; border-radius: 999px;
+            font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+            background: rgba(34, 197, 94, 0.12); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.32);
+        }
+        .chip-status.off { background: rgba(148, 163, 184, 0.12); color: #cbd5e1; border-color: var(--line); }
+
+        /* Bento Cards & Buttons */
+        .bento-card {
+            background: linear-gradient(180deg, rgba(23, 29, 44, 0.92), rgba(14, 18, 29, 0.95));
+            border: 1px solid var(--line);
+            border-radius: var(--radius-xl);
+            padding: 20px;
+        }
+        .well-box {
+            background: rgba(7, 10, 16, 0.72);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+        }
+        .btn-accent, .btn-ghost {
+            display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+            padding: 10px 16px; border-radius: var(--radius-md); font-size: 13px; font-weight: 700;
+            cursor: pointer; border: 1px solid transparent; transition: all 0.16s ease;
+        }
+        .btn-accent { background: var(--accent); color: #051018; }
+        .btn-accent:hover { filter: brightness(1.08); }
+        .btn-ghost { background: rgba(255, 255, 255, 0.04); color: var(--ink); border-color: var(--line); }
+        .btn-ghost:hover { border-color: var(--line-strong); background: rgba(56, 189, 248, 0.08); }
+
+        /* Views: strictly 1 page visible at a time */
+        .view-pane { display: none; padding: 22px 20px 44px; max-width: 1180px; width: 100%; margin: 0 auto; }
+        .view-pane.active { display: block; animation: riseIn 0.2s ease; }
+        @keyframes riseIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        .view-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+            margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line);
+        }
+        .view-title { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+        .mono-tag { font-family: var(--font-mono); font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+
+        /* Bento Grids */
+        .bento-hero { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 16px; }
+        .bento-mid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; margin-top: 16px; }
+        .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+        .kpi-val { font-family: var(--font-mono); font-size: 20px; font-weight: 700; margin-top: 4px; }
+
+        .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .filter-pill {
+            padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line);
+            background: var(--bg-surface); color: var(--ink-muted); font-size: 12.5px; font-weight: 600; cursor: pointer;
+        }
+        .filter-pill.active { background: var(--accent-2); color: #081205; border-color: var(--accent-2); }
+
+        .plans-bento { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 14px; }
+        .plan-price-txt { font-family: var(--font-mono); font-size: 26px; font-weight: 800; color: var(--accent); margin: 10px 0 4px; }
+
+        .apps-bento { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+        .app-tile {
+            display: flex; align-items: center; gap: 12px; padding: 14px;
+            border-radius: var(--radius-lg); border: 1px solid var(--line);
+            background: var(--bg-surface); color: var(--ink); cursor: pointer; text-align: left; width: 100%;
+        }
+        .app-tile:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+        .app-badge {
+            width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+            display: inline-flex; align-items: center; justify-content: center;
+            background: rgba(56, 189, 248, 0.14); font-size: 18px;
+        }
+
+        .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+        .field label { font-size: 12px; font-weight: 600; color: var(--ink-muted); }
+        .field input {
+            padding: 11px 13px; border-radius: var(--radius-md);
+            border: 1px solid var(--line); background: #090d16; color: var(--ink); font-size: 13.5px; outline: none;
+        }
+        .field input:focus { border-color: var(--accent); }
+
+        .auth-modal, .qr-modal {
             position: fixed; inset: 0; z-index: 120;
-            background: rgba(5, 7, 14, 0.86); backdrop-filter: blur(18px);
+            background: rgba(4, 6, 11, 0.84); backdrop-filter: blur(10px);
             display: none; align-items: center; justify-content: center; padding: 16px;
         }
-        .auth-gate.open { display: flex; }
-        .auth-gate-card { width: min(430px, 100%); padding: 26px; }
+        .auth-modal.open, .qr-modal.open { display: flex; }
 
-        .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 12px; margin-top: 14px; }
-        .app-import-card {
-            display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 18px;
-            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
-            color: #f8fafc; cursor: pointer; text-align: left; width: 100%;
-        }
-        .app-import-card:hover { border-color: rgba(0, 240, 255, 0.5); background: rgba(0, 240, 255, 0.1); }
-        .app-import-icon {
-            width: 38px; height: 38px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
-            font-size: 18px; background: rgba(0, 240, 255, 0.14); flex-shrink: 0;
+        .toast-wrap { position: fixed; right: 18px; bottom: 18px; z-index: 140; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+        .toast-msg {
+            padding: 11px 15px; border-radius: 12px; font-size: 12.5px; font-weight: 600;
+            background: #141b2b; border: 1px solid var(--line-strong); color: #fff;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
         }
 
-        .modal-backdrop {
-            position: fixed; inset: 0; z-index: 130;
-            background: rgba(5, 7, 14, 0.8); backdrop-filter: blur(14px);
-            display: none; align-items: center; justify-content: center; padding: 16px;
+        .site-foot {
+            margin-top: auto; padding: 14px 20px; border-top: 1px solid var(--line);
+            display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+            font-size: 12.5px; color: var(--ink-muted);
         }
-        .modal-backdrop.open { display: flex; }
-        .qr-box { background: #fff; padding: 14px; border-radius: 18px; display: inline-flex; margin: 14px auto; }
-        .qr-box img { width: 210px; height: 210px; display: block; border-radius: 8px; }
 
-        /* Dashboard (ảnh mẫu) */
-        .dash-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 16px 20px; border-radius: 20px; margin-top: 22px; align-items: center; }
-        .dash-main-grid { display: grid; grid-template-columns: 0.95fr 1.25fr; gap: 18px; margin-top: 16px; }
-        .dash-sub-card { padding: 22px; border-radius: 22px; position: relative; overflow: hidden; }
-        .dash-quick-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
-        .dash-quick-btn { padding: 14px 10px; border-radius: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: #f8fafc; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; }
-        .dash-quick-btn:hover { border-color: rgba(0,240,255,0.45); background: rgba(0,240,255,0.1); }
-        .floating-dock { position: fixed; right: 18px; bottom: 18px; z-index: 95; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-        .dock-tip { padding: 8px 12px; border-radius: 12px; font-size: 12px; background: rgba(15,23,42,0.92); border: 1px solid rgba(255,255,255,0.16); color: #f8fafc; }
-        @media (max-width: 900px) { .dash-strip { grid-template-columns: 1fr 1fr; } .dash-main-grid { grid-template-columns: 1fr; } .dash-quick-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 920px) {
+            .app-shell { grid-template-columns: 0px minmax(0, 1fr); }
+            .app-shell.mobile-rail-open { grid-template-columns: 240px minmax(0, 1fr); }
+            .bento-hero, .bento-mid, .two-col { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
-    <div class="aurora-backdrop" aria-hidden="true">
-        <div class="aurora-orb orb-cyan"></div>
-        <div class="aurora-orb orb-indigo"></div>
-        <div class="aurora-orb orb-purple"></div>
-        <div class="aurora-orb orb-emerald"></div>
-    </div>
-    <div class="grain-overlay" aria-hidden="true"></div>
-    <div id="toast-stack" class="toast-stack"></div>
+    <div id="toast-wrap" class="toast-wrap"></div>
 
-    <header class="navbar-wrap">
-        <div class="navbar-inner">
-            <div class="liquid-glass navbar-pill">
-                <button type="button" id="nav-menu-btn" class="menu-btn" aria-label="Mở menu" aria-expanded="false" onclick="toggleNavDropdown(event)">
-                    <span id="nav-menu-symbol">≡</span>
-                </button>
-                <a href="index.html" class="brand-link">
-                    <div class="brand-badge">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M13 7l-3 5h4l-2 5"/></svg>
-                    </div>
+    <div id="app-shell" class="app-shell">
+        <!-- Cột điều hướng bên trái (Cyber-Nordic Bento Rail) -->
+        <aside class="left-rail" aria-label="Điều hướng chính">
+            <div>
+                <div class="rail-brand">
+                    <div class="rail-mark">4G</div>
                     <div>
-                        <div class="brand-name">SpeedVPN <span>4G</span></div>
-                        <div class="brand-domain">speedvpn4g.env.pm</div>
+                        <div style="font-size:14.5px;font-weight:800;">SpeedVPN OS</div>
+                        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);">speedvpn4g.env.pm</div>
                     </div>
-                </a>
+                </div>
+                <div class="rail-nav">
+                    <button type="button" class="rail-btn active" data-nav="home" onclick="goPage('home')"><span>01. Tổng quan</span><span>›</span></button>
+                    <button type="button" class="rail-btn" data-nav="features" onclick="goPage('features')"><span>02. Tính năng</span><span>›</span></button>
+                    <button type="button" class="rail-btn" data-nav="pricing" onclick="goPage('pricing')"><span>03. Bảng giá</span><span>›</span></button>
+                    <button type="button" class="rail-btn" data-nav="guide" onclick="goPage('guide')"><span>04. Cài đặt App</span><span>›</span></button>
+                    <button type="button" class="rail-btn" data-nav="faq" onclick="goPage('faq')"><span>05. Hỏi đáp</span><span>›</span></button>
+                    <button type="button" class="rail-btn" data-nav="account" onclick="goPage('account')"><span>06. Tài khoản</span><span>›</span></button>
+                </div>
             </div>
-            <nav id="nav-dropdown" class="menu-dropdown">
-                <button type="button" class="dropdown-item" style="background:none;border:none;width:100%;cursor:pointer;" onclick="navigatePage('home')"><span class="dropdown-left"><span class="dropdown-icon-box" style="background:rgba(56,189,248,0.16);color:#38BDF8;">🏠</span><span>Trang chủ</span></span><span>›</span></button>
-                <button type="button" class="dropdown-item" style="background:none;border:none;width:100%;cursor:pointer;" onclick="navigatePage('features')"><span class="dropdown-left"><span class="dropdown-icon-box" style="background:rgba(0,240,255,0.14);color:#00F0FF;">⚡</span><span>Tính năng</span></span><span>›</span></button>
-                <button type="button" class="dropdown-item" style="background:none;border:none;width:100%;cursor:pointer;" onclick="navigatePage('pricing')"><span class="dropdown-left"><span class="dropdown-icon-box" style="background:rgba(79,70,229,0.18);color:#A5B4FC;">💎</span><span>Bảng giá</span></span><span>›</span></button>
-                <button type="button" class="dropdown-item" style="background:none;border:none;width:100%;cursor:pointer;" onclick="navigatePage('guide')"><span class="dropdown-left"><span class="dropdown-icon-box" style="background:rgba(147,51,234,0.2);color:#D8B4FE;">📱</span><span>Cài đặt</span></span><span>›</span></button>
-                <button type="button" class="dropdown-item" style="background:none;border:none;width:100%;cursor:pointer;" onclick="navigatePage('faq')"><span class="dropdown-left"><span class="dropdown-icon-box" style="background:rgba(16,185,129,0.16);color:#6EE7B7;">❓</span><span>Hỏi đáp</span></span><span>›</span></button>
-                <div class="dropdown-sep"></div>
-                <button type="button" class="btn-primary" style="width:100%;padding:12px 16px;font-size:13.5px;" onclick="navigatePage('account')">Tài khoản / Đăng nhập</button>
-            </nav>
-        </div>
-    </header>
+            <div class="rail-footer">
+                <div class="well-box" style="font-size:11.5px;">
+                    <div style="color:var(--ink-muted);">Phiên hiện tại</div>
+                    <strong id="rail-user-label" style="color:var(--accent-2);word-break:break-all;">Khách</strong>
+                </div>
+                <button type="button" id="rail-logout-btn" class="btn-ghost" style="display:none;width:100%;color:var(--danger);" onclick="signOutUser()">Đăng xuất</button>
+            </div>
+        </aside>
 
-    <main>
-        <!-- TRANG 1: TRANG CHỦ -->
-        <section id="view-home" class="page-view active hero-section">
-            <div class="container">
-                <div class="hero-grid">
+        <!-- Vùng nội dung chính -->
+        <div class="workspace">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" id="menu-toggle-btn" class="icon-trigger" aria-label="Menu điều hướng" onclick="toggleQuickMenu(event)">≡</button>
+                    <button type="button" class="btn-ghost" style="padding:7px 11px;font-size:12px;" onclick="toggleRailCollapse()">Ẩn/Hiện Rail</button>
+                    <strong id="topbar-page-label" style="font-size:14px;">Tổng quan</strong>
+
+                    <div id="quick-menu-pop" class="quick-menu-pop">
+                        <button type="button" class="quick-menu-item" onclick="goPage('home')"><span>🏠 Tổng quan</span><span>›</span></button>
+                        <button type="button" class="quick-menu-item" onclick="goPage('features')"><span>⚡ Tính năng</span><span>›</span></button>
+                        <button type="button" class="quick-menu-item" onclick="goPage('pricing')"><span>💎 Bảng giá</span><span>›</span></button>
+                        <button type="button" class="quick-menu-item" onclick="goPage('guide')"><span>📱 Cài đặt App</span><span>›</span></button>
+                        <button type="button" class="quick-menu-item" onclick="goPage('faq')"><span>❓ Hỏi đáp</span><span>›</span></button>
+                        <button type="button" class="quick-menu-item" style="color:var(--accent);" onclick="goPage('account')"><span>👤 Tài khoản / Đăng nhập</span><span>›</span></button>
+                    </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <span id="tunnel-chip" class="chip-status">● VLESS REALITY</span>
+                    <button type="button" class="btn-accent" style="padding:7px 13px;font-size:12px;" onclick="goPage('pricing')">Mua gói</button>
+                </div>
+            </header>
+
+            <!-- TRANG 1: TỔNG QUAN -->
+            <section id="pane-home" class="view-pane active">
+                <div class="view-head">
                     <div>
-                        <div class="live-badge">
-                            <span class="pulse-emerald"></span>
-                            <span>Hạ tầng 10Gbps • VLESS &amp; Trojan Reality TLS 1.3</span>
+                        <div class="mono-tag">Nordic Telemetry Hub</div>
+                        <h1 class="view-title">Đường truyền 4G/5G cho Viettel, VinaPhone &amp; MobiFone</h1>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <a href="https://t.me" target="_blank" rel="noopener" class="btn-ghost">Telegram ↗</a>
+                        <a href="https://zalo.me" target="_blank" rel="noopener" class="btn-ghost">Zalo ↗</a>
+                    </div>
+                </div>
+
+                <div class="bento-hero">
+                    <div class="bento-card">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                            <div>
+                                <div class="mono-tag">Gói đang sử dụng</div>
+                                <h2 id="home-plan-title" style="font-size:28px;font-weight:800;margin-top:4px;">VNBasic</h2>
+                                <div style="font-size:12.5px;color:var(--ink-muted);">Hết hạn 12/1/2027 • Thiết bị Online: 0/1</div>
+                            </div>
+                            <button type="button" id="vpn-power-btn" class="btn-accent" onclick="toggleTunnel()">Ngắt / Bật Tunnel</button>
                         </div>
-                        <h1 class="hero-heading">
-                            Data 4G/5G Tốc Độ Cao <br>
-                            <span class="text-gradient">Không Giới Hạn Trải Nghiệm</span>
-                        </h1>
-                        <p class="hero-lead">
-                            Tối ưu lưu lượng 4G/5G cho <strong>Viettel, VinaPhone, MobiFone</strong> tại <strong>speedvpn4g.env.pm</strong>. Gói 5k (7 ngày), 15k–99k (30 ngày), 250k+ (vĩnh viễn).
-                        </p>
-                        <div class="carrier-pills">
-                            <span class="carrier-pill"><span class="carrier-dot" style="background:#FB7185;"></span> Viettel 4G/5G</span>
-                            <span class="carrier-pill"><span class="carrier-dot" style="background:#38BDF8;"></span> VinaPhone</span>
-                            <span class="carrier-pill"><span class="carrier-dot" style="background:#FBBF24;"></span> MobiFone</span>
+
+                        <div class="kpi-row">
+                            <div class="well-box">
+                                <div style="font-size:11.5px;color:var(--ink-muted);">Dung lượng còn lại</div>
+                                <div class="kpi-val" style="color:var(--accent-2);">988,69 GB</div>
+                            </div>
+                            <div class="well-box">
+                                <div style="font-size:11.5px;color:var(--ink-muted);">Download</div>
+                                <div id="kpi-down" class="kpi-val">418.2 Mbps</div>
+                            </div>
+                            <div class="well-box">
+                                <div style="font-size:11.5px;color:var(--ink-muted);">Ping</div>
+                                <div id="kpi-ping" class="kpi-val" style="color:var(--ok);">16 ms</div>
+                            </div>
                         </div>
-                        <div class="hero-cta-row">
-                            <button type="button" class="btn-primary" onclick="navigatePage('pricing')">Xem Bảng giá</button>
-                            <button type="button" class="btn-glass" onclick="navigatePage('features')">Tính năng</button>
-                            <button type="button" class="btn-glass" onclick="navigatePage('guide')">Cài đặt</button>
-                            <button type="button" class="btn-glass" onclick="navigatePage('account')">Tài khoản</button>
+
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;">
+                            <button type="button" class="btn-accent" onclick="goPage('guide')">Đồng bộ máy chủ về App</button>
+                            <button type="button" class="btn-ghost" onclick="copySubLink()">Sao chép Link Sub</button>
+                            <button type="button" class="btn-ghost" onclick="openQr('Subscription Link')">Quét mã QR</button>
                         </div>
                     </div>
 
-                    <div class="liquid-card telemetry-box">
-                        <div class="telemetry-top">
-                            <div class="telemetry-brand">
-                                <div class="telemetry-badge">⚡</div>
-                                <div>
-                                    <div style="font-size:14px;font-weight:700;">Live Network Telemetry</div>
-                                    <div id="telemetry-tunnel-status" style="font-family:var(--font-mono);font-size:11px;color:#00F0FF;">VLESS Reality • Tunnel Active</div>
-                                </div>
-                            </div>
-                            <div class="power-control">
-                                <span id="power-status-label" class="power-status-pill active">CONNECTED</span>
-                                <button type="button" id="vpn-toggle-btn" class="toggle-switch" onclick="toggleVpnConnection()"></button>
-                            </div>
+                    <div class="bento-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+                        <div>
+                            <div class="mono-tag">Node Routing</div>
+                            <div style="font-size:15px;font-weight:700;margin-top:4px;">Chọn cụm máy chủ ưu tiên</div>
                         </div>
-                        <div class="stat-triad">
-                            <div class="liquid-well stat-cell"><div class="stat-title">Download</div><div class="stat-num"><span id="metric-down">412.5</span> <span class="stat-unit">Mbps</span></div></div>
-                            <div class="liquid-well stat-cell"><div class="stat-title">Upload</div><div class="stat-num"><span id="metric-up">164.2</span> <span class="stat-unit">Mbps</span></div></div>
-                            <div class="liquid-well stat-cell"><div class="stat-title">Ping</div><div class="stat-num" style="color:#6EE7B7;"><span id="metric-ping">16</span> <span class="stat-unit">ms</span></div></div>
+                        <div style="display:grid;gap:8px;">
+                            <button type="button" class="app-tile" onclick="selectNode('VN-01 • Hà Nội', '418.2 Mbps', '16 ms')">
+                                <span class="app-badge">🇻🇳</span>
+                                <span><strong>VN-01 Hà Nội</strong><br><small style="color:var(--ok);">16ms • 10Gbps</small></span>
+                            </button>
+                            <button type="button" class="app-tile" onclick="selectNode('SG-IPLC • Singapore', '452.0 Mbps', '27 ms')">
+                                <span class="app-badge">🇸🇬</span>
+                                <span><strong>SG-IPLC Singapore</strong><br><small style="color:var(--accent);">27ms • Low Jitter</small></span>
+                            </button>
+                            <button type="button" class="app-tile" onclick="selectNode('HK-VIP • Hồng Kông', '430.4 Mbps', '31 ms')">
+                                <span class="app-badge">🇭🇰</span>
+                                <span><strong>HK-VIP Hồng Kông</strong><br><small style="color:var(--accent-2);">31ms • Media</small></span>
+                            </button>
                         </div>
-                        <div class="liquid-well wave-card">
-                            <div class="wave-meta"><span>REALTIME TRAFFIC WAVE</span><span id="active-node-label" style="color:#00F0FF;">VN-01 • Hà Nội</span></div>
-                            <svg viewBox="0 0 360 44" width="100%" height="44" preserveAspectRatio="none">
-                                <path d="M0,30 Q30,10 60,25 T120,17 T180,27 T240,9 T300,21 T360,13" fill="none" stroke="#00F0FF" stroke-width="2.8" stroke-linecap="round"/>
+                    </div>
+                </div>
+
+                <div class="bento-mid">
+                    <div class="bento-card">
+                        <div class="mono-tag">Truy cập nhanh</div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+                            <button type="button" class="btn-ghost" onclick="goPage('pricing')">↺ Gia hạn gói</button>
+                            <button type="button" class="btn-ghost" onclick="openQr('ID Apple Shadowrocket')"> Lấy ID Apple</button>
+                            <button type="button" class="btn-ghost" onclick="copySubLink()">🔑 Reset Link</button>
+                            <button type="button" class="btn-ghost" onclick="goPage('faq')">🎧 Ticket Hỗ trợ</button>
+                        </div>
+                    </div>
+
+                    <div class="bento-card">
+                        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                            <div>
+                                <div class="mono-tag">7-Day Usage</div>
+                                <strong style="font-size:16px;">Dung lượng sử dụng (4,47 GB)</strong>
+                            </div>
+                            <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);">16/12 – 22/12</span>
+                        </div>
+                        <div class="well-box" style="margin-top:12px;">
+                            <svg viewBox="0 0 520 120" width="100%" height="120">
+                                <line x1="28" y1="100" x2="505" y2="100" stroke="rgba(148,163,184,0.2)"/>
+                                <polyline fill="none" stroke="#a3e635" stroke-width="2.6" points="36,64 114,18 192,52 270,72 348,92 426,98 504,78"/>
+                                <circle cx="36" cy="64" r="3.5" fill="#38bdf8"/>
+                                <circle cx="114" cy="18" r="3.5" fill="#38bdf8"/>
+                                <circle cx="192" cy="52" r="3.5" fill="#38bdf8"/>
+                                <circle cx="270" cy="72" r="3.5" fill="#38bdf8"/>
+                                <circle cx="348" cy="92" r="3.5" fill="#38bdf8"/>
+                                <circle cx="426" cy="98" r="3.5" fill="#38bdf8"/>
+                                <circle cx="504" cy="78" r="3.5" fill="#38bdf8"/>
                             </svg>
                         </div>
-                        <div class="node-selector-grid">
-                            <button type="button" class="node-btn active" onclick="switchTelemetryNode(this, 'VN-01 • Hà Nội', '412.5', '164.2', '16')"><strong>VN-01</strong><small style="color:#6EE7B7;">16ms</small></button>
-                            <button type="button" class="node-btn" onclick="switchTelemetryNode(this, 'SG-IPLC • Singapore', '448.0', '182.6', '27')"><strong>SG-IPLC</strong><small style="color:#6EE7B7;">27ms</small></button>
-                            <button type="button" class="node-btn" onclick="switchTelemetryNode(this, 'HK-VIP • Hồng Kông', '426.8', '171.4', '32')"><strong>HK-VIP</strong><small style="color:#7DD3FC;">32ms</small></button>
-                        </div>
                     </div>
                 </div>
+            </section>
 
-                <!-- Thanh thông tin tài khoản & Cộng đồng -->
-                <div class="liquid-glass dash-strip">
-                    <div><div class="plan-meta">Thông tin tài khoản</div><strong id="dash-user-email">guest@speedvpn4g.env.pm</strong></div>
-                    <div><div class="plan-meta">Ngày tham gia</div><strong id="dash-join-date">26/11/2026</strong></div>
-                    <div><div class="plan-meta">Cộng đồng SpeedVPN 4G</div><div style="display:flex;gap:8px;margin-top:4px;"><a href="https://t.me" target="_blank" rel="noopener" class="btn-primary" style="padding:6px 12px;font-size:12px;">Telegram ↗</a><a href="https://zalo.me" target="_blank" rel="noopener" class="btn-glass" style="padding:6px 12px;font-size:12px;">Zalo ↗</a></div></div>
-                    <div style="text-align:right;"><button type="button" class="btn-glass" style="padding:8px 14px;font-size:12.5px;" onclick="navigatePage('account')">Thông tin Người Dùng ↗</button></div>
+            <!-- TRANG 2: TÍNH NĂNG -->
+            <section id="pane-features" class="view-pane">
+                <div class="view-head">
+                    <div><div class="mono-tag">Core Stack</div><h1 class="view-title">Tính năng hệ thống</h1></div>
+                    <button type="button" class="btn-ghost" onclick="goPage('home')">← Tổng quan</button>
                 </div>
+                <div class="plans-bento">
+                    <div class="bento-card"><strong>VLESS Reality TLS 1.3</strong><p style="font-size:13px;color:var(--ink-muted);margin-top:8px;">Ngụy trang lưu lượng chuẩn HTTPS, giảm bóp băng thông trên mạng di động.</p></div>
+                    <div class="bento-card"><strong>Split-Tunnel Thông minh</strong><p style="font-size:13px;color:var(--ink-muted);margin-top:8px;">Tách luồng ngân hàng/VN ra ngoài, tối ưu độ trễ cho game và stream 4K.</p></div>
+                    <div class="bento-card"><strong>Đồng bộ đa thiết bị</strong><p style="font-size:13px;color:var(--ink-muted);margin-top:8px;">Lưu tài khoản, gói cước và Subscription Link để đăng nhập lại bất kỳ lúc nào.</p></div>
+                </div>
+            </section>
 
-                <!-- Gói đang sử dụng & Biểu đồ dung lượng 7 ngày -->
-                <div class="dash-main-grid">
-                    <div class="liquid-card dash-sub-card">
-                        <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11.5px;letter-spacing:0.06em;color:var(--text-secondary);">GÓI ĐANG SỬ DỤNG</span><span class="power-status-pill active">• Đang hoạt động</span></div>
-                        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;"><h3 id="dash-plan-name" style="font-size:26px;font-weight:800;">VNBasic</h3><span class="plan-meta">Hết hạn 12/1/2027</span></div>
-                        <div class="plan-meta">4G / 5G VPN</div>
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;">
-                            <div><div class="plan-meta">Dung lượng còn lại</div><div style="font-family:var(--font-mono);font-size:30px;font-weight:800;color:#00f0ff;">988,69 GB</div><div class="plan-meta">Đã dùng 11,31 GB / 1.000 GB</div></div>
-                            <div class="liquid-well" style="width:68px;height:68px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:12px;"><strong>1,13%</strong><span style="font-size:9px;color:var(--text-secondary);">đã dùng</span></div>
-                        </div>
-                        <div class="plan-meta" style="margin-top:14px;">Thiết bị Online: <strong style="color:#fff;">0/1</strong></div>
-                        <button type="button" class="btn-glass" style="width:100%;margin-top:16px;padding:12px 16px;justify-content:space-between;" onclick="navigatePage('guide')"><span>☁️ Đồng Bộ Máy Chủ VỀ APP</span><span>→</span></button>
-                    </div>
+            <!-- TRANG 3: BẢNG GIÁ -->
+            <section id="pane-pricing" class="view-pane">
+                <div class="view-head">
+                    <div><div class="mono-tag">8 Plans</div><h1 class="view-title">Bảng giá SpeedVPN 4G</h1></div>
+                    <button type="button" class="btn-ghost" onclick="goPage('home')">← Tổng quan</button>
+                </div>
+                <div class="filter-bar">
+                    <button type="button" class="filter-pill active" onclick="filterPlans('all', this)">Tất cả (8)</button>
+                    <button type="button" class="filter-pill" onclick="filterPlans('7 ngày', this)">7 ngày (5k)</button>
+                    <button type="button" class="filter-pill" onclick="filterPlans('30 ngày', this)">30 ngày (15k–99k)</button>
+                    <button type="button" class="filter-pill" onclick="filterPlans('Vĩnh viễn', this)">Vĩnh viễn (250k+)</button>
+                </div>
+                <div id="plans-bento" class="plans-bento"></div>
+            </section>
 
-                    <div class="liquid-card dash-sub-card">
-                        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
-                            <div><span style="font-size:11.5px;letter-spacing:0.06em;color:var(--text-secondary);">TÀI KHOẢN CỦA BẠN</span><h3 style="font-size:22px;font-weight:800;">Dung lượng sử dụng</h3><div class="plan-meta">7 ngày có dữ liệu gần nhất</div></div>
-                            <div style="font-family:var(--font-mono);font-size:24px;font-weight:800;color:#60a5fa;">4,47 GB</div>
-                        </div>
-                        <div class="liquid-well" style="margin-top:14px;padding:14px;border-radius:16px;">
-                            <svg id="usage-chart-svg" viewBox="0 0 520 155" width="100%" height="155">
-                                <line x1="42" y1="20" x2="500" y2="20" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4"/>
-                                <line x1="42" y1="74" x2="500" y2="74" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4"/>
-                                <line x1="42" y1="128" x2="500" y2="128" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4"/>
-                                <text x="0" y="24" fill="#94a3b8" font-size="10">1.52 GB</text>
-                                <text x="0" y="78" fill="#94a3b8" font-size="10">776 MB</text>
-                                <text x="14" y="132" fill="#94a3b8" font-size="10">0 KB</text>
-                                <polygon points="56,76 130,20 204,64 278,86 352,114 426,126 500,104 500,128 56,128" fill="rgba(59,130,246,0.22)"/>
-                                <polyline fill="none" stroke="#60a5fa" stroke-width="2.5" points="56,76 130,20 204,64 278,86 352,114 426,126 500,104"/>
-                                <circle cx="56" cy="76" r="4" fill="#fff" stroke="#60a5fa" stroke-width="2"><title>16/12: 776 MB</title></circle>
-                                <circle cx="130" cy="20" r="4" fill="#fff" stroke="#60a5fa" stroke-width="2"><title>17/12: 1.52 GB</title></circle>
-                                <circle cx="204" cy="64" r="4" fill="#fff" stroke="#60a5fa" stroke-width="2"><title>18/12: 960 MB</title></circle>
-                                <circle cx="278" cy="86" r="4" fill="#fff" stroke="#60a5fa" stroke-width="2"><title>19/12: 640 MB</title></circle>
-                                <circle cx="352" cy="114" r="4" fill="#fff" stroke="#60a5fa" stroke-width="2"><title>20/12: 240 MB</title></circle>
-                                <circle cx="426" cy="126" r="4" fill="#fff" stroke="#60a5fa" stroke-width="2"><title>21/12: 80 MB</title></circle>
-                                <circle cx="500" cy="104" r="4" fill="#fff" stroke="#60a5fa" stroke-width="2"><title>22/12: 390 MB</title></circle>
-                            </svg>
-                            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);padding:0 12px;">
-                                <span>16/12</span><span>17/12</span><span>18/12</span><span>19/12</span><span>20/12</span><span>21/12</span><span>22/12</span>
-                            </div>
-                        </div>
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12.5px;color:var(--text-secondary);">
-                            <span>Tải xuống: <strong style="color:#fff;">4,24 GB</strong> • Tải lên: <strong style="color:#fff;">226,68 MB</strong></span>
-                            <button type="button" style="background:none;border:none;color:#60a5fa;cursor:pointer;font-size:12.5px;" onclick="navigatePage('account')">Xem chi tiết →</button>
-                        </div>
+            <!-- TRANG 4: CÀI ĐẶT APP -->
+            <section id="pane-guide" class="view-pane">
+                <div class="view-head">
+                    <div><div class="mono-tag">One-Tap Import</div><h1 class="view-title">Cài đặt &amp; Nhập cấu hình vào App</h1></div>
+                    <button type="button" class="btn-ghost" onclick="goPage('home')">← Tổng quan</button>
+                </div>
+                <div class="bento-card">
+                    <div class="apps-bento">
+                        <button type="button" class="app-tile" onclick="importApp('shadowrocket')"><span class="app-badge">🚀</span><span><strong>Shadowrocket</strong><br><small style="color:var(--ink-muted);">iOS • Deep Link</small></span></button>
+                        <button type="button" class="app-tile" onclick="importApp('stash')"><span class="app-badge">💎</span><span><strong>Stash</strong><br><small style="color:var(--ink-muted);">iOS • Deep Link</small></span></button>
+                        <button type="button" class="app-tile" onclick="importApp('surge')"><span class="app-badge">⚡</span><span><strong>Surge</strong><br><small style="color:var(--ink-muted);">iOS • Deep Link</small></span></button>
+                        <button type="button" class="app-tile" onclick="importApp('quantumultx')"><span class="app-badge">🟣</span><span><strong>Quantumult X</strong><br><small style="color:var(--ink-muted);">iOS • Deep Link</small></span></button>
+                        <button type="button" class="app-tile" onclick="importApp('hiddify')"><span class="app-badge">🛡️</span><span><strong>Hiddify Next</strong><br><small style="color:var(--ink-muted);">iOS / Android</small></span></button>
+                        <button type="button" class="app-tile" onclick="importApp('v2rayng')"><span class="app-badge">🤖</span><span><strong>v2rayNG</strong><br><small style="color:var(--ink-muted);">Android</small></span></button>
+                        <button type="button" class="app-tile" onclick="importApp('clash')"><span class="app-badge">⚔️</span><span><strong>Clash Meta</strong><br><small style="color:var(--ink-muted);">Android / PC</small></span></button>
+                        <button type="button" class="app-tile" onclick="importApp('singbox')"><span class="app-badge">📦</span><span><strong>sing-box</strong><br><small style="color:var(--ink-muted);">Đa nền tảng</small></span></button>
                     </div>
                 </div>
+            </section>
 
-                <!-- Truy cập nhanh -->
-                <div style="margin-top:20px;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:14px;">Truy cập nhanh</strong><button type="button" style="background:none;border:none;color:#60a5fa;cursor:pointer;font-size:12.5px;" onclick="navigatePage('pricing')">Mua Gói VPN ↗</button></div>
-                    <div class="dash-quick-grid">
-                        <button type="button" class="dash-quick-btn" onclick="navigatePage('pricing')"><span>↺</span><span>Gia hạn gói</span></button>
-                        <button type="button" class="dash-quick-btn" onclick="openQrModal('Lấy ID Apple')"><span></span><span>Lấy ID Apple</span></button>
-                        <button type="button" class="dash-quick-btn" onclick="copyAccountEndpoint()"><span>🔑</span><span>Reset Link Server</span></button>
-                        <button type="button" class="dash-quick-btn" onclick="navigatePage('guide')"><span>📖</span><span>Hướng Dẫn Sử Dụng</span></button>
-                        <button type="button" class="dash-quick-btn" onclick="navigatePage('faq')"><span>🎧</span><span>Trung tâm Ticket Hỗ trợ</span></button>
-                    </div>
+            <!-- TRANG 5: HỎI ĐÁP -->
+            <section id="pane-faq" class="view-pane">
+                <div class="view-head">
+                    <div><div class="mono-tag">FAQ</div><h1 class="view-title">Câu hỏi thường gặp</h1></div>
+                    <button type="button" class="btn-ghost" onclick="goPage('home')">← Tổng quan</button>
                 </div>
-            </div>
-        </section>
+                <div class="plans-bento">
+                    <div class="bento-card"><strong>Quy tắc thời hạn gói?</strong><p style="font-size:13px;color:var(--ink-muted);margin-top:8px;">5k = 7 ngày; từ 15k đến 99k = 30 ngày; từ 250k trở lên = vĩnh viễn.</p></div>
+                    <div class="bento-card"><strong>Không mở được Deep Link?</strong><p style="font-size:13px;color:var(--ink-muted);margin-top:8px;">Hệ thống tự mở mã QR dự phòng để bạn quét trực tiếp trong ứng dụng.</p></div>
+                </div>
+            </section>
 
-        <!-- TRANG 2: TÍNH NĂNG -->
-        <section id="view-features" class="page-view">
-            <div class="container">
-                <div class="liquid-glass subpage-topbar">
-                    <div class="breadcrumb-trail"><button type="button" class="btn-glass" style="padding:5px 12px;font-size:12px;" onclick="navigatePage('home')">Trang chủ</button><span>/</span><span class="breadcrumb-current">Tính năng</span></div>
-                    <button type="button" class="btn-primary" style="padding:7px 16px;font-size:12.5px;" onclick="navigatePage('pricing')">Xem Bảng giá →</button>
+            <!-- TRANG 6: TÀI KHOẢN -->
+            <section id="pane-account" class="view-pane">
+                <div class="view-head">
+                    <div><div class="mono-tag">Identity &amp; Sub</div><h1 class="view-title">Tài khoản &amp; Đăng nhập</h1></div>
+                    <button type="button" class="btn-ghost" onclick="goPage('home')">← Tổng quan</button>
                 </div>
-                <div class="section-header"><span class="eyebrow-tag">HẠ TẦNG CỐT LÕI</span><h2 class="section-h2">Tính năng nổi bật</h2></div>
-                <div class="pricing-grid">
-                    <div class="liquid-card plan-card"><strong>VLESS Reality TLS 1.3</strong><p class="plan-meta">Chống bóp băng thông 4G/5G, kết nối ổn định cả giờ cao điểm.</p></div>
-                    <div class="liquid-card plan-card"><strong>Định tuyến thông minh</strong><p class="plan-meta">Tự động tách luồng nội địa VN và quốc tế, giữ ping thấp khi chơi game.</p></div>
-                    <div class="liquid-card plan-card"><strong>Subscription tự động</strong><p class="plan-meta">Nhập 1 chạm hoặc quét QR cho Shadowrocket, Hiddify, v2rayNG, Clash Meta.</p></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- TRANG 3: BẢNG GIÁ -->
-        <section id="view-pricing" class="page-view">
-            <div class="container">
-                <div class="liquid-glass subpage-topbar">
-                    <div class="breadcrumb-trail"><button type="button" class="btn-glass" style="padding:5px 12px;font-size:12px;" onclick="navigatePage('home')">Trang chủ</button><span>/</span><span class="breadcrumb-current">Bảng giá</span></div>
-                    <button type="button" class="btn-glass" style="padding:7px 14px;font-size:12.5px;" onclick="navigatePage('account')">Tài khoản →</button>
-                </div>
-                <div class="section-header"><span class="eyebrow-tag">8 GÓI CƯỚC</span><h2 class="section-h2">Bảng giá SpeedVPN 4G</h2></div>
-                <div id="plans-grid" class="pricing-grid"></div>
-            </div>
-        </section>
-
-        <!-- TRANG 4: CÀI ĐẶT -->
-        <section id="view-guide" class="page-view">
-            <div class="container">
-                <div class="liquid-glass subpage-topbar">
-                    <div class="breadcrumb-trail"><button type="button" class="btn-glass" style="padding:5px 12px;font-size:12px;" onclick="navigatePage('home')">Trang chủ</button><span>/</span><span class="breadcrumb-current">Cài đặt</span></div>
-                    <button type="button" class="btn-primary" style="padding:7px 16px;font-size:12.5px;" onclick="navigatePage('account')">Nhập cấu hình →</button>
-                </div>
-                <div class="section-header"><span class="eyebrow-tag">AUTO IMPORT &amp; QR</span><h2 class="section-h2">Cài đặt ứng dụng iOS / Android / PC</h2></div>
-                <div class="liquid-card" style="padding:24px;">
-                    <div class="apps-grid">
-                        <button type="button" class="app-import-card" onclick="importToApp('shadowrocket')"><span class="app-import-icon">🚀</span><span><strong>Shadowrocket</strong><br><small style="color:var(--text-secondary);">iOS • Tự động nhập</small></span></button>
-                        <button type="button" class="app-import-card" onclick="importToApp('stash')"><span class="app-import-icon">💎</span><span><strong>Stash</strong><br><small style="color:var(--text-secondary);">iOS • Tự động nhập</small></span></button>
-                        <button type="button" class="app-import-card" onclick="importToApp('surge')"><span class="app-import-icon">⚡</span><span><strong>Surge</strong><br><small style="color:var(--text-secondary);">iOS • Tự động nhập</small></span></button>
-                        <button type="button" class="app-import-card" onclick="importToApp('quantumultx')"><span class="app-import-icon">🟣</span><span><strong>Quantumult X</strong><br><small style="color:var(--text-secondary);">iOS • Tự động nhập</small></span></button>
-                        <button type="button" class="app-import-card" onclick="importToApp('hiddify')"><span class="app-import-icon">🛡️</span><span><strong>Hiddify Next</strong><br><small style="color:var(--text-secondary);">iOS / Android</small></span></button>
-                        <button type="button" class="app-import-card" onclick="importToApp('v2rayng')"><span class="app-import-icon">🤖</span><span><strong>v2rayNG</strong><br><small style="color:var(--text-secondary);">Android</small></span></button>
-                        <button type="button" class="app-import-card" onclick="importToApp('clash')"><span class="app-import-icon">⚔️</span><span><strong>Clash Meta</strong><br><small style="color:var(--text-secondary);">Android / PC</small></span></button>
-                        <button type="button" class="app-import-card" onclick="importToApp('singbox')"><span class="app-import-icon">📦</span><span><strong>sing-box</strong><br><small style="color:var(--text-secondary);">Đa nền tảng</small></span></button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- TRANG 5: HỎI ĐÁP -->
-        <section id="view-faq" class="page-view">
-            <div class="container">
-                <div class="liquid-glass subpage-topbar">
-                    <div class="breadcrumb-trail"><button type="button" class="btn-glass" style="padding:5px 12px;font-size:12px;" onclick="navigatePage('home')">Trang chủ</button><span>/</span><span class="breadcrumb-current">Hỏi đáp</span></div>
-                    <button type="button" class="btn-primary" style="padding:7px 16px;font-size:12.5px;" onclick="navigatePage('account')">Tài khoản →</button>
-                </div>
-                <div class="section-header"><span class="eyebrow-tag">FAQ</span><h2 class="section-h2">Câu hỏi thường gặp</h2></div>
-                <div class="pricing-grid">
-                    <div class="liquid-card plan-card"><strong>Thời hạn gói tính thế nào?</strong><p class="plan-meta">Gói 5k = 7 ngày; từ 15k đến 99k = 30 ngày; từ 250k trở lên = vĩnh viễn.</p></div>
-                    <div class="liquid-card plan-card"><strong>Có dùng chung nhiều thiết bị không?</strong><p class="plan-meta">Có, đăng nhập cùng tài khoản sẽ đồng bộ gói đã mua và Subscription Link.</p></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- TRANG 6: TÀI KHOẢN & ĐĂNG NHẬP -->
-        <section id="view-account" class="page-view">
-            <div class="container">
-                <div class="liquid-glass subpage-topbar">
-                    <div class="breadcrumb-trail"><button type="button" class="btn-glass" style="padding:5px 12px;font-size:12px;" onclick="navigatePage('home')">Trang chủ</button><span>/</span><span class="breadcrumb-current">Tài khoản</span></div>
-                    <button type="button" class="btn-primary" style="padding:7px 16px;font-size:12.5px;" onclick="navigatePage('pricing')">Mua gói →</button>
-                </div>
-                <div class="section-header"><span class="eyebrow-tag">QUẢN LÝ TÀI KHOẢN</span><h2 class="section-h2">Tài Khoản &amp; Đăng Nhập</h2></div>
-
-                <div class="account-panel-grid">
-                    <div class="liquid-card" style="padding:26px;">
-                        <div class="segmented-bar">
-                            <button type="button" id="page-tab-login" class="seg-tab active" onclick="switchAccountPageTab('login')">Đăng nhập</button>
-                            <button type="button" id="page-tab-register" class="seg-tab" onclick="switchAccountPageTab('register')">Đăng ký</button>
+                <div class="two-col">
+                    <div class="bento-card">
+                        <div class="filter-bar" style="margin-bottom:14px;">
+                            <button type="button" id="acc-mode-login" class="filter-pill active" onclick="setAccountMode('login')">Đăng nhập</button>
+                            <button type="button" id="acc-mode-reg" class="filter-pill" onclick="setAccountMode('register')">Đăng ký</button>
                         </div>
-                        <form onsubmit="submitAccountPageForm(event)" style="display:flex;flex-direction:column;gap:12px;">
-                            <div id="page-acc-name-group" class="field-group" style="display:none;">
-                                <label class="field-label" for="page-acc-name">Họ và tên</label>
-                                <input id="page-acc-name" type="text" placeholder="Nguyễn Văn A" class="liquid-well field-input">
-                            </div>
-                            <div class="field-group">
-                                <label class="field-label" for="page-acc-email">Email hoặc SĐT</label>
-                                <input id="page-acc-email" type="text" required placeholder="user@speedvpn4g.env.pm" class="liquid-well field-input">
-                            </div>
-                            <div class="field-group">
-                                <label class="field-label" for="page-acc-pass">Mật khẩu</label>
-                                <input id="page-acc-pass" type="password" required minlength="6" placeholder="Tối thiểu 6 ký tự" class="liquid-well field-input">
-                            </div>
-                            <div id="page-acc-confirm-group" class="field-group" style="display:none;">
-                                <label class="field-label" for="page-acc-pass2">Nhập lại mật khẩu</label>
-                                <input id="page-acc-pass2" type="password" minlength="6" placeholder="••••••••" class="liquid-well field-input">
-                            </div>
-                            <div id="page-acc-error" style="display:none;color:#FDA4AF;font-size:12.5px;padding:10px 12px;border-radius:12px;background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.28);"></div>
-                            <button type="submit" id="page-acc-submit" class="btn-primary" style="width:100%;padding:13px;">Đăng nhập tài khoản</button>
+                        <form onsubmit="onAccountSubmit(event)">
+                            <div id="acc-name-wrap" class="field" style="display:none;"><label for="acc-name">Họ và tên</label><input id="acc-name" type="text" placeholder="Nguyễn Văn A"></div>
+                            <div class="field"><label for="acc-email">Email hoặc SĐT</label><input id="acc-email" type="text" required placeholder="user@speedvpn4g.env.pm"></div>
+                            <div class="field"><label for="acc-pass">Mật khẩu</label><input id="acc-pass" type="password" required minlength="6" placeholder="Tối thiểu 6 ký tự"></div>
+                            <div id="acc-pass2-wrap" class="field" style="display:none;"><label for="acc-pass2">Nhập lại mật khẩu</label><input id="acc-pass2" type="password" minlength="6" placeholder="••••••••"></div>
+                            <div id="acc-err" style="display:none;color:var(--danger);font-size:12.5px;margin-bottom:10px;"></div>
+                            <button type="submit" id="acc-submit-btn" class="btn-accent" style="width:100%;">Đăng nhập</button>
                         </form>
                     </div>
-
-                    <div class="liquid-card" style="padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;">
+                    <div class="bento-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
                         <div>
-                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-                                <strong style="font-size:15.5px;">Trạng thái thuê bao</strong>
-                                <span id="account-session-badge" class="power-status-pill">GUEST</span>
-                            </div>
-                            <p id="account-session-info" style="font-size:13.5px;color:var(--text-secondary);line-height:1.55;margin-bottom:14px;">
-                                Đăng nhập hoặc đăng ký để xem thông tin gói cước và nhận đường dẫn Subscription cá nhân.
-                            </p>
-                            <div id="account-meta-box" class="liquid-well" style="display:none;padding:14px 16px;border-radius:16px;margin-bottom:14px;font-size:13px;line-height:1.7;">
-                                <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-secondary);">Tài khoản</span><strong id="account-meta-name">--</strong></div>
-                                <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-secondary);">Gói hiện tại</span><strong id="account-meta-plan" style="color:#6EE7B7;">--</strong></div>
-                            </div>
-                            <div class="liquid-well" style="padding:14px 16px;border-radius:16px;border:1px solid rgba(0,240,255,0.18);">
-                                <div style="font-family:var(--font-mono);font-size:11px;color:#00F0FF;margin-bottom:6px;">SUBSCRIPTION ENDPOINT</div>
-                                <div id="account-sub-preview" style="font-family:var(--font-mono);font-size:12px;word-break:break-all;color:#E2E8F0;">https://speedvpn4g.env.pm/api/v1/sub?token=guest-demo</div>
-                            </div>
+                            <div class="mono-tag">Subscription Endpoint</div>
+                            <div id="acc-plan-txt" style="font-size:18px;font-weight:800;margin-top:6px;">Chưa đăng nhập</div>
+                            <div id="acc-sub-txt" class="well-box" style="margin-top:10px;font-family:var(--font-mono);font-size:12px;word-break:break-all;">https://speedvpn4g.env.pm/api/v1/sub?token=guest-demo</div>
                         </div>
-                        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                            <button type="button" class="btn-glass" style="flex:1;padding:11px;" onclick="copyAccountEndpoint()">Sao chép Link</button>
-                            <button type="button" class="btn-glass" style="flex:1;padding:11px;" onclick="openQrModal('Subscription Link')">Quét mã QR</button>
-                            <button type="button" class="btn-primary" style="flex:1;padding:11px;" onclick="navigatePage('pricing')">Mua / Nâng cấp</button>
-                            <button type="button" id="account-logout-btn" class="btn-glass" style="display:none;width:100%;padding:11px;color:#FDA4AF;" onclick="logoutCurrentUser()">Đăng xuất</button>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <button type="button" class="btn-ghost" style="flex:1;" onclick="copySubLink()">Sao chép</button>
+                            <button type="button" class="btn-ghost" style="flex:1;" onclick="openQr('Subscription Link')">Mã QR</button>
+                            <button type="button" id="acc-logout-btn" class="btn-ghost" style="display:none;width:100%;color:var(--danger);" onclick="signOutUser()">Đăng xuất</button>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
-    </main>
+            </section>
+
+            <footer class="site-foot">
+                <span><strong>SpeedVPN 4G</strong> • https://speedvpn4g.env.pm/</span>
+                <a href="mailto:support@speedvpn4g.env.pm">support@speedvpn4g.env.pm</a>
+            </footer>
+        </div>
+    </div>
 
     <!-- Cửa sổ Đăng nhập / Đăng ký khi mới vào web -->
-    <div id="auth-gate" class="auth-gate" role="dialog" aria-modal="true">
-        <div class="liquid-card auth-gate-card">
-            <div style="text-align:center;margin-bottom:16px;">
-                <span class="eyebrow-tag">SPEEDVPN 4G</span>
-                <h3 style="font-size:22px;font-weight:800;">Chào mừng bạn</h3>
-                <p style="font-size:13px;color:var(--text-secondary);margin-top:6px;">Đăng nhập hoặc đăng ký để lưu gói đã mua và nhập cấu hình vào App.</p>
+    <div id="auth-modal" class="auth-modal" role="dialog" aria-modal="true">
+        <div class="bento-card" style="width:min(420px,100%);">
+            <div class="mono-tag">SpeedVPN 4G Auth</div>
+            <h2 style="font-size:21px;font-weight:800;margin-top:4px;">Đăng nhập hoặc Đăng ký</h2>
+            <p style="font-size:12.5px;color:var(--ink-muted);margin:6px 0 14px;">Xác thực tài khoản để lưu gói cước và nhập cấu hình vào App.</p>
+            <div class="filter-bar" style="margin-bottom:12px;">
+                <button type="button" id="gate-login-pill" class="filter-pill active" onclick="setGateMode('login')">Đăng nhập</button>
+                <button type="button" id="gate-reg-pill" class="filter-pill" onclick="setGateMode('register')">Đăng ký</button>
             </div>
-            <div class="segmented-bar">
-                <button type="button" id="gate-tab-login" class="seg-tab active" onclick="switchGateTab('login')">Đăng nhập</button>
-                <button type="button" id="gate-tab-register" class="seg-tab" onclick="switchGateTab('register')">Đăng ký</button>
-            </div>
-            <form onsubmit="submitGateForm(event)" style="display:flex;flex-direction:column;gap:12px;">
-                <div id="gate-name-group" class="field-group" style="display:none;">
-                    <label class="field-label" for="gate-name">Họ và tên</label>
-                    <input id="gate-name" type="text" placeholder="Nguyễn Văn A" class="liquid-well field-input">
-                </div>
-                <div class="field-group">
-                    <label class="field-label" for="gate-email">Email hoặc SĐT</label>
-                    <input id="gate-email" type="text" required placeholder="user@speedvpn4g.env.pm" class="liquid-well field-input">
-                </div>
-                <div class="field-group">
-                    <label class="field-label" for="gate-pass">Mật khẩu</label>
-                    <input id="gate-pass" type="password" required minlength="6" placeholder="Tối thiểu 6 ký tự" class="liquid-well field-input">
-                </div>
-                <div id="gate-confirm-group" class="field-group" style="display:none;">
-                    <label class="field-label" for="gate-pass2">Nhập lại mật khẩu</label>
-                    <input id="gate-pass2" type="password" minlength="6" placeholder="••••••••" class="liquid-well field-input">
-                </div>
-                <div id="gate-error" style="display:none;color:#FDA4AF;font-size:12.5px;padding:10px 12px;border-radius:12px;background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.28);"></div>
-                <button type="submit" id="gate-submit" class="btn-primary" style="width:100%;padding:13px;">Đăng nhập &amp; Vào web</button>
+            <form onsubmit="onGateSubmit(event)">
+                <div id="gate-name-wrap" class="field" style="display:none;"><label for="gate-name">Họ và tên</label><input id="gate-name" type="text" placeholder="Nguyễn Văn A"></div>
+                <div class="field"><label for="gate-email">Email hoặc SĐT</label><input id="gate-email" type="text" required placeholder="user@speedvpn4g.env.pm"></div>
+                <div class="field"><label for="gate-pass">Mật khẩu</label><input id="gate-pass" type="password" required minlength="6" placeholder="Tối thiểu 6 ký tự"></div>
+                <div id="gate-pass2-wrap" class="field" style="display:none;"><label for="gate-pass2">Nhập lại mật khẩu</label><input id="gate-pass2" type="password" minlength="6" placeholder="••••••••"></div>
+                <div id="gate-err" style="display:none;color:var(--danger);font-size:12.5px;margin-bottom:10px;"></div>
+                <button type="submit" id="gate-submit-btn" class="btn-accent" style="width:100%;">Vào hệ thống</button>
             </form>
         </div>
     </div>
 
-    <!-- Modal Quét mã QR -->
-    <div id="qr-modal" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) closeQrModal()">
-        <div class="liquid-card" style="width:min(370px,100%);padding:24px;text-align:center;">
-            <h3 id="qr-modal-title" style="font-size:18px;font-weight:800;">Quét mã QR</h3>
-            <p style="font-size:12.5px;color:var(--text-secondary);margin-top:6px;">Quét mã bằng ứng dụng VPN để tự động thêm cấu hình.</p>
-    <div class="floating-dock">
-        <div class="dock-tip">Cần giúp thì mở mục Hỗ trợ nhé. 🐹</div>
-        <div style="display:flex;gap:8px;">
-            <button type="button" class="btn-glass" style="padding:8px 14px;font-size:12.5px;background:rgba(124,58,237,0.85);color:#fff;" onclick="playMiniGame()">🎮 Mini game</button>
-            <button type="button" class="btn-primary" style="padding:8px 14px;font-size:12.5px;" onclick="navigatePage('faq')">💬 Hỗ trợ</button>
+    <!-- Modal Mã QR -->
+    <div id="qr-modal" class="qr-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeQr()">
+        <div class="bento-card" style="width:min(350px,100%);text-align:center;">
+            <h3 id="qr-title" style="font-size:17px;font-weight:800;">Mã QR</h3>
+            <div style="background:#fff;padding:12px;border-radius:14px;display:inline-flex;margin:14px auto;">
+                <img id="qr-img" src="" alt="Mã QR" width="200" height="200" onerror="this.src='https://placehold.co/200x200/ffffff/090b10?text=QR'">
+            </div>
+            <div style="display:flex;gap:8px;">
+                <button type="button" class="btn-ghost" style="flex:1;" onclick="copySubLink()">Sao chép</button>
+                <button type="button" class="btn-accent" style="flex:1;" onclick="closeQr()">Đóng</button>
+            </div>
         </div>
     </div>
 
-    <footer class="footer-section">
-        <div class="liquid-glass footer-pill">
-            <div><strong>SpeedVPN 4G</strong> — https://speedvpn4g.env.pm/</div>
-            <div class="footer-actions">
-                <a href="mailto:support@speedvpn4g.env.pm" class="btn-glass" style="padding:8px 16px;font-size:12.5px;">support@speedvpn4g.env.pm</a>
-            </div>
-        </div>
-    </footer>
-
     <script>
-        let vpnConnected = true;
-        let currentTab = 'login';
-        let gateTab = 'login';
-        const STORAGE_USERS = 'svpn4g_users';
-        const STORAGE_SESSION = 'svpn4g_session';
-
+        const USERS_KEY = 'svpn4g_os_users';
+        const SESSION_KEY = 'svpn4g_os_session';
+        const TITLES = { home: 'Tổng quan', features: 'Tính năng', pricing: 'Bảng giá', guide: 'Cài đặt App', faq: 'Hỏi đáp', account: 'Tài khoản' };
         const PLANS = [
-            { name: 'Gói 5K', price: '5.000đ', duration: '7 ngày', data: '100GB tốc độ cao' },
-            { name: 'Gói 15K', price: '15.000đ', duration: '30 ngày', data: '250GB tốc độ cao' },
-            { name: 'Gói 35K', price: '35.000đ', duration: '30 ngày', data: '600GB tốc độ cao' },
-            { name: 'Gói 99K', price: '99.000đ', duration: '30 ngày', data: 'Không giới hạn 4G/5G' },
-            { name: 'Gói 250K', price: '250.000đ', duration: 'Vĩnh viễn', data: '2 thiết bị • VIP' },
-            { name: 'Gói 500K', price: '500.000đ', duration: 'Vĩnh viễn', data: '4 thiết bị • VIP+' },
-            { name: 'Gói 900K', price: '900.000đ', duration: 'Vĩnh viễn', data: '6 thiết bị • IPLC' },
-            { name: 'Gói 1.500K', price: '1.500.000đ', duration: 'Vĩnh viễn', data: '10 thiết bị • Max' }
+            { name: 'Gói 5K', price: '5.000đ', duration: '7 ngày', spec: '100GB • 1 thiết bị' },
+            { name: 'Gói 15K', price: '15.000đ', duration: '30 ngày', spec: '250GB • 1 thiết bị' },
+            { name: 'Gói 35K', price: '35.000đ', duration: '30 ngày', spec: '600GB • 2 thiết bị' },
+            { name: 'Gói 99K', price: '99.000đ', duration: '30 ngày', spec: 'Không giới hạn • 3 thiết bị' },
+            { name: 'Gói 250K', price: '250.000đ', duration: 'Vĩnh viễn', spec: 'VIP • 2 thiết bị' },
+            { name: 'Gói 500K', price: '500.000đ', duration: 'Vĩnh viễn', spec: 'VIP+ • 4 thiết bị' },
+            { name: 'Gói 900K', price: '900.000đ', duration: 'Vĩnh viễn', spec: 'IPLC • 6 thiết bị' },
+            { name: 'Gói 1.500K', price: '1.500.000đ', duration: 'Vĩnh viễn', spec: 'Max • 10 thiết bị' }
         ];
 
-        function navigatePage(page) {
-            document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
-            const target = document.getElementById('view-' + page) || document.getElementById('view-home');
-            target.classList.add('active');
-            document.getElementById('nav-dropdown').classList.remove('open');
-            document.getElementById('nav-menu-btn').setAttribute('aria-expanded', 'false');
-            document.getElementById('nav-menu-symbol').textContent = '≡';
+        let tunnelOn = true;
+        let accMode = 'login';
+        let gateMode = 'login';
+
+        function toast(msg) {
+            const wrap = document.getElementById('toast-wrap');
+            const el = document.createElement('div');
+            el.className = 'toast-msg';
+            el.textContent = msg;
+            wrap.appendChild(el);
+            setTimeout(() => el.remove(), 2500);
+        }
+
+        function goPage(key) {
+            document.querySelectorAll('.view-pane').forEach(p => p.classList.remove('active'));
+            (document.getElementById('pane-' + key) || document.getElementById('pane-home')).classList.add('active');
+            document.querySelectorAll('.rail-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === key));
+            document.getElementById('topbar-page-label').textContent = TITLES[key] || 'Tổng quan';
+            document.getElementById('quick-menu-pop').classList.remove('open');
+            document.getElementById('app-shell').classList.remove('mobile-rail-open');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function renderPlans() {
-            const grid = document.getElementById('plans-grid');
-            grid.innerHTML = PLANS.map(p => `
-                <div class="liquid-card plan-card">
+        function toggleQuickMenu(e) {
+            e.stopPropagation();
+            document.getElementById('quick-menu-pop').classList.toggle('open');
+        }
+
+        function toggleRailCollapse() {
+            const shell = document.getElementById('app-shell');
+            if (window.innerWidth <= 920) shell.classList.toggle('mobile-rail-open');
+            else shell.classList.toggle('rail-collapsed');
+        }
+
+        document.addEventListener('click', (e) => {
+            const pop = document.getElementById('quick-menu-pop');
+            const btn = document.getElementById('menu-toggle-btn');
+            if (pop.classList.contains('open') && !pop.contains(e.target) && !btn.contains(e.target)) {
+                pop.classList.remove('open');
+            }
+        });
+
+        function toggleTunnel() {
+            tunnelOn = !tunnelOn;
+            const chip = document.getElementById('tunnel-chip');
+            chip.classList.toggle('off', !tunnelOn);
+            chip.textContent = tunnelOn ? '● VLESS REALITY' : '○ PAUSED';
+            toast(tunnelOn ? 'Tunnel đã bật.' : 'Tunnel đã tạm dừng.');
+        }
+
+        function selectNode(name, down, ping) {
+            document.getElementById('kpi-down').textContent = down;
+            document.getElementById('kpi-ping').textContent = ping;
+            toast('Đã chọn máy chủ: ' + name);
+        }
+
+        function filterPlans(duration, btn) {
+            document.querySelectorAll('.filter-bar .filter-pill').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            const list = duration === 'all' ? PLANS : PLANS.filter(p => p.duration === duration);
+            document.getElementById('plans-bento').innerHTML = list.map(p => `
+                <div class="bento-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
                     <div>
-                        <div style="font-size:16px;font-weight:700;">${p.name}</div>
-                        <div class="plan-price" style="margin:8px 0;">${p.price}</div>
-                        <div class="plan-meta">Thời hạn: <strong>${p.duration}</strong> • ${p.data}</div>
+                        <span class="mono-tag">${p.duration}</span>
+                        <div style="font-size:16px;font-weight:700;margin-top:4px;">${p.name}</div>
+                        <div class="plan-price-txt">${p.price}</div>
+                        <div style="font-size:12.5px;color:var(--ink-muted);">${p.spec}</div>
                     </div>
-                    <button type="button" class="btn-primary" style="width:100%;padding:11px;" onclick="activatePlan('${p.name} (${p.duration})')">Kích hoạt gói</button>
+                    <button type="button" class="btn-accent" style="width:100%;" onclick="buyPlan('${p.name} (${p.duration})')">Kích hoạt gói</button>
                 </div>
             `).join('');
         }
 
-        function activatePlan(planLabel) {
-            const raw = localStorage.getItem(STORAGE_SESSION);
-            if (!raw) {
-                updateAuthGate();
-                showToast('Vui lòng đăng nhập để lưu gói đã mua.');
-                return;
-            }
-            const user = JSON.parse(raw);
-            user.plan = planLabel;
-            localStorage.setItem(STORAGE_SESSION, JSON.stringify(user));
+        function getSession() {
+            try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (_) { return null; }
+        }
+
+        function buyPlan(label) {
+            const u = getSession();
+            if (!u) { syncGate(); toast('Vui lòng đăng nhập trước.'); return; }
+            u.plan = label;
+            localStorage.setItem(SESSION_KEY, JSON.stringify(u));
             let users = [];
-            try { users = JSON.parse(localStorage.getItem(STORAGE_USERS) || '[]'); } catch (_) {}
-            users = users.map(u => u.email === user.email ? user : u);
-            localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
-            renderSessionUI();
-            showToast('Đã kích hoạt ' + planLabel);
-            navigatePage('account');
+            try { users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch (_) {}
+            users = users.map(item => item.email === u.email ? u : item);
+            localStorage.setItem(USERS_KEY, JSON.stringify(users));
+            syncUI();
+            toast('Đã kích hoạt ' + label);
+            goPage('home');
         }
 
-        function showToast(msg) {
-            const stack = document.getElementById('toast-stack');
-            const el = document.createElement('div');
-            el.className = 'toast-item';
-            el.textContent = msg;
-            stack.appendChild(el);
-            setTimeout(() => { el.remove(); }, 2600);
-        }
-
-        function toggleNavDropdown(e) {
-            e.stopPropagation();
-            const menu = document.getElementById('nav-dropdown');
-            const btn = document.getElementById('nav-menu-btn');
-            const sym = document.getElementById('nav-menu-symbol');
-            const isOpen = menu.classList.toggle('open');
-            btn.setAttribute('aria-expanded', String(isOpen));
-            sym.textContent = isOpen ? '×' : '≡';
-        }
-
-        document.addEventListener('click', (e) => {
-            const menu = document.getElementById('nav-dropdown');
-            const btn = document.getElementById('nav-menu-btn');
-            if (menu.classList.contains('open') && !menu.contains(e.target) && !btn.contains(e.target)) {
-                menu.classList.remove('open');
-                btn.setAttribute('aria-expanded', 'false');
-                document.getElementById('nav-menu-symbol').textContent = '≡';
-            }
-        });
-
-        function toggleVpnConnection() {
-            vpnConnected = !vpnConnected;
-            const btn = document.getElementById('vpn-toggle-btn');
-            const label = document.getElementById('power-status-label');
-            const status = document.getElementById('telemetry-tunnel-status');
-            btn.classList.toggle('off', !vpnConnected);
-            label.classList.toggle('active', vpnConnected);
-            label.textContent = vpnConnected ? 'CONNECTED' : 'DISCONNECTED';
-            status.textContent = vpnConnected ? 'VLESS Reality • Tunnel Active' : 'Tunnel Paused';
-            showToast(vpnConnected ? 'Đã kết nối SpeedVPN 4G!' : 'Đã ngắt kết nối VPN.');
-        }
-
-        function switchTelemetryNode(btn, label, down, up, ping) {
-            document.querySelectorAll('.node-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            document.getElementById('active-node-label').textContent = label;
-            document.getElementById('metric-down').textContent = down;
-            document.getElementById('metric-up').textContent = up;
-            document.getElementById('metric-ping').textContent = ping;
-            showToast('Đã chuyển máy chủ: ' + label);
-        }
-
-        function switchAccountPageTab(tab) {
-            currentTab = tab;
-            const isReg = tab === 'register';
-            document.getElementById('page-tab-login').classList.toggle('active', !isReg);
-            document.getElementById('page-tab-register').classList.toggle('active', isReg);
-            document.getElementById('page-acc-name-group').style.display = isReg ? 'flex' : 'none';
-            document.getElementById('page-acc-confirm-group').style.display = isReg ? 'flex' : 'none';
-            document.getElementById('page-acc-submit').textContent = isReg ? 'Tạo tài khoản mới' : 'Đăng nhập tài khoản';
-            document.getElementById('page-acc-error').style.display = 'none';
-        }
-
-        function renderSessionUI() {
-            const raw = localStorage.getItem(STORAGE_SESSION);
-            const badge = document.getElementById('account-session-badge');
-            const info = document.getElementById('account-session-info');
-            const metaBox = document.getElementById('account-meta-box');
-            const logoutBtn = document.getElementById('account-logout-btn');
-            if (raw) {
-                const user = JSON.parse(raw);
-                badge.textContent = 'ACTIVE';
-                badge.classList.add('active');
-                info.textContent = 'Đã đồng bộ tài khoản, gói cước và Subscription Link.';
-                metaBox.style.display = 'block';
-                document.getElementById('account-meta-name').textContent = user.name || user.email;
-                document.getElementById('account-meta-plan').textContent = user.plan || 'Chưa kích hoạt gói';
-                document.getElementById('account-sub-preview').textContent = user.subUrl;
-                logoutBtn.style.display = 'inline-flex';
-            } else {
-                badge.textContent = 'GUEST';
-                badge.classList.remove('active');
-                info.textContent = 'Đăng nhập hoặc đăng ký để xem thông tin gói cước và nhận đường dẫn Subscription cá nhân.';
-                metaBox.style.display = 'none';
-                document.getElementById('account-sub-preview').textContent = 'https://speedvpn4g.env.pm/api/v1/sub?token=guest-demo';
-                logoutBtn.style.display = 'none';
-            }
-        }
-
-        function handleAuthSubmit(mode, name, email, pass, pass2, errorElId) {
-            const err = document.getElementById(errorElId);
-            const showErr = (msg) => { err.textContent = msg; err.style.display = 'block'; };
+        function authAction(mode, name, email, pass, pass2, errId) {
+            const err = document.getElementById(errId);
+            const fail = (m) => { err.textContent = m; err.style.display = 'block'; return false; };
             err.style.display = 'none';
-
             let users = [];
-            try { users = JSON.parse(localStorage.getItem(STORAGE_USERS) || '[]'); } catch (_) {}
+            try { users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch (_) {}
 
             if (mode === 'register') {
-                if (pass.length < 6) return showErr('Mật khẩu phải có ít nhất 6 ký tự.');
-                if (pass !== pass2) return showErr('Mật khẩu nhập lại không khớp.');
-                if (users.some(u => u.email === email)) return showErr('Email hoặc SĐT này đã được đăng ký.');
-                const token = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
-                const newUser = {
-                    name: name || email.split('@')[0],
-                    email,
-                    pass,
-                    plan: 'Gói 5K (7 ngày)',
-                    subUrl: `https://speedvpn4g.env.pm/api/v1/sub?token=${token}&isp=all`
-                };
-                users.push(newUser);
-                localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
-                localStorage.setItem(STORAGE_SESSION, JSON.stringify(newUser));
-                renderSessionUI();
-                updateAuthGate();
-                showToast('Đăng ký thành công!');
+                if (pass.length < 6) return fail('Mật khẩu tối thiểu 6 ký tự.');
+                if (pass !== pass2) return fail('Mật khẩu nhập lại không khớp.');
+                if (users.some(x => x.email === email)) return fail('Tài khoản đã tồn tại.');
+                const token = Math.random().toString(36).slice(2, 10);
+                const user = { name: name || email.split('@')[0], email, pass, plan: 'Gói 5K (7 ngày)', subUrl: `https://speedvpn4g.env.pm/api/v1/sub?token=${token}` };
+                users.push(user);
+                localStorage.setItem(USERS_KEY, JSON.stringify(users));
+                localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+                syncUI(); syncGate(); toast('Đăng ký thành công!');
                 return true;
             }
-            const found = users.find(u => u.email === email && u.pass === pass);
-            if (!found) return showErr('Sai Email/SĐT hoặc mật khẩu.');
-            localStorage.setItem(STORAGE_SESSION, JSON.stringify(found));
-            renderSessionUI();
-            updateAuthGate();
-            showToast('Đăng nhập thành công!');
+            const found = users.find(x => x.email === email && x.pass === pass);
+            if (!found) return fail('Sai email/SĐT hoặc mật khẩu.');
+            localStorage.setItem(SESSION_KEY, JSON.stringify(found));
+            syncUI(); syncGate(); toast('Đăng nhập thành công!');
             return true;
         }
 
-        function submitAccountPageForm(e) {
+        function setAccountMode(m) {
+            accMode = m;
+            const isReg = m === 'register';
+            document.getElementById('acc-mode-login').classList.toggle('active', !isReg);
+            document.getElementById('acc-mode-reg').classList.toggle('active', isReg);
+            document.getElementById('acc-name-wrap').style.display = isReg ? 'flex' : 'none';
+            document.getElementById('acc-pass2-wrap').style.display = isReg ? 'flex' : 'none';
+            document.getElementById('acc-submit-btn').textContent = isReg ? 'Tạo tài khoản' : 'Đăng nhập';
+            document.getElementById('acc-err').style.display = 'none';
+        }
+
+        function onAccountSubmit(e) {
             e.preventDefault();
-            handleAuthSubmit(
-                currentTab,
-                document.getElementById('page-acc-name').value.trim(),
-                document.getElementById('page-acc-email').value.trim().toLowerCase(),
-                document.getElementById('page-acc-pass').value,
-                document.getElementById('page-acc-pass2').value,
-                'page-acc-error'
-            );
+            authAction(accMode, document.getElementById('acc-name').value.trim(), document.getElementById('acc-email').value.trim().toLowerCase(), document.getElementById('acc-pass').value, document.getElementById('acc-pass2').value, 'acc-err');
         }
 
-        function updateAuthGate() {
-            document.getElementById('auth-gate').classList.toggle('open', !localStorage.getItem(STORAGE_SESSION));
+        function setGateMode(m) {
+            gateMode = m;
+            const isReg = m === 'register';
+            document.getElementById('gate-login-pill').classList.toggle('active', !isReg);
+            document.getElementById('gate-reg-pill').classList.toggle('active', isReg);
+            document.getElementById('gate-name-wrap').style.display = isReg ? 'flex' : 'none';
+            document.getElementById('gate-pass2-wrap').style.display = isReg ? 'flex' : 'none';
+            document.getElementById('gate-submit-btn').textContent = isReg ? 'Đăng ký & Vào OS' : 'Đăng nhập & Vào OS';
+            document.getElementById('gate-err').style.display = 'none';
         }
 
-        function switchGateTab(tab) {
-            gateTab = tab;
-            const isReg = tab === 'register';
-            document.getElementById('gate-tab-login').classList.toggle('active', !isReg);
-            document.getElementById('gate-tab-register').classList.toggle('active', isReg);
-            document.getElementById('gate-name-group').style.display = isReg ? 'flex' : 'none';
-            document.getElementById('gate-confirm-group').style.display = isReg ? 'flex' : 'none';
-            document.getElementById('gate-submit').textContent = isReg ? 'Tạo tài khoản & Vào web' : 'Đăng nhập & Vào web';
-            document.getElementById('gate-error').style.display = 'none';
-        }
-
-        function submitGateForm(e) {
+        function onGateSubmit(e) {
             e.preventDefault();
-            handleAuthSubmit(
-                gateTab,
-                document.getElementById('gate-name').value.trim(),
-                document.getElementById('gate-email').value.trim().toLowerCase(),
-                document.getElementById('gate-pass').value,
-                document.getElementById('gate-pass2').value,
-                'gate-error'
-            );
+            authAction(gateMode, document.getElementById('gate-name').value.trim(), document.getElementById('gate-email').value.trim().toLowerCase(), document.getElementById('gate-pass').value, document.getElementById('gate-pass2').value, 'gate-err');
         }
 
-        function logoutCurrentUser() {
-            localStorage.removeItem(STORAGE_SESSION);
-            renderSessionUI();
-            updateAuthGate();
-            showToast('Đã đăng xuất tài khoản.');
+        function signOutUser() {
+            localStorage.removeItem(SESSION_KEY);
+            syncUI(); syncGate(); toast('Đã đăng xuất.');
         }
 
-        function copyAccountEndpoint() {
-            const text = document.getElementById('account-sub-preview').textContent.trim();
+        function syncGate() {
+            document.getElementById('auth-modal').classList.toggle('open', !getSession());
+        }
+
+        function syncUI() {
+            const u = getSession();
+            const sub = u ? u.subUrl : 'https://speedvpn4g.env.pm/api/v1/sub?token=guest-demo';
+            document.getElementById('rail-user-label').textContent = u ? u.email : 'Khách';
+            document.getElementById('rail-logout-btn').style.display = u ? 'inline-flex' : 'none';
+            document.getElementById('acc-logout-btn').style.display = u ? 'inline-flex' : 'none';
+            document.getElementById('acc-plan-txt').textContent = u ? `${u.name} • ${u.plan}` : 'Chưa đăng nhập';
+            document.getElementById('acc-sub-txt').textContent = sub;
+            if (u && u.plan) document.getElementById('home-plan-title').textContent = u.plan;
+        }
+
+        function copySubLink() {
+            const txt = document.getElementById('acc-sub-txt').textContent.trim();
             const ta = document.createElement('textarea');
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            ta.remove();
-            showToast('Đã sao chép Subscription Link!');
+            ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+            toast('Đã sao chép Subscription Link.');
         }
 
-        function importToApp(appKey) {
-            const subUrl = document.getElementById('account-sub-preview').textContent.trim();
-            const enc = encodeURIComponent(subUrl);
-            const appName = 'SpeedVPN 4G';
-            const b64 = btoa(unescape(encodeURIComponent(subUrl)));
-            const map = {
-                shadowrocket: { name: 'Shadowrocket', scheme: `shadowrocket://add/sub://${b64}?remark=${encodeURIComponent(appName)}` },
-                stash: { name: 'Stash', scheme: `stash://install-config?url=${enc}&name=${encodeURIComponent(appName)}` },
-                surge: { name: 'Surge', scheme: `surge:///install-config?url=${enc}` },
-                quantumultx: { name: 'Quantumult X', scheme: `quantumult-x:///update-configuration?remote-resource=${encodeURIComponent(JSON.stringify({ server_remote: [`${subUrl}, tag=${appName}`] }))}` },
-                hiddify: { name: 'Hiddify Next', scheme: `hiddify://import/${subUrl}#${encodeURIComponent(appName)}` },
-                v2rayng: { name: 'v2rayNG', scheme: `v2rayng://install-sub?url=${enc}&name=${encodeURIComponent(appName)}` },
-                clash: { name: 'Clash Meta', scheme: `clash://install-config?url=${enc}&name=${encodeURIComponent(appName)}` },
-                singbox: { name: 'sing-box', scheme: `sing-box://import-remote-profile?url=${enc}#${encodeURIComponent(appName)}` }
-            };
-            const target = map[appKey];
-            if (!target) return;
-            showToast(`Đang mở ${target.name} để nhập cấu hình...`);
-            window.location.href = target.scheme;
-            setTimeout(() => { openQrModal(target.name); }, 900);
-        }
-
-        function openQrModal(title) {
-            const subUrl = document.getElementById('account-sub-preview').textContent.trim();
-            document.getElementById('qr-modal-title').textContent = `Mã QR — ${title}`;
-            document.getElementById('qr-modal-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(subUrl)}`;
+        function openQr(title) {
+            const sub = document.getElementById('acc-sub-txt').textContent.trim();
+            document.getElementById('qr-title').textContent = 'Mã QR — ' + title;
+            document.getElementById('qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data=${encodeURIComponent(sub)}`;
             document.getElementById('qr-modal').classList.add('open');
         }
 
-        function closeQrModal() {
-            document.getElementById('qr-modal').classList.remove('open');
+        function closeQr() { document.getElementById('qr-modal').classList.remove('open'); }
+
+        function importApp(key) {
+            const sub = document.getElementById('acc-sub-txt').textContent.trim();
+            const enc = encodeURIComponent(sub);
+            const b64 = btoa(unescape(encodeURIComponent(sub)));
+            const schemes = {
+                shadowrocket: ['Shadowrocket', `shadowrocket://add/sub://${b64}?remark=SpeedVPN%204G`],
+                stash: ['Stash', `stash://install-config?url=${enc}&name=SpeedVPN%204G`],
+                surge: ['Surge', `surge:///install-config?url=${enc}`],
+                quantumultx: ['Quantumult X', `quantumult-x:///update-configuration?remote-resource=${encodeURIComponent(JSON.stringify({ server_remote: [`${sub}, tag=SpeedVPN 4G`] }))}`],
+                hiddify: ['Hiddify Next', `hiddify://import/${sub}#SpeedVPN%204G`],
+                v2rayng: ['v2rayNG', `v2rayng://install-sub?url=${enc}&name=SpeedVPN%204G`],
+                clash: ['Clash Meta', `clash://install-config?url=${enc}&name=SpeedVPN%204G`],
+                singbox: ['sing-box', `sing-box://import-remote-profile?url=${enc}#SpeedVPN%204G`]
+            };
+            const item = schemes[key];
+            if (!item) return;
+            toast(`Đang mở ${item[0]}...`);
+            window.location.href = item[1];
+            setTimeout(() => openQr(item[0]), 850);
         }
 
-        function playMiniGame() {
-            const ping = Math.floor(11 + Math.random() * 14);
-            showToast(`Mini game Ping Test: ${ping}ms — Tuyến VN-01 đạt điểm S+!`);
-        }
-
-        function syncDashboardFromSession() {
-            const raw = localStorage.getItem(STORAGE_SESSION);
-            if (!raw) return;
-            try {
-                const u = JSON.parse(raw);
-                document.getElementById('dash-user-email').textContent = u.email || 'guest@speedvpn4g.env.pm';
-                if (u.plan) document.getElementById('dash-plan-name').textContent = u.plan;
-            } catch (_) {}
-        }
-
-        renderPlans();
-        renderSessionUI();
-        syncDashboardFromSession();
-        updateAuthGate();
+        filterPlans('all', document.querySelector('.filter-bar .filter-pill'));
+        syncUI();
+        syncGate();
     </script>
 </body>
 </html>
