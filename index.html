@@ -18,7 +18,6 @@
             --ink-muted: #94a3b8;
             --accent: #38bdf8;
             --accent-2: #a3e635;
-            --accent-3: #f97316;
             --ok: #22c55e;
             --danger: #fb7185;
             --radius-xl: 22px;
@@ -43,41 +42,66 @@
         a { color: inherit; text-decoration: none; }
         button, input, select { font-family: inherit; }
 
-        /* Shell Layout: Left Rail + Workspace */
+        /* Shell Layout: Full Workspace + Slide-out Drawer in ≡ menu */
         .app-shell {
             display: grid;
-            grid-template-columns: 248px minmax(0, 1fr);
+            grid-template-columns: minmax(0, 1fr);
             min-height: 100vh;
-            transition: grid-template-columns 0.24s ease;
         }
-        .app-shell.rail-collapsed { grid-template-columns: 0px minmax(0, 1fr); }
 
         .left-rail {
-            position: sticky;
+            position: fixed;
             top: 0;
+            left: 0;
+            bottom: 0;
+            width: 272px;
+            max-width: 82vw;
             height: 100vh;
-            overflow: hidden;
-            background: rgba(13, 17, 26, 0.92);
-            border-right: 1px solid var(--line);
+            overflow-y: auto;
+            background: rgba(13, 17, 26, 0.96);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-right: 1px solid var(--line-strong);
+            box-shadow: 24px 0 60px rgba(0, 0, 0, 0.65);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             padding: 18px 14px;
-            z-index: 40;
+            z-index: 90;
+            transform: translateX(-105%);
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
         }
+        .app-shell.drawer-open .left-rail { transform: translateX(0); }
+
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            background: rgba(4, 6, 11, 0.62);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+        }
+        .app-shell.drawer-open .drawer-backdrop { opacity: 1; pointer-events: auto; }
+
         .rail-brand {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 10px;
-            padding: 6px 8px 16px;
+            padding: 6px 4px 16px;
             border-bottom: 1px solid var(--line);
         }
+        .rail-brand-left { display: flex; align-items: center; gap: 10px; }
         .rail-mark {
             width: 36px; height: 36px; border-radius: 10px;
             background: linear-gradient(135deg, var(--accent), var(--accent-2));
             color: #061018;
             display: inline-flex; align-items: center; justify-content: center;
             font-weight: 800; font-family: var(--font-mono); font-size: 14px;
+            flex-shrink: 0;
         }
         .rail-nav { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
         .rail-btn {
@@ -106,7 +130,7 @@
             border-bottom: 1px solid var(--line);
             display: flex; align-items: center; justify-content: space-between; gap: 12px;
         }
-        .topbar-left { display: flex; align-items: center; gap: 12px; position: relative; }
+        .topbar-left { display: flex; align-items: center; gap: 12px; }
         .icon-trigger {
             width: 38px; height: 38px; border-radius: 10px;
             border: 1px solid var(--line); background: var(--bg-surface);
@@ -116,28 +140,12 @@
         }
         .icon-trigger:hover { border-color: var(--line-strong); background: var(--bg-surface-2); }
 
-        .quick-menu-pop {
-            position: absolute; top: calc(100% + 10px); left: 0;
-            width: 260px; padding: 8px; border-radius: 16px;
-            background: #121723; border: 1px solid var(--line-strong);
-            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
-            display: none; flex-direction: column; gap: 4px; z-index: 70;
-        }
-        .quick-menu-pop.open { display: flex; }
-        .quick-menu-item {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 10px 12px; border-radius: 10px; border: none; background: transparent;
-            color: var(--ink); font-size: 13.5px; font-weight: 500; cursor: pointer; text-align: left;
-        }
-        .quick-menu-item:hover { background: rgba(56, 189, 248, 0.12); }
-
         .chip-status {
             display: inline-flex; align-items: center; gap: 7px;
             padding: 6px 12px; border-radius: 999px;
             font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
             background: rgba(34, 197, 94, 0.12); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.32);
         }
-        .chip-status.off { background: rgba(148, 163, 184, 0.12); color: #cbd5e1; border-color: var(--line); }
 
         /* Bento Cards & Buttons */
         .bento-card {
@@ -177,8 +185,6 @@
         /* Bento Grids */
         .bento-hero { display: grid; grid-template-columns: 1fr; gap: 16px; }
         .bento-mid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; margin-top: 16px; }
-        .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
-        .kpi-val { font-family: var(--font-mono); font-size: 20px; font-weight: 700; margin-top: 4px; }
 
         .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
         .filter-pill {
@@ -188,7 +194,6 @@
         .filter-pill.active { background: var(--accent-2); color: #081205; border-color: var(--accent-2); }
 
         .plans-bento { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 14px; }
-        .plan-price-txt { font-family: var(--font-mono); font-size: 26px; font-weight: 800; color: var(--accent); margin: 10px 0 4px; }
 
         /* Pricing cards styled after the reference screenshot */
         .pricing-grid-v2 {
@@ -279,41 +284,17 @@
             padding: 14px 14px 12px;
             border-bottom: 1px solid rgba(148, 163, 184, 0.14);
         }
-        .plan-hero-label {
-            font-size: 10px;
-            color: #94a3b8;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-        }
-        .plan-hero-data {
-            font-size: 24px;
-            font-weight: 800;
-            color: #fff;
-            margin-top: 2px;
-            line-height: 1.15;
-        }
+        .plan-hero-label { font-size: 10px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em; }
+        .plan-hero-data { font-size: 24px; font-weight: 800; color: #fff; margin-top: 2px; line-height: 1.15; }
         .plan-hero-data small { font-size: 13px; color: #94a3b8; font-weight: 700; margin-left: 3px; }
         .plan-hero-sub { font-size: 10.5px; color: #64748b; margin-top: 4px; }
-        .plan-spec-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-        }
-        .plan-spec-cell {
-            padding: 10px 12px;
-        }
+        .plan-spec-row { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid rgba(148, 163, 184, 0.14); }
+        .plan-spec-cell { padding: 10px 12px; }
         .plan-spec-cell:first-child { border-right: 1px solid rgba(148, 163, 184, 0.14); }
         .plan-spec-cell .k { font-size: 10px; color: #94a3b8; }
         .plan-spec-cell .v { font-size: 15px; font-weight: 800; color: #fff; margin-top: 2px; font-family: var(--font-mono); }
         .plan-spec-cell .v small { font-size: 10.5px; color: #94a3b8; font-weight: 600; font-family: var(--font-sans); }
-        .plan-details-band {
-            padding: 10px 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            font-size: 11.5px;
-            color: #cbd5e1;
-        }
+        .plan-details-band { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; color: #cbd5e1; }
         .plan-details-band .lbl { font-size: 9.5px; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; }
         .plan-ticker-bar {
             background: rgba(56, 189, 248, 0.08);
@@ -384,8 +365,6 @@
         }
 
         @media (max-width: 920px) {
-            .app-shell { grid-template-columns: 0px minmax(0, 1fr); }
-            .app-shell.mobile-rail-open { grid-template-columns: 240px minmax(0, 1fr); }
             .bento-hero, .bento-mid, .two-col { grid-template-columns: 1fr; }
         }
     </style>
@@ -394,15 +373,20 @@
     <div id="toast-wrap" class="toast-wrap"></div>
 
     <div id="app-shell" class="app-shell">
-        <!-- Cột điều hướng bên trái (Cyber-Nordic Bento Rail) -->
+        <div id="drawer-backdrop" class="drawer-backdrop" onclick="toggleQuickMenu(false)"></div>
+
+        <!-- Menu trượt bên trái (mở bằng nút 3 gạch ≡) -->
         <aside class="left-rail" aria-label="Điều hướng chính">
             <div>
                 <div class="rail-brand">
-                    <div class="rail-mark">4G</div>
-                    <div>
-                        <div style="font-size:14.5px;font-weight:800;">SpeedVPN OS</div>
-                        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);">speedvpn4g.env.pm</div>
+                    <div class="rail-brand-left">
+                        <div class="rail-mark">4G</div>
+                        <div>
+                            <div style="font-size:14.5px;font-weight:800;">SpeedVPN OS</div>
+                            <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);">speedvpn4g.env.pm</div>
+                        </div>
                     </div>
+                    <button type="button" class="icon-trigger" style="width:32px;height:32px;font-size:18px;" aria-label="Đóng menu" onclick="toggleQuickMenu(false)">×</button>
                 </div>
                 <div class="rail-nav">
                     <button type="button" class="rail-btn active" data-nav="home" onclick="goPage('home')"><span>01. Tổng quan</span><span>›</span></button>
@@ -417,6 +401,7 @@
                 <div class="well-box" style="font-size:11.5px;">
                     <div style="color:var(--ink-muted);">Phiên hiện tại</div>
                     <strong id="rail-user-label" style="color:var(--accent-2);word-break:break-all;">Khách</strong>
+                    <div id="sync-status-label" style="font-family:var(--font-mono);font-size:10px;color:var(--ink-muted);margin-top:3px;">Đang kiểm tra đồng bộ...</div>
                 </div>
                 <button type="button" id="rail-logout-btn" class="btn-ghost" style="display:none;width:100%;color:var(--danger);" onclick="signOutUser()">Đăng xuất</button>
             </div>
@@ -426,18 +411,8 @@
         <div class="workspace">
             <header class="topbar">
                 <div class="topbar-left">
-                    <button type="button" id="menu-toggle-btn" class="icon-trigger" aria-label="Menu điều hướng" onclick="toggleQuickMenu(event)">≡</button>
-                    <button type="button" class="btn-ghost" style="padding:7px 11px;font-size:12px;" onclick="toggleRailCollapse()">Ẩn/Hiện Rail</button>
+                    <button type="button" id="menu-toggle-btn" class="icon-trigger" aria-label="Menu điều hướng" aria-expanded="false" onclick="toggleQuickMenu()">≡</button>
                     <strong id="topbar-page-label" style="font-size:14px;">Tổng quan</strong>
-
-                    <div id="quick-menu-pop" class="quick-menu-pop">
-                        <button type="button" class="quick-menu-item" onclick="goPage('home')"><span>🏠 Tổng quan</span><span>›</span></button>
-                        <button type="button" class="quick-menu-item" onclick="goPage('features')"><span>⚡ Tính năng</span><span>›</span></button>
-                        <button type="button" class="quick-menu-item" onclick="goPage('pricing')"><span>💎 Bảng giá</span><span>›</span></button>
-                        <button type="button" class="quick-menu-item" onclick="goPage('guide')"><span>📱 Cài đặt App</span><span>›</span></button>
-                        <button type="button" class="quick-menu-item" onclick="goPage('faq')"><span>❓ Hỏi đáp</span><span>›</span></button>
-                        <button type="button" class="quick-menu-item" style="color:var(--accent);" onclick="goPage('account')"><span>👤 Tài khoản / Đăng nhập</span><span>›</span></button>
-                    </div>
                 </div>
                 <div style="display:flex;align-items:center;gap:10px;">
                     <span id="tunnel-chip" class="chip-status">● VLESS REALITY</span>
@@ -465,15 +440,15 @@
                             <div style="font-size:15px;font-weight:700;margin-top:4px;">Chọn cụm máy chủ ưu tiên</div>
                         </div>
                         <div style="display:grid;gap:8px;">
-                            <button type="button" class="app-tile" onclick="selectNode('VN-01 • Hà Nội', '418.2 Mbps', '16 ms')">
+                            <button type="button" class="app-tile" onclick="selectNode('VN-01 • Hà Nội')">
                                 <span class="app-badge">🇻🇳</span>
                                 <span><strong>VN-01 Hà Nội</strong><br><small style="color:var(--ok);">16ms • 10Gbps</small></span>
                             </button>
-                            <button type="button" class="app-tile" onclick="selectNode('SG-IPLC • Singapore', '452.0 Mbps', '27 ms')">
+                            <button type="button" class="app-tile" onclick="selectNode('SG-IPLC • Singapore')">
                                 <span class="app-badge">🇸🇬</span>
                                 <span><strong>SG-IPLC Singapore</strong><br><small style="color:var(--accent);">27ms • Low Jitter</small></span>
                             </button>
-                            <button type="button" class="app-tile" onclick="selectNode('HK-VIP • Hồng Kông', '430.4 Mbps', '31 ms')">
+                            <button type="button" class="app-tile" onclick="selectNode('HK-VIP • Hồng Kông')">
                                 <span class="app-badge">🇭🇰</span>
                                 <span><strong>HK-VIP Hồng Kông</strong><br><small style="color:var(--accent-2);">31ms • Media</small></span>
                             </button>
@@ -542,7 +517,7 @@
                     <button type="button" class="filter-pill" onclick="filterPlans('data', this)">Theo lưu lượng</button>
                 </div>
                 <div id="plans-bento" class="pricing-grid-v2"></div>
-                <p style="font-size:12px;color:var(--ink-muted);margin-top:16px;">Chọn đúng server theo loại mạng mạng. Tốc độ thực tế tùy khu vực và chất lượng sóng.</p>
+                <p style="font-size:12px;color:var(--ink-muted);margin-top:16px;">Chọn đúng server theo loại mạng. Tốc độ thực tế tùy khu vực và chất lượng sóng.</p>
             </section>
 
             <!-- TRANG 4: CÀI ĐẶT APP -->
@@ -584,7 +559,6 @@
                     <button type="button" class="btn-ghost" onclick="goPage('home')">← Tổng quan</button>
                 </div>
                 <div class="two-col">
-                    <!-- Cột trái: Hiện form nếu chưa đăng nhập, hiện Hồ sơ nếu đã đăng nhập -->
                     <div class="bento-card">
                         <div id="acc-auth-box">
                             <div class="filter-bar" style="margin-bottom:14px;">
@@ -619,7 +593,7 @@
                                 </div>
                                 <div style="display:flex;justify-content:space-between;gap:12px;">
                                     <span style="color:var(--ink-muted);">Trạng thái đồng bộ</span>
-                                    <strong style="color:var(--accent);">Đã lưu phiên</strong>
+                                    <strong id="acc-sync-state" style="color:var(--accent);">Đã lưu phiên</strong>
                                 </div>
                             </div>
                             <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -629,7 +603,6 @@
                         </div>
                     </div>
 
-                    <!-- Cột phải: Subscription Endpoint -->
                     <div class="bento-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
                         <div>
                             <div class="mono-tag">Subscription Endpoint</div>
@@ -710,7 +683,6 @@
             { name: 'vnLifetime Lite', duration: 'Vĩnh viễn', type: 'data', price: '65.000đ', sold: '18 gói', data: '500', unit: 'GB', speed: '~300', devices: '3' }
         ];
 
-        let tunnelOn = true;
         let accMode = 'login';
         let gateMode = 'login';
 
@@ -724,6 +696,19 @@
             setTimeout(() => el.remove(), 2600);
         }
 
+        function toggleQuickMenu(forceState) {
+            const shell = document.getElementById('app-shell');
+            const isOpen = typeof forceState === 'boolean'
+                ? shell.classList.toggle('drawer-open', forceState)
+                : shell.classList.toggle('drawer-open');
+            const btn = document.getElementById('menu-toggle-btn');
+            if (btn) btn.setAttribute('aria-expanded', String(isOpen));
+        }
+
+        function selectNode(label) {
+            toast('Đã chọn cụm máy chủ: ' + label);
+        }
+
         function goPage(key, pushHistory = true) {
             document.querySelectorAll('.view-pane').forEach(p => p.classList.remove('active'));
             (document.getElementById('pane-' + key) || document.getElementById('pane-home')).classList.add('active');
@@ -731,8 +716,7 @@
             const title = TITLES[key] || 'Tổng quan';
             document.getElementById('topbar-page-label').textContent = title;
             document.title = `${title} — SpeedVPN 4G`;
-            document.getElementById('quick-menu-pop').classList.remove('open');
-            document.getElementById('app-shell').classList.remove('mobile-rail-open');
+            toggleQuickMenu(false);
             if (pushHistory && window.location.protocol !== 'file:' && window.location.protocol !== 'blob:') {
                 try {
                     const targetPath = PAGE_PATHS[key] || '/';
@@ -961,10 +945,176 @@
             setTimeout(() => openQr(item[0]), 850);
         }
 
-        filterPlans('all', document.querySelector('.filter-bar .filter-pill'));
+        // --- Đồng bộ tài khoản & gói cước đa thiết bị (Cloud + Local fallback) ---
+        let cloudReady = false;
+        let cloudDb = null;
+        let cloudAuth = null;
+        let cloudUser = null;
+        let cloudAppId = 'default-app-id';
+        let cloudFns = null;
+
+        function emailToDocId(email) {
+            return btoa(unescape(encodeURIComponent(email.trim().toLowerCase()))).replace(/[^a-zA-Z0-9_-]/g, '_');
+        }
+
+        function setSyncBadge(text, isOk = false) {
+            const el = document.getElementById('sync-status-label');
+            if (el) {
+                el.textContent = text;
+                el.style.color = isOk ? 'var(--ok)' : 'var(--ink-muted)';
+            }
+            const stateEl = document.getElementById('acc-sync-state');
+            if (stateEl) {
+                stateEl.textContent = text;
+                stateEl.style.color = isOk ? 'var(--ok)' : 'var(--accent)';
+            }
+        }
+
+        async function initCloudSync() {
+            if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                setSyncBadge('Chế độ cục bộ (chưa gắn Cloud)', false);
+                return;
+            }
+            try {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                cloudAppId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+                const appMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+                const authMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
+                const fsMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+
+                const app = appMod.initializeApp(firebaseConfig);
+                cloudAuth = authMod.getAuth(app);
+                cloudDb = fsMod.getFirestore(app);
+                cloudFns = fsMod;
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await authMod.signInWithCustomToken(cloudAuth, __initial_auth_token);
+                    cloudUser = cred.user;
+                } else {
+                    const cred = await authMod.signInAnonymously(cloudAuth);
+                    cloudUser = cred.user;
+                }
+                cloudReady = Boolean(cloudUser);
+                setSyncBadge(cloudReady ? 'Đồng bộ đa thiết bị: Bật' : 'Chế độ cục bộ', cloudReady);
+
+                // Nếu đang có phiên đăng nhập, kéo bản mới nhất từ Cloud về
+                const session = getSession();
+                if (cloudReady && session && session.email) {
+                    const remote = await cloudFindAccount(session.email);
+                    if (remote) {
+                        localStorage.setItem(SESSION_KEY, JSON.stringify(remote));
+                        syncUI();
+                    }
+                }
+            } catch (err) {
+                console.warn('Cloud sync fallback:', err);
+                setSyncBadge('Dự phòng cục bộ', false);
+            }
+        }
+
+        async function cloudSaveAccount(accountObj) {
+            if (!cloudReady || !cloudDb || !cloudUser || !cloudFns) return;
+            const ref = cloudFns.doc(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'svpn4g_accounts', emailToDocId(accountObj.email));
+            await cloudFns.setDoc(ref, {
+                name: accountObj.name,
+                email: accountObj.email,
+                pass: accountObj.pass,
+                plan: accountObj.plan,
+                subUrl: accountObj.subUrl,
+                updatedAt: new Date().toISOString()
+            });
+        }
+
+        async function cloudFindAccount(email) {
+            if (!cloudReady || !cloudDb || !cloudUser || !cloudFns) return null;
+            const ref = cloudFns.doc(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'svpn4g_accounts', emailToDocId(email));
+            const snap = await cloudFns.getDoc(ref);
+            return snap.exists() ? snap.data() : null;
+        }
+
+        // Ghi đè buyPlan để lưu gói cước lên Cloud & đồng bộ nhiều máy
+        const _origBuyPlan = buyPlan;
+        buyPlan = function (label) {
+            const u = getSession();
+            if (!u) { syncGate(); toast('Vui lòng đăng nhập trước.'); return; }
+            _origBuyPlan(label);
+            const updated = getSession();
+            if (updated) {
+                cloudSaveAccount(updated)
+                    .then(() => setSyncBadge('Đã đồng bộ gói lên Cloud', true))
+                    .catch(() => setSyncBadge('Lưu cục bộ (lỗi mạng)', false));
+            }
+        };
+
+        // Ghi đè authAction để hỗ trợ đăng ký & đăng nhập tài khoản từ máy khác
+        authAction = async function (mode, name, email, pass, pass2, errId) {
+            const err = document.getElementById(errId);
+            const fail = (m) => { err.textContent = m; err.style.display = 'block'; return false; };
+            err.style.display = 'none';
+
+            let users = [];
+            try { users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch (_) {}
+
+            if (mode === 'register') {
+                if (pass.length < 6) return fail('Mật khẩu tối thiểu 6 ký tự.');
+                if (pass !== pass2) return fail('Mật khẩu nhập lại không khớp.');
+
+                let remoteExisting = null;
+                try { remoteExisting = await cloudFindAccount(email); } catch (_) {}
+                if (remoteExisting || users.some(x => x.email === email)) {
+                    return fail('Tài khoản đã tồn tại trên hệ thống.');
+                }
+
+                const token = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+                const user = {
+                    name: name || email.split('@')[0],
+                    email,
+                    pass,
+                    plan: 'Gói 5K (7 ngày)',
+                    subUrl: `https://speedvpn4g.env.pm/api/v1/sub?token=${token}`
+                };
+                users.push(user);
+                localStorage.setItem(USERS_KEY, JSON.stringify(users));
+                localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+
+                try {
+                    await cloudSaveAccount(user);
+                    setSyncBadge('Đã lưu tài khoản lên Cloud', true);
+                } catch (_) {
+                    setSyncBadge('Lưu cục bộ', false);
+                }
+
+                syncUI(); syncGate(); toast('Đăng ký & đồng bộ thành công!');
+                return true;
+            }
+
+            // Đăng nhập: ưu tiên tìm trên Cloud để đăng nhập được ở máy khác
+            let found = null;
+            try { found = await cloudFindAccount(email); } catch (_) {}
+            if (found) {
+                if (found.pass !== pass) return fail('Sai email/SĐT hoặc mật khẩu.');
+                users = users.filter(x => x.email !== email);
+                users.push(found);
+                localStorage.setItem(USERS_KEY, JSON.stringify(users));
+                localStorage.setItem(SESSION_KEY, JSON.stringify(found));
+                setSyncBadge('Đã đồng bộ từ Cloud', true);
+                syncUI(); syncGate(); toast('Đăng nhập thành công trên thiết bị này!');
+                return true;
+            }
+
+            const localFound = users.find(x => x.email === email && x.pass === pass);
+            if (!localFound) return fail('Sai email/SĐT hoặc mật khẩu.');
+            localStorage.setItem(SESSION_KEY, JSON.stringify(localFound));
+            syncUI(); syncGate(); toast('Đăng nhập thành công!');
+            return true;
+        };
+
+        filterPlans('all', document.querySelector('#pane-pricing .filter-bar .filter-pill'));
         syncUI();
         syncGate();
         initCleanUrl();
+        initCloudSync();
     </script>
 </body>
 </html>
