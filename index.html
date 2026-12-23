@@ -584,29 +584,62 @@
                     <button type="button" class="btn-ghost" onclick="goPage('home')">← Tổng quan</button>
                 </div>
                 <div class="two-col">
+                    <!-- Cột trái: Hiện form nếu chưa đăng nhập, hiện Hồ sơ nếu đã đăng nhập -->
                     <div class="bento-card">
-                        <div class="filter-bar" style="margin-bottom:14px;">
-                            <button type="button" id="acc-mode-login" class="filter-pill active" onclick="setAccountMode('login')">Đăng nhập</button>
-                            <button type="button" id="acc-mode-reg" class="filter-pill" onclick="setAccountMode('register')">Đăng ký</button>
+                        <div id="acc-auth-box">
+                            <div class="filter-bar" style="margin-bottom:14px;">
+                                <button type="button" id="acc-mode-login" class="filter-pill active" onclick="setAccountMode('login')">Đăng nhập</button>
+                                <button type="button" id="acc-mode-reg" class="filter-pill" onclick="setAccountMode('register')">Đăng ký</button>
+                            </div>
+                            <form onsubmit="onAccountSubmit(event)">
+                                <div id="acc-name-wrap" class="field" style="display:none;"><label for="acc-name">Họ và tên</label><input id="acc-name" type="text" placeholder="Nguyễn Văn A"></div>
+                                <div class="field"><label for="acc-email">Email hoặc SĐT</label><input id="acc-email" type="text" required placeholder="user@speedvpn4g.env.pm"></div>
+                                <div class="field"><label for="acc-pass">Mật khẩu</label><input id="acc-pass" type="password" required minlength="6" placeholder="Tối thiểu 6 ký tự"></div>
+                                <div id="acc-pass2-wrap" class="field" style="display:none;"><label for="acc-pass2">Nhập lại mật khẩu</label><input id="acc-pass2" type="password" minlength="6" placeholder="••••••••"></div>
+                                <div id="acc-err" style="display:none;color:var(--danger);font-size:12.5px;margin-bottom:10px;"></div>
+                                <button type="submit" id="acc-submit-btn" class="btn-accent" style="width:100%;">Đăng nhập</button>
+                            </form>
                         </div>
-                        <form onsubmit="onAccountSubmit(event)">
-                            <div id="acc-name-wrap" class="field" style="display:none;"><label for="acc-name">Họ và tên</label><input id="acc-name" type="text" placeholder="Nguyễn Văn A"></div>
-                            <div class="field"><label for="acc-email">Email hoặc SĐT</label><input id="acc-email" type="text" required placeholder="user@speedvpn4g.env.pm"></div>
-                            <div class="field"><label for="acc-pass">Mật khẩu</label><input id="acc-pass" type="password" required minlength="6" placeholder="Tối thiểu 6 ký tự"></div>
-                            <div id="acc-pass2-wrap" class="field" style="display:none;"><label for="acc-pass2">Nhập lại mật khẩu</label><input id="acc-pass2" type="password" minlength="6" placeholder="••••••••"></div>
-                            <div id="acc-err" style="display:none;color:var(--danger);font-size:12.5px;margin-bottom:10px;"></div>
-                            <button type="submit" id="acc-submit-btn" class="btn-accent" style="width:100%;">Đăng nhập</button>
-                        </form>
+
+                        <div id="acc-profile-box" style="display:none;flex-direction:column;gap:16px;">
+                            <div style="display:flex;align-items:center;gap:14px;">
+                                <div id="acc-avatar" style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#051018;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;flex-shrink:0;">A</div>
+                                <div style="min-width:0;">
+                                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                                        <strong id="acc-profile-name" style="font-size:17px;">--</strong>
+                                        <span class="chip-status" style="padding:3px 9px;font-size:10px;">● ACTIVE</span>
+                                    </div>
+                                    <div id="acc-profile-email" style="font-size:12.5px;color:var(--ink-muted);word-break:break-all;">--</div>
+                                </div>
+                            </div>
+                            <div class="well-box" style="display:grid;gap:10px;font-size:13px;">
+                                <div style="display:flex;justify-content:space-between;gap:12px;">
+                                    <span style="color:var(--ink-muted);">Gói hiện tại</span>
+                                    <strong id="acc-profile-plan" style="color:var(--accent-2);">--</strong>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;gap:12px;">
+                                    <span style="color:var(--ink-muted);">Trạng thái đồng bộ</span>
+                                    <strong style="color:var(--accent);">Đã lưu phiên</strong>
+                                </div>
+                            </div>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                <button type="button" class="btn-accent" style="flex:1;" onclick="goPage('pricing')">Nâng cấp gói</button>
+                                <button type="button" class="btn-ghost" style="flex:1;color:var(--danger);" onclick="signOutUser()">Đăng xuất</button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="bento-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+
+                    <!-- Cột phải: Subscription Endpoint -->
+                    <div class="bento-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
                         <div>
                             <div class="mono-tag">Subscription Endpoint</div>
                             <div id="acc-plan-txt" style="font-size:18px;font-weight:800;margin-top:6px;">Chưa đăng nhập</div>
-                            <div id="acc-sub-txt" class="well-box" style="margin-top:10px;font-family:var(--font-mono);font-size:12px;word-break:break-all;">https://speedvpn4g.env.pm/api/v1/sub?token=guest-demo</div>
+                            <p style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">Dùng đường dẫn này để nhập cấu hình vào Shadowrocket, v2rayNG, Hiddify hoặc Clash Meta.</p>
+                            <div id="acc-sub-txt" class="well-box" style="margin-top:12px;font-family:var(--font-mono);font-size:12px;word-break:break-all;color:#cbd5e1;">https://speedvpn4g.env.pm/api/v1/sub?token=guest-demo</div>
                         </div>
                         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                            <button type="button" class="btn-ghost" style="flex:1;" onclick="copySubLink()">Sao chép</button>
-                            <button type="button" class="btn-ghost" style="flex:1;" onclick="openQr('Subscription Link')">Mã QR</button>
+                            <button type="button" class="btn-ghost" style="flex:1;" onclick="copySubLink()">Sao chép Link</button>
+                            <button type="button" class="btn-ghost" style="flex:1;" onclick="openQr('Subscription Link')">Quét mã QR</button>
                             <button type="button" id="acc-logout-btn" class="btn-ghost" style="display:none;width:100%;color:var(--danger);" onclick="signOutUser()">Đăng xuất</button>
                         </div>
                     </div>
@@ -875,6 +908,20 @@
             document.getElementById('acc-logout-btn').style.display = u ? 'inline-flex' : 'none';
             document.getElementById('acc-plan-txt').textContent = u ? `${u.name} • ${u.plan}` : 'Chưa đăng nhập';
             document.getElementById('acc-sub-txt').textContent = sub;
+
+            const authBox = document.getElementById('acc-auth-box');
+            const profileBox = document.getElementById('acc-profile-box');
+            if (authBox && profileBox) {
+                authBox.style.display = u ? 'none' : 'block';
+                profileBox.style.display = u ? 'flex' : 'none';
+            }
+            if (u) {
+                const avatar = document.getElementById('acc-avatar');
+                if (avatar) avatar.textContent = (u.name || u.email || 'U').trim().charAt(0).toUpperCase();
+                document.getElementById('acc-profile-name').textContent = u.name || u.email.split('@')[0];
+                document.getElementById('acc-profile-email').textContent = u.email;
+                document.getElementById('acc-profile-plan').textContent = u.plan || 'Chưa kích hoạt';
+            }
         }
 
         function copySubLink() {
