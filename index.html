@@ -315,6 +315,8 @@ const CONFIG = {
 };
 const USERS_KEY = 'svpn_users';
 const SESSION_KEY = 'svpn_user';
+const LEGACY_USERS_KEYS = ['svpn4g_users', 'speedvpn4g_accounts'];
+const LEGACY_SESSION_KEYS = ['svpn4g_session', 'speedvpn4g_user'];
 const AUTH_VIEWS = {
   'dang-nhap': ['Đăng nhập', 'Mật khẩu', 'Đăng nhập'],
   'dang-ky': ['Đăng ký', 'Mật khẩu (ít nhất 6 ký tự)', 'Tạo tài khoản'],
@@ -339,36 +341,88 @@ const fmtMoney = n => Number(n || 0).toLocaleString('vi-VN') + 'đ';
 const say = t => $('msg').textContent = t;
 const authSay = t => $('authMsg').textContent = t;
 const makeToken = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const normEmail = s => String(s || '').trim().toLowerCase();
+
+function readJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (_) {
+    return fallback;
+  }
+}
+
+function normalizeUserRecord(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const email = normEmail(raw.email);
+  if (!email) return null;
+  return {
+    name: raw.name || email.split('@')[0],
+    email,
+    password: String(raw.password ?? raw.pass ?? ''),
+    plan: raw.plan || '',
+    planTime: raw.planTime || '',
+    balance: Number(raw.balance || 0),
+    orders: Array.isArray(raw.orders) ? raw.orders : [],
+    usedGifts: Array.isArray(raw.usedGifts) ? raw.usedGifts : [],
+    invite: raw.invite || '',
+    subUrl: raw.subUrl || ('https://speedvpn4g.env.pm/api/v1/sub?token=' + makeToken())
+  };
+}
 
 function loadUsers() {
-  try {
-    const list = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
-    if (Array.isArray(list) && list.length) return list;
-  } catch (_) {}
-  const seed = [{
+  const merged = [];
+  const byEmail = new Map();
+  const sources = [USERS_KEY, ...LEGACY_USERS_KEYS];
+  for (const key of sources) {
+    const list = readJson(key, []);
+    if (!Array.isArray(list)) continue;
+    for (const item of list) {
+      const u = normalizeUserRecord(item);
+      if (!u) continue;
+      if (!byEmail.has(u.email)) {
+        byEmail.set(u.email, u);
+        merged.push(u);
+      } else {
+        const cur = byEmail.get(u.email);
+        if (!cur.password && u.password) cur.password = u.password;
+        if (!cur.plan && u.plan) cur.plan = u.plan;
+        if (!cur.balance && u.balance) cur.balance = u.balance;
+      }
+    }
+  }
+  if (merged.length) {
+    saveUsers(merged);
+    return merged;
+  }
+  const seed = [normalizeUserRecord({
     email: 'admin@speedvpn4g.env.pm',
-    password: '123456',
-    plan: '',
-    planTime: '',
-    balance: 0,
-    orders: [],
-    usedGifts: [],
-    invite: '',
-    subUrl: 'https://speedvpn4g.env.pm/api/v1/sub?token=' + makeToken()
-  }];
+    password: '123456'
+  })];
   saveUsers(seed);
   return seed;
 }
 
 function saveUsers(list) {
-  try { localStorage.setItem(USERS_KEY, JSON.stringify(list)); } catch (_) {}
+  try {
+    const payload = JSON.stringify(list);
+    localStorage.setItem(USERS_KEY, payload);
+    localStorage.setItem('svpn4g_users', payload);
+  } catch (_) {}
 }
 
 let user = null;
 let authView = 'dang-nhap';
+let isRouting = false;
 const resetCodes = {};
 
-try { user = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (_) {}
+for (const key of [SESSION_KEY, ...LEGACY_SESSION_KEYS]) {
+  const candidate = normalizeUserRecord(readJson(key, null));
+  if (candidate) {
+    user = candidate;
+    break;
+  }
+}
 
 function setAuthView(view) {
   authView = AUTH_VIEWS[view] ? view : 'dang-nhap';
@@ -399,20 +453,31 @@ function openAuth(view = 'dang-nhap') {
 
 function closeAuth() {
   $('authGate').classList.remove('open');
+  $('authGate').hidden = true;
   document.body.style.overflow = '';
 }
 
+function openAuth(view = 'dang-nhap') {
+  setAuthView(view);
+  $('authGate').hidden = false;
+  $('authGate').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
 function syncUser(u) {
-  user = u;
+  user = u ? normalizeUserRecord(u) : null;
   try {
-    if (u) {
-      localStorage.setItem(SESSION_KEY, JSON.stringify(u));
+    if (user) {
+      const payload = JSON.stringify(user);
+      localStorage.setItem(SESSION_KEY, payload);
+      localStorage.setItem('svpn4g_session', payload);
       const users = loadUsers();
-      const idx = users.findIndex(x => x.email === u.email);
-      if (idx !== -1) users[idx] = u; else users.push(u);
+      const idx = users.findIndex(x => x.email === user.email);
+      if (idx !== -1) users[idx] = user; else users.push(user);
       saveUsers(users);
     } else {
       localStorage.removeItem(SESSION_KEY);
+      localStorage.removeItem('svpn4g_session');
     }
   } catch (_) {}
   render();
@@ -479,37 +544,35 @@ $('authSendCode').onclick = () => {
 
 $('authForm').onsubmit = e => {
   e.preventDefault();
-  const email = $('authEmail').value.trim().toLowerCase();
-  const password = $('authPass').value;
+  const email = normEmail($('authEmail').value);
+  const password = String($('authPass').value || '');
   if (password.length < 6) return authSay('Mật khẩu phải có ít nhất 6 ký tự.');
-  if (authView !== 'dang-nhap' && password !== $('authPass2').value) return authSay('Hai mật khẩu chưa khớp.');
+  if (authView !== 'dang-nhap' && password !== String($('authPass2').value || '')) return authSay('Hai mật khẩu chưa khớp.');
 
   const users = loadUsers();
   if (authView === 'dang-ky') {
     if (users.some(u => u.email === email)) return authSay('Email này đã được đăng ký.');
-    const newUser = {
+    const newUser = normalizeUserRecord({
       email,
       password,
-      plan: '',
-      planTime: '',
-      balance: 0,
-      orders: [],
-      usedGifts: [],
-      invite: $('authInvite').value.trim(),
-      subUrl: 'https://speedvpn4g.env.pm/api/v1/sub?token=' + makeToken()
-    };
+      invite: $('authInvite').value.trim()
+    });
     users.push(newUser);
     saveUsers(users);
     syncUser(newUser);
+    isRouting = true;
     location.hash = 'home';
+    setTimeout(() => { isRouting = false; }, 0);
     route();
     say('Đăng ký tài khoản thành công!');
   } else if (authView === 'dang-nhap') {
-    const found = users.find(u => u.email === email && (u.password === password || u.pass === password));
-    if (!found) return authSay('Sai email hoặc mật khẩu. Thử admin@speedvpn4g.env.pm / 123456.');
+    const found = users.find(u => u.email === email && u.password === password);
+    if (!found) return authSay('Sai email hoặc mật khẩu. Hãy kiểm tra lại hoặc bấm Đăng ký.');
     found.password = password;
     syncUser(found);
+    isRouting = true;
     location.hash = 'home';
+    setTimeout(() => { isRouting = false; }, 0);
     route();
     say('Đăng nhập thành công!');
   } else if (authView === 'quen-mat-khau') {
@@ -654,11 +717,13 @@ $('resetSubForm').onsubmit = e => {
 };
 
 function route() {
+  if (isRouting) return;
   const id = location.hash.slice(1);
   if (!user) {
     openAuth(AUTH_VIEWS[id] ? id : 'dang-nhap');
     return;
   }
+  closeAuth();
   const page = document.querySelector(`section[id="${id}"]`) ? id : 'home';
   document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === page));
   document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.hash === '#' + page));
