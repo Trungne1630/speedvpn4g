@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tài khoản SpeedVPN 4G</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;padding:16px;background:#0b1220;color:#eef3ff;font:15px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+main{width:min(400px,100%);background:#131d31;border:1px solid #263553;border-radius:16px;padding:24px}
+h1{font-size:24px;margin:12px 0}
+a{color:#b7f24a}
+label{display:block;margin-bottom:12px}
+input{width:100%;font:inherit;background:#0b1220;color:inherit;border:1px solid #263553;border-radius:9px;padding:10px 12px;margin-top:4px}
+button{width:100%;font:600 15px "Be Vietnam Pro",system-ui,sans-serif;background:#2f6bff;color:#fff;border:0;border-radius:9px;padding:11px;cursor:pointer}
+button:disabled{opacity:.6}
+button.ghost{background:none;border:1px solid #263553;margin-bottom:12px}
+:focus-visible{outline:2px solid #b7f24a;outline-offset:2px}
+#msg{min-height:24px;margin:10px 0;color:#ffd27a}
+p.links{display:flex;gap:14px;flex-wrap:wrap}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<a href="speedvpn4g.html">Về trang chủ</a>
+<h1 id="title"></h1>
+<form id="form">
+<label>Email<input type="email" id="email" required autocomplete="email"></label>
+<div id="codeBox">
+<button type="button" class="ghost" id="send">Gửi mã về email</button>
+<label>Mã xác nhận<input id="code" inputmode="numeric" pattern="[0-9]{6}" placeholder="6 chữ số" autocomplete="one-time-code"></label>
+</div>
+<label><span id="passText"></span><input type="password" id="pass" required minlength="8"></label>
+<label id="pass2Box">Nhập lại mật khẩu<input type="password" id="pass2" minlength="8" autocomplete="new-password"></label>
+<label><input type="checkbox" id="show" style="width:auto"> Hiện mật khẩu</label>
+<button id="submit"></button>
+<p id="msg" role="status"></p>
+</form>
+<p class="links"><a href="#dang-nhap">Đăng nhập</a><a href="#dang-ky">Đăng ký</a><a href="#quen-mat-khau">Quên mật khẩu</a></p>
+</main>
+<script>
+const API = ''; // Địa chỉ máy chủ, ví dụ '/api'. Để trống = chế độ xem thử
+const $ = id => document.getElementById(id);
+const say = t => $('msg').textContent = t;
+const VIEWS = {
+  'dang-nhap': ['Đăng nhập', 'Mật khẩu', 'Đăng nhập', '/login'],
+  'dang-ky': ['Đăng ký', 'Mật khẩu (ít nhất 8 ký tự)', 'Tạo tài khoản', '/register'],
+  'quen-mat-khau': ['Quên mật khẩu', 'Mật khẩu mới', 'Đổi mật khẩu', '/reset']
+};
+let view;
+async function api(path, body) {
+  const r = await fetch(API + path, {method:'POST', credentials:'include',
+    headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.message || 'Máy chủ báo lỗi, hãy thử lại.');
+}
+function route() {
+  const h = location.hash.slice(1);
+  view = VIEWS[h] ? h : 'dang-nhap';
+  const [title, passText, action] = VIEWS[view];
+  const reset = view === 'quen-mat-khau', login = view === 'dang-nhap';
+  $('title').textContent = document.title = title;
+  $('passText').textContent = passText;
+  $('submit').textContent = action;
+  $('codeBox').hidden = !reset;
+  $('code').required = reset;
+  $('pass2Box').hidden = login;
+  $('pass2').required = !login;
+  $('pass').autocomplete = login ? 'current-password' : 'new-password';
+  $('pass').value = $('pass2').value = $('code').value = '';
+  say('');
+}
+$('show').onchange = e => $('pass').type = $('pass2').type = e.target.checked ? 'text' : 'password';
+$('send').onclick = async () => {
+  if (!$('email').reportValidity()) return;
+  if (!API) return say('Chế độ xem thử: cần máy chủ để gửi mã về email.');
+  $('send').disabled = true;
+  try { await api('/forgot', {email:$('email').value.trim()}); say('Nếu email đã đăng ký, mã sẽ được gửi đến.'); }
+  catch (x) { say(x.message); }
+  setTimeout(() => $('send').disabled = false, 60000);
+};
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const email = $('email').value.trim().toLowerCase(), password = $('pass').value;
+  if (view !== 'dang-nhap' && password !== $('pass2').value) return say('Hai mật khẩu chưa khớp.');
+  if (view === 'quen-mat-khau' && !API) return say('Chế độ xem thử: chưa thể đổi mật khẩu.');
+  $('submit').disabled = true;
+  try {
+    if (API) await api(VIEWS[view][3], {email, password, code:$('code').value});
+    if (view === 'quen-mat-khau') {
+      location.hash = 'dang-nhap';
+      setTimeout(() => say('Đã đổi mật khẩu. Hãy đăng nhập lại.'));
+    } else {
+      try { localStorage.setItem('svpn_user', JSON.stringify({email})); } catch {}
+      location.href = 'speedvpn4g.html#tai-khoan';
+    }
+  } catch (x) { say(x.message); }
+  $('submit').disabled = false;
+};
+addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
