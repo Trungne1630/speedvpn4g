@@ -48,12 +48,24 @@ nav{grid-column:1;grid-row:1/3;flex-direction:column;border:0;border-right:1px s
 nav::before{content:"SpeedVPN 4G";font-weight:800;font-size:18px;padding:0 12px 18px}
 main{grid-column:2;width:100%}
 }
+
+nav small{color:var(--mute);font-size:12px;padding:12px 12px 2px;display:none}
+.narrow{max-width:420px}
+select{width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px;margin:4px 0 12px}
+.scroll{overflow-x:auto;margin-top:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);white-space:nowrap}
+th,td{border:1px solid var(--line);padding:10px;text-align:left;font-size:13px}
+@media(min-width:900px){nav small{display:block}}
 </style>
 </head>
 <body>
 <header><b>SpeedVPN 4G</b><span class="mute" id="who"></span><button id="authBtn"></button></header>
 <nav>
-<a href="#home">Trang chủ</a><a href="#gia">Bảng giá</a><a href="#cai-dat">Cài đặt</a><a href="#hoi-dap">Hỏi đáp</a><a href="#tai-khoan">Tài khoản</a>
+<a href="#home">Trang chủ</a><a href="#cai-dat">Hướng dẫn sử dụng</a>
+<small>Gói dịch vụ</small><a href="#gia">Mua gói VPN</a><a href="#may-chu">Máy chủ</a>
+<small>Tài chính</small><a href="#nap-tien">Nạp tiền</a><a href="#ma-qua">Nhập mã quà tặng</a><a href="#don-hang">Đơn hàng của tôi</a>
+<small>Người dùng</small><a href="#tai-khoan">Thông tin người dùng</a><a href="#dung-luong">Thống kê dung lượng</a>
+<a href="#hoi-dap">Hỗ trợ</a>
 </nav>
 <main>
 <section id="home">
@@ -74,11 +86,18 @@ main{grid-column:2;width:100%}
 <p style="margin-top:14px">Tốc độ là ước tính, phụ thuộc khu vực và chất lượng sóng.</p>
 </section>
 <section id="cai-dat">
-<h2>Cài đặt ứng dụng</h2>
+<h2>Hướng dẫn sử dụng</h2>
+<div class="card"><b>Cài đặt trên iPhone hoặc Android</b><p>1. Cài Shadowrocket, Hiddify, v2rayNG hoặc Clash Meta.<br>2. Dán liên kết đăng ký vào ô bên dưới.<br>3. Bấm nút của ứng dụng, chọn máy chủ rồi bật kết nối.</p></div>
+<div class="card" style="margin:12px 0"><b>Sửa lỗi không kết nối được</b><p>Cập nhật lại liên kết đăng ký, đổi máy chủ khác, rồi tắt và bật lại dữ liệu di động. Kiểm tra gói còn hạn và còn dung lượng.</p></div>
 <p>Dán liên kết đăng ký bạn nhận được sau khi mua gói:</p>
 <input id="sub" placeholder="https://…">
 <div id="apps" style="display:flex;flex-wrap:wrap;gap:8px"></div>
 </section>
+<section id="may-chu"><h2>Máy chủ</h2><div class="grid"><div class="card"><b>Việt Nam</b><p>VLESS Reality<br>Trạng thái: chưa có dữ liệu</p></div><div class="card"><b>Singapore</b><p>VLESS Reality<br>Trạng thái: chưa có dữ liệu</p></div><div class="card"><b>Hong Kong</b><p>VLESS Reality<br>Trạng thái: chưa có dữ liệu</p></div></div></section>
+<section id="nap-tien"><h2>Nạp tiền</h2><form class="card narrow" data-api="/topup"><label>Phương thức<select name="method"><option>Chuyển khoản ngân hàng</option></select></label><label>Số tiền (đ)<input name="amount" type="number" required min="5000" step="1000"></label><button>Tạo đơn nạp</button></form></section>
+<section id="ma-qua"><h2>Nhập mã quà tặng</h2><form class="card narrow" data-api="/gift"><label>Mã quà tặng<input name="code" type="text" required ></label><button>Đổi mã</button></form></section>
+<section id="don-hang"><h2>Đơn hàng của tôi</h2><div class="scroll"><table><tr><th>Mã đơn</th><th>Tên gói</th><th>Số tiền</th><th>Trạng thái</th><th>Thời gian</th></tr><tr><td colspan="5">Trống</td></tr></table></div></section>
+<section id="dung-luong"><h2>Thống kê dung lượng</h2><div class="card"><div class="big">0 KB</div><p>Tải xuống: 0 KB. Tải lên: 0 KB.</p></div><div class="scroll"><table><tr><th>Thời gian</th><th>Tải lên</th><th>Tải xuống</th><th>Tổng</th></tr><tr><td colspan="4">Trống</td></tr></table></div></section>
 <section id="hoi-dap">
 <h2>Hỏi đáp</h2>
 <div class="card"><b>Gói dùng được bao lâu?</b><p>Thời hạn ghi trên từng gói ở bảng giá.</p></div>
@@ -87,7 +106,7 @@ main{grid-column:2;width:100%}
 </section>
 <section id="tai-khoan">
 <h2>Tài khoản</h2>
-<div class="card" id="account"></div>
+<div class="card" id="account"></div><div class="card"><span class="mute">Ví tiền của tôi</span><div class="big">0đ</div><a class="btn" href="#nap-tien">Nạp số dư</a></div><div class="grid"><form class="card" data-api="/password"><b>Đổi mật khẩu</b><label>Mật khẩu cũ<input name="old" type="password" required ></label><label>Mật khẩu mới<input name="password" type="password" required minlength="8"></label><label>Nhập lại mật khẩu mới<input name="confirm" type="password" required minlength="8"></label><button>Lưu mật khẩu</button></form><form class="card" data-api="/reset-sub"><b>Đặt lại liên kết gói</b><p>Dùng khi liên kết bị lộ. Sau đó bạn cần nhập cấu hình mới vào ứng dụng.</p><button>Đặt lại liên kết</button></form></div>
 </section>
 <p id="msg" role="status"></p>
 </main>
@@ -134,7 +153,7 @@ function render() {
 }
 function showPlans(f) {
   $('plans').innerHTML = PLANS.filter(p => f === 'all' || p[3] === f).map(([n,price,time,,data,speed,dev]) =>
-    `<div class="card"><b>${n}</b><div class="price">${price}</div><p>${time}<br>Dung lượng: ${data}<br>Khoảng ${speed} Mbps<br>${dev} thiết bị</p><button data-buy="${n}">Đặt mua</button></div>`).join('');
+    `<div class="card"><b>${n}</b><div class="price">${price}</div><p>${time}</p><div class="big">${data}</div><p>Tốc độ khoảng ${speed} Mbps<br>Tối đa ${dev} thiết bị<br>Máy chủ Việt Nam, Singapore, Hong Kong</p><button data-buy="${n}">Đặt mua</button></div>`).join('');
 }
 const openAuth = () => location.href = 'auth.html#dang-nhap';
 $('authBtn').onclick = async () => {
@@ -173,6 +192,15 @@ function route() {
   document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.hash === '#' + page));
   say('');
 }
+document.querySelectorAll('form[data-api]').forEach(f => f.onsubmit = async e => {
+  e.preventDefault();
+  if (!user) return openAuth();
+  const data = Object.fromEntries(new FormData(f));
+  if (data.confirm !== undefined && data.confirm !== data.password) return say('Hai mật khẩu mới chưa khớp.');
+  if (!CONFIG.api) return say('Chế độ xem thử: chức năng này cần máy chủ.');
+  try { await api(f.dataset.api, data); f.reset(); say('Đã gửi yêu cầu.'); }
+  catch (x) { say(x.message); }
+});
 addEventListener('hashchange', route);
 $('zalo2').href = CONFIG.zalo; $('tele2').href = CONFIG.telegram;
 $('zalo').href = CONFIG.zalo; $('tele').href = CONFIG.telegram;
