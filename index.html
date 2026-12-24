@@ -86,36 +86,52 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 </footer>
 </div>
 <script>
-const API = ''; // Địa chỉ máy chủ, ví dụ '/api'. Để trống = chạy thật bằng localStorage
+const API = '';
 const USERS_KEY = 'svpn_users';
 const SESSION_KEY = 'svpn_user';
 const $ = id => document.getElementById(id);
 const say = t => $('msg').textContent = t;
 const makeToken = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
-const loadUsers = () => {
-  try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch { return []; }
-};
-const saveUsers = list => {
-  try { localStorage.setItem(USERS_KEY, JSON.stringify(list)); } catch {}
-};
+
+function loadUsers() {
+  try {
+    const list = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+    return Array.isArray(list) ? list : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveUsers(list) {
+  try { localStorage.setItem(USERS_KEY, JSON.stringify(list)); } catch (_) {}
+}
+
 const VIEWS = {
   'dang-nhap': ['Đăng nhập', 'Mật khẩu', 'Đăng nhập', '/login'],
   'dang-ky': ['Đăng ký', 'Mật khẩu (ít nhất 6 ký tự)', 'Tạo tài khoản', '/register'],
   'quen-mat-khau': ['Quên mật khẩu', 'Mật khẩu mới', 'Đổi mật khẩu', '/reset']
 };
 let view;
-let resetCodes = {};
+const resetCodes = {};
+
 async function api(path, body) {
-  const r = await fetch(API + path, {method:'POST', credentials:'include',
-    headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  const r = await fetch(API + path, {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(d.message || 'Máy chủ báo lỗi, hãy thử lại.');
+  return d;
 }
+
 function route() {
   const h = location.hash.slice(1);
   view = VIEWS[h] ? h : 'dang-nhap';
   const [title, passText, action] = VIEWS[view];
-  const reset = view === 'quen-mat-khau', login = view === 'dang-nhap';
+  const reset = view === 'quen-mat-khau';
+  const login = view === 'dang-nhap';
   $('title').textContent = document.title = title;
   $('passText').textContent = passText;
   $('submit').textContent = action;
@@ -128,14 +144,21 @@ function route() {
   $('pass2').minLength = 6;
   $('pass').autocomplete = login ? 'current-password' : 'new-password';
   $('pass').value = $('pass2').value = $('code').value = '';
-  document.querySelectorAll('.links a').forEach(a => a.style.fontWeight = a.hash === '#' + view ? '800' : '400');
+  document.querySelectorAll('.links a').forEach(a => {
+    a.style.fontWeight = a.hash === '#' + view ? '800' : '400';
+  });
   say('');
 }
-document.querySelectorAll('.eye').forEach(b => b.onclick = () => {
-  const i = $(b.dataset.for), show = i.type === 'password';
-  i.type = show ? 'text' : 'password';
-  b.textContent = show ? 'Ẩn' : 'Hiện';
+
+document.querySelectorAll('.eye').forEach(b => {
+  b.onclick = () => {
+    const i = $(b.dataset.for);
+    const show = i.type === 'password';
+    i.type = show ? 'text' : 'password';
+    b.textContent = show ? 'Ẩn' : 'Hiện';
+  };
 });
+
 $('send').onclick = async () => {
   if (!$('email').reportValidity()) return;
   const email = $('email').value.trim().toLowerCase();
@@ -143,28 +166,34 @@ $('send').onclick = async () => {
     const code = String(Math.floor(100000 + Math.random() * 900000));
     resetCodes[email] = code;
     $('code').value = code;
-    say(`Mã xác nhận của bạn (chế độ test): ${code}`);
+    say(`Mã xác nhận của bạn: ${code}`);
     return;
   }
   $('send').disabled = true;
-  try { await api('/forgot', {email}); say('Nếu email đã đăng ký, mã sẽ được gửi đến.'); }
-  catch (x) { say(x.message); }
-  setTimeout(() => $('send').disabled = false, 60000);
+  try {
+    await api('/forgot', { email });
+    say('Nếu email đã đăng ký, mã sẽ được gửi đến.');
+  } catch (x) {
+    say(x.message);
+  }
+  setTimeout(() => { $('send').disabled = false; }, 60000);
 };
+
 $('form').onsubmit = async e => {
   e.preventDefault();
-  const email = $('email').value.trim().toLowerCase(), password = $('pass').value;
+  const email = $('email').value.trim().toLowerCase();
+  const password = $('pass').value;
   if (password.length < 6) return say('Mật khẩu phải có ít nhất 6 ký tự.');
   if (view !== 'dang-nhap' && password !== $('pass2').value) return say('Hai mật khẩu chưa khớp.');
   $('submit').disabled = true;
   try {
     if (API) {
-      await api(VIEWS[view][3], {email, password, code:$('code').value, invite:$('invite').value});
+      await api(VIEWS[view][3], { email, password, code: $('code').value, invite: $('invite').value });
       if (view === 'quen-mat-khau') {
         location.hash = 'dang-nhap';
         setTimeout(() => say('Đã đổi mật khẩu. Hãy đăng nhập lại.'), 50);
       } else {
-        try { localStorage.setItem(SESSION_KEY, JSON.stringify({email})); } catch {}
+        try { localStorage.setItem(SESSION_KEY, JSON.stringify({ email })); } catch (_) {}
         location.href = 'index.html#home';
       }
       return;
@@ -189,8 +218,9 @@ $('form').onsubmit = async e => {
       localStorage.setItem(SESSION_KEY, JSON.stringify(newUser));
       location.href = 'index.html#home';
     } else if (view === 'dang-nhap') {
-      const found = users.find(u => u.email === email && u.password === password);
-      if (!found) return say('Sai email hoặc mật khẩu. Nếu chưa có tài khoản hãy bấm Đăng ký.');
+      const found = users.find(u => u.email === email && (u.password === password || u.pass === password));
+      if (!found) return say('Sai email hoặc mật khẩu. Hãy kiểm tra lại hoặc bấm Đăng ký.');
+      found.password = password;
       localStorage.setItem(SESSION_KEY, JSON.stringify(found));
       location.href = 'index.html#home';
     } else if (view === 'quen-mat-khau') {
@@ -212,6 +242,7 @@ $('form').onsubmit = async e => {
     $('submit').disabled = false;
   }
 };
+
 addEventListener('hashchange', route);
 route();
 </script>
