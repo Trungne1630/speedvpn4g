@@ -72,7 +72,7 @@ th,td{border:1px solid var(--line);padding:10px;text-align:left;font-size:13px}
 <div class="strip"><div><b>Thông tin tài khoản</b><small>Tài khoản của bạn</small></div><div><small>Email</small><span id="hEmail"></span></div><a class="btn" href="#tai-khoan">Xem chi tiết</a></div>
 <div class="strip"><div><b>Cộng đồng SpeedVPN 4G</b><small>Nhận thông báo và hỗ trợ sử dụng.</small></div><div><a class="btn" id="zalo2" target="_blank" rel="noopener">Nhóm Zalo</a> <a class="btn" id="tele2" target="_blank" rel="noopener">Nhóm Telegram</a></div></div>
 <div class="panel">
-<div class="plan"><span class="mute">Gói đang sử dụng</span><h2>Chưa có gói dịch vụ</h2><p>Dung lượng còn lại: —<br>Thiết bị đang kết nối: —</p><a class="btn" href="#gia">Mua gói VPN</a></div>
+<div class="plan"><span class="mute">Gói đang sử dụng</span><h2 id="hPlan">Chưa có gói dịch vụ</h2><p>Dung lượng còn lại: —<br>Thiết bị đang kết nối: —</p><a class="btn" href="#gia">Mua gói VPN</a></div>
 <div class="usage"><h2>Dung lượng sử dụng</h2><div class="big">0 KB</div><p>Chưa có dữ liệu được ghi nhận.</p><p style="margin-top:24px">Tải xuống: 0 KB<br>Tải lên: 0 KB</p></div>
 </div>
 <div class="strip"><b>Máy chủ</b><span class="mute">Việt Nam, Singapore, Hong Kong</span></div>
@@ -124,7 +124,8 @@ const PLANS = [
  ['Plus','15.000đ','1 tháng','cycle','Không giới hạn','350','2'],
  ['Pro','25.000đ','1 tháng','cycle','Không giới hạn','600','3'],
  ['Family','39.000đ','1 tháng','cycle','Không giới hạn','300','5'],
- ['Lifetime Lite','65.000đ','Vĩnh viễn','data','500 GB','300','3']
+ ['Lifetime Lite','65.000đ','Vĩnh viễn','data','500 GB','300','3'],
+ ['Admin','1.500.000đ','Không giới hạn','cycle','Không giới hạn','1000','Không giới hạn']
 ];
 const $ = id => document.getElementById(id);
 const say = t => $('msg').textContent = t;
@@ -145,6 +146,7 @@ function setUser(u) {
 }
 function render() {
   $('hEmail').textContent = user ? user.email : 'Chưa đăng nhập';
+  $('hPlan').textContent = (user && user.plan) ? user.plan : 'Chưa có gói dịch vụ';
   $('who').textContent = user ? user.email.split('@')[0] : '';
   $('authBtn').textContent = user ? 'Đăng xuất' : 'Đăng nhập';
   $('account').textContent = user
@@ -155,7 +157,7 @@ function showPlans(f) {
   $('plans').innerHTML = PLANS.filter(p => f === 'all' || p[3] === f).map(([n,price,time,,data,speed,dev]) =>
     `<div class="card"><b>${n}</b><div class="price">${price}</div><p>${time}</p><div class="big">${data}</div><p>Tốc độ khoảng ${speed} Mbps<br>Tối đa ${dev} thiết bị<br>Máy chủ Việt Nam, Singapore, Hong Kong</p><button data-buy="${n}">Đặt mua</button></div>`).join('');
 }
-const openAuth = () => location.href = 'auth.html#dang-nhap';
+const openAuth = () => location.href = 'account.html#login';
 $('authBtn').onclick = async () => {
   if (!user) return openAuth();
   if (CONFIG.api) await api('/logout', {}).catch(() => {});
