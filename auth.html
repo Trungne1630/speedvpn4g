@@ -10,14 +10,15 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#111318;color:#eef3ff;font:15px/1.6 "Be Vietnam Pro",system-ui,sans-serif;padding:40px 16px}
 .wrap{max-width:820px;margin:auto}
-.box{display:grid;grid-template-columns:1fr 1.1fr;border:1px solid #3a4154;border-radius:18px;overflow:hidden}
+.box{display:grid;grid-template-columns:1fr 1.1fr;border:1px solid #3a4154;border-radius:18px;overflow:hidden;background:#161b26}
 aside{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:32px;background:radial-gradient(circle at 85% 90%,#1f8a7055,transparent 55%),repeating-radial-gradient(circle at 100% 100%,transparent 0 38px,#ffffff12 39px 40px),#10233f}
 .logo{width:58px;height:58px;border-radius:14px;background:#b7f24a;color:#10233f;display:grid;place-items:center;font-weight:800;font-size:20px}
 aside h2{font-size:25px;line-height:1.35}
 aside p{color:#b9c7e0;font-size:13px}
 main{padding:32px}
 h1{font-size:23px;margin-bottom:14px}
-a{color:#cfe0ff}
+a{color:#cfe0ff;text-decoration:none}
+a:hover{text-decoration:underline}
 label{display:block;margin-bottom:12px;font-size:13px}
 input{width:100%;font:inherit;background:#1e212a;color:inherit;border:1px solid #626c85;border-radius:8px;padding:10px 12px;margin-top:4px}
 .row{display:flex;gap:8px;align-items:center}
@@ -25,52 +26,111 @@ input{width:100%;font:inherit;background:#1e212a;color:inherit;border:1px solid 
 .field{margin-top:4px;position:relative}
 .eye{position:absolute;right:6px;top:7px;background:none;border:0;color:#9fc0ff;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;padding:6px}
 button.main{width:100%;font:600 14px "Be Vietnam Pro",system-ui,sans-serif;background:#2563d9;color:#fff;border:0;border-radius:8px;padding:11px;margin-top:6px;cursor:pointer}
-button.ghost{background:none;border:1px solid #626c85;border-radius:8px;color:inherit;padding:10px 16px;cursor:pointer;white-space:nowrap}
-button:disabled{opacity:.6}
+button.main:hover{filter:brightness(1.08)}
+button.ghost{background:none;border:1px solid #626c85;border-radius:8px;color:inherit;padding:10px 16px;cursor:pointer;white-space:nowrap;font:600 13px "Be Vietnam Pro",system-ui,sans-serif}
+button:disabled{opacity:.6;cursor:not-allowed}
 :focus-visible{outline:2px solid #b7f24a;outline-offset:2px}
 #msg{min-height:24px;margin:8px 0;color:#ffd27a;font-size:13px}
-.links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px}
+.links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;margin-top:6px}
+.demo{margin-top:12px;padding:8px 10px;border:1px dashed #3a4154;border-radius:8px;font-size:12px;color:#9fb0cf;text-align:center}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #3a4154;margin-top:26px;padding-top:14px;font-size:12px;color:#9fb0cf}
-[hidden]{display:none}
+[hidden]{display:none!important}
 @media(max-width:680px){body{padding-top:16px}.box{grid-template-columns:1fr}aside,main{padding:22px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <div class="box">
-<aside><div class="logo">4G</div><b>SpeedVPN 4G</b><h2>Mạng di động của bạn,<br>kết nối gọn một chạm.</h2><p>Xem gói, lấy cấu hình và quản lý tài khoản tại một nơi.</p></aside>
+<aside>
+  <div class="logo">4G</div>
+  <b>SpeedVPN 4G</b>
+  <h2>Mạng di động của bạn,<br>kết nối gọn một chạm.</h2>
+  <p>Xem gói, lấy cấu hình và quản lý tài khoản tại một nơi.</p>
+</aside>
 <main>
-<h1 id="title"></h1>
+<h1 id="title">Đăng nhập</h1>
 <form id="form">
-<label>Email<input type="email" id="email" required autocomplete="email"></label>
-<div id="codeBox"><label for="code">Mã xác nhận email</label><div class="row" style="margin-bottom:12px"><input id="code" inputmode="numeric" pattern="[0-9]{6}"><button type="button" class="ghost" id="send">Gửi mã</button></div></div>
-<label><span id="passText"></span><div class="field"><input type="password" id="pass" required minlength="8"><button type="button" class="eye" data-for="pass">Hiện</button></div></label>
-<label id="pass2Box">Nhập lại mật khẩu<div class="field"><input type="password" id="pass2" minlength="8" autocomplete="new-password"><button type="button" class="eye" data-for="pass2">Hiện</button></div></label>
-<label id="inviteBox">Mã mời (nếu có)<input id="invite"></label>
-<button class="main" id="submit"></button>
-<p id="msg" role="status"></p>
+  <label>Email<input type="email" id="email" required autocomplete="email" placeholder="ten@email.com"></label>
+  <div id="codeBox" hidden>
+    <label for="code">Mã xác nhận email</label>
+    <div class="row" style="margin-bottom:12px">
+      <input id="code" inputmode="numeric" pattern="[0-9]{6}" placeholder="6 chữ số">
+      <button type="button" class="ghost" id="send">Gửi mã</button>
+    </div>
+  </div>
+  <label><span id="passText">Mật khẩu</span>
+    <div class="field">
+      <input type="password" id="pass" required minlength="6" placeholder="Tối thiểu 6 ký tự">
+      <button type="button" class="eye" data-for="pass">Hiện</button>
+    </div>
+  </label>
+  <label id="pass2Box" hidden>Nhập lại mật khẩu
+    <div class="field">
+      <input type="password" id="pass2" minlength="6" autocomplete="new-password" placeholder="Nhập lại mật khẩu">
+      <button type="button" class="eye" data-for="pass2">Hiện</button>
+    </div>
+  </label>
+  <label id="inviteBox" hidden>Mã mời (nếu có)<input id="invite" placeholder="Tùy chọn"></label>
+  <button class="main" id="submit" type="submit">Đăng nhập</button>
+  <p id="msg" role="status"></p>
 </form>
-<p class="links"><a href="#dang-nhap">Đăng nhập</a><a href="#dang-ky">Đăng ký</a><a href="#quen-mat-khau">Quên mật khẩu</a></p>
+<p class="links">
+  <a href="#dang-nhap">Đăng nhập</a>
+  <a href="#dang-ky">Đăng ký</a>
+  <a href="#quen-mat-khau">Quên mật khẩu</a>
+</p>
+<div class="demo">Tài khoản thử: <b>admin@speedvpn4g.env.pm</b> / <b>123456</b></div>
 </main>
 </div>
-<footer><span>© 2026 SpeedVPN 4G</span><a href="index.html#hoi-dap">Liên hệ hỗ trợ</a></footer>
+<footer>
+  <span>© 2026 SpeedVPN 4G</span>
+  <a href="index.html#hoi-dap">Liên hệ hỗ trợ</a>
+</footer>
 </div>
 <script>
-const API = ''; // Địa chỉ máy chủ, ví dụ '/api'. Để trống = chế độ xem thử
+const API = '';
+const USERS_KEY = 'svpn_users';
+const SESSION_KEY = 'svpn_user';
 const $ = id => document.getElementById(id);
 const say = t => $('msg').textContent = t;
+const makeToken = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const loadUsers = () => {
+  try {
+    const list = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+    if (Array.isArray(list) && list.length) return list;
+  } catch {}
+  const seed = [{
+    email: 'admin@speedvpn4g.env.pm',
+    password: '123456',
+    plan: '',
+    planTime: '',
+    balance: 0,
+    orders: [],
+    usedGifts: [],
+    invite: '',
+    subUrl: 'https://speedvpn4g.env.pm/api/v1/sub?token=' + makeToken()
+  }];
+  saveUsers(seed);
+  return seed;
+};
+const saveUsers = list => {
+  try { localStorage.setItem(USERS_KEY, JSON.stringify(list)); } catch {}
+};
 const VIEWS = {
   'dang-nhap': ['Đăng nhập', 'Mật khẩu', 'Đăng nhập', '/login'],
-  'dang-ky': ['Đăng ký', 'Mật khẩu (ít nhất 8 ký tự)', 'Tạo tài khoản', '/register'],
+  'dang-ky': ['Đăng ký', 'Mật khẩu (ít nhất 6 ký tự)', 'Tạo tài khoản', '/register'],
   'quen-mat-khau': ['Quên mật khẩu', 'Mật khẩu mới', 'Đổi mật khẩu', '/reset']
 };
 let view;
+let resetCodes = {};
+
 async function api(path, body) {
   const r = await fetch(API + path, {method:'POST', credentials:'include',
     headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(d.message || 'Máy chủ báo lỗi, hãy thử lại.');
 }
+
 function route() {
   const h = location.hash.slice(1);
   view = VIEWS[h] ? h : 'dang-nhap';
@@ -84,42 +144,99 @@ function route() {
   $('pass2Box').hidden = login;
   $('inviteBox').hidden = view !== 'dang-ky';
   $('pass2').required = !login;
+  $('pass').minLength = 6;
+  $('pass2').minLength = 6;
   $('pass').autocomplete = login ? 'current-password' : 'new-password';
   $('pass').value = $('pass2').value = $('code').value = '';
   document.querySelectorAll('.links a').forEach(a => a.style.fontWeight = a.hash === '#' + view ? '800' : '400');
   say('');
 }
+
 document.querySelectorAll('.eye').forEach(b => b.onclick = () => {
   const i = $(b.dataset.for), show = i.type === 'password';
   i.type = show ? 'text' : 'password';
   b.textContent = show ? 'Ẩn' : 'Hiện';
 });
+
 $('send').onclick = async () => {
   if (!$('email').reportValidity()) return;
-  if (!API) return say('Chế độ xem thử: cần máy chủ để gửi mã về email.');
+  const email = $('email').value.trim().toLowerCase();
+  if (!API) {
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    resetCodes[email] = code;
+    $('code').value = code;
+    say(`Mã xác nhận của bạn (chế độ test): ${code}`);
+    return;
+  }
   $('send').disabled = true;
-  try { await api('/forgot', {email:$('email').value.trim()}); say('Nếu email đã đăng ký, mã sẽ được gửi đến.'); }
+  try { await api('/forgot', {email}); say('Nếu email đã đăng ký, mã sẽ được gửi đến.'); }
   catch (x) { say(x.message); }
   setTimeout(() => $('send').disabled = false, 60000);
 };
+
 $('form').onsubmit = async e => {
   e.preventDefault();
   const email = $('email').value.trim().toLowerCase(), password = $('pass').value;
+  if (password.length < 6) return say('Mật khẩu phải có ít nhất 6 ký tự.');
   if (view !== 'dang-nhap' && password !== $('pass2').value) return say('Hai mật khẩu chưa khớp.');
-  if (view === 'quen-mat-khau' && !API) return say('Chế độ xem thử: chưa thể đổi mật khẩu.');
   $('submit').disabled = true;
   try {
-    if (API) await api(VIEWS[view][3], {email, password, code:$('code').value, invite:$('invite').value});
-    if (view === 'quen-mat-khau') {
-      location.hash = 'dang-nhap';
-      setTimeout(() => say('Đã đổi mật khẩu. Hãy đăng nhập lại.'));
-    } else {
-      try { localStorage.setItem('svpn_user', JSON.stringify({email})); } catch {}
-      location.href = 'index.html#home';
+    if (API) {
+      await api(VIEWS[view][3], {email, password, code:$('code').value, invite:$('invite').value});
+      if (view === 'quen-mat-khau') {
+        location.hash = 'dang-nhap';
+        setTimeout(() => say('Đã đổi mật khẩu. Hãy đăng nhập lại.'), 50);
+      } else {
+        try { localStorage.setItem(SESSION_KEY, JSON.stringify({email})); } catch {}
+        location.href = 'index.html#home';
+      }
+      return;
     }
-  } catch (x) { say(x.message); }
-  $('submit').disabled = false;
+
+    const users = loadUsers();
+    if (view === 'dang-ky') {
+      if (users.some(u => u.email === email)) return say('Email này đã được đăng ký.');
+      const newUser = {
+        email,
+        password,
+        plan: '',
+        planTime: '',
+        balance: 0,
+        orders: [],
+        usedGifts: [],
+        invite: $('invite').value.trim(),
+        subUrl: 'https://speedvpn4g.env.pm/api/v1/sub?token=' + makeToken()
+      };
+      users.push(newUser);
+      saveUsers(users);
+      localStorage.setItem(SESSION_KEY, JSON.stringify(newUser));
+      location.href = 'index.html#home';
+    } else if (view === 'dang-nhap') {
+      const found = users.find(u => u.email === email && (u.password === password || u.pass === password));
+      if (!found) return say('Sai email hoặc mật khẩu. Hãy thử admin@speedvpn4g.env.pm / 123456 hoặc bấm Đăng ký.');
+      found.password = password;
+      localStorage.setItem(SESSION_KEY, JSON.stringify(found));
+      location.href = 'index.html#home';
+    } else if (view === 'quen-mat-khau') {
+      const code = $('code').value.trim();
+      if (!resetCodes[email] || resetCodes[email] !== code) {
+        return say('Mã xác nhận chưa đúng. Hãy bấm "Gửi mã" trước.');
+      }
+      const idx = users.findIndex(u => u.email === email);
+      if (idx === -1) return say('Không tìm thấy tài khoản với email này.');
+      users[idx].password = password;
+      saveUsers(users);
+      delete resetCodes[email];
+      location.hash = 'dang-nhap';
+      setTimeout(() => say('Đã đổi mật khẩu thành công. Hãy đăng nhập lại.'), 50);
+    }
+  } catch (x) {
+    say(x.message);
+  } finally {
+    $('submit').disabled = false;
+  }
 };
+
 addEventListener('hashchange', route);
 route();
 </script>
