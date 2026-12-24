@@ -3,210 +3,217 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SpeedVPN 4G</title>
+<title>Tài khoản SpeedVPN 4G</title>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1220;--card:#131d31;--line:#263553;--ink:#eef3ff;--mute:#9fb0cf;--blue:#2f6bff;--lime:#b7f24a;color-scheme:dark}
+:root{color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 16px}
-header b{margin-right:auto;font-size:18px}
-nav{display:flex;gap:4px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--line)}
-nav a{color:var(--mute);text-decoration:none;padding:7px 12px;border-radius:8px;white-space:nowrap}
-nav a.on{background:var(--card);color:var(--ink)}
-main{max-width:1040px;margin:auto;padding:24px 16px 48px}
-section{display:none}section.on{display:block}
-h1{font-size:clamp(26px,5vw,42px);line-height:1.2;margin-bottom:8px}
-h2{font-size:22px;margin-bottom:14px}
-p,.mute{color:var(--mute)}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.price{font-size:28px;font-weight:800;color:var(--lime)}
-button,.btn{font:600 14px "Be Vietnam Pro",system-ui,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-block}
-button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
-.card button{width:100%;margin-top:12px}
-input{width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:4px 0 12px}
-:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
-#msg{color:var(--lime);min-height:24px;margin-top:8px}
-
-.card,.strip{border-radius:14px}
-.strip{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:var(--card);border:1px solid var(--line);padding:16px;margin-bottom:14px}
-.strip small{display:block;color:var(--mute)}
-.panel{display:grid;grid-template-columns:1fr 1.3fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px}
-.plan{padding:22px;background:repeating-radial-gradient(circle at 100% 100%,transparent 0 34px,#ffffff10 35px 36px),linear-gradient(160deg,#10233f,#12463f)}
-.plan h2{font-size:28px;margin:18px 0 8px}
-.plan .btn{margin-top:18px}
-.usage{padding:22px;background:var(--card)}
-.big{font-size:26px;font-weight:800;color:#7ea6ff}
-.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-.quick a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 10px;text-align:center;color:var(--ink);text-decoration:none}
-@media(max-width:720px){.panel{grid-template-columns:1fr}}
-@media(min-width:900px){
-body{display:grid;grid-template-columns:220px 1fr;grid-template-rows:auto 1fr;min-height:100vh}
-header{grid-column:2}
-nav{grid-column:1;grid-row:1/3;flex-direction:column;border:0;border-right:1px solid var(--line);padding:20px 12px}
-nav::before{content:"SpeedVPN 4G";font-weight:800;font-size:18px;padding:0 12px 18px}
-main{grid-column:2;width:100%}
-}
-
-nav small{color:var(--mute);font-size:12px;padding:12px 12px 2px;display:none}
-.narrow{max-width:420px}
-select{width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px;margin:4px 0 12px}
-.scroll{overflow-x:auto;margin-top:14px}
-table{width:100%;border-collapse:collapse;background:var(--card);white-space:nowrap}
-th,td{border:1px solid var(--line);padding:10px;text-align:left;font-size:13px}
-@media(min-width:900px){nav small{display:block}}
+body{background:#111318;color:#eef3ff;font:15px/1.6 "Be Vietnam Pro",system-ui,sans-serif;padding:40px 16px}
+.wrap{max-width:820px;margin:auto}
+.box{display:grid;grid-template-columns:1fr 1.1fr;border:1px solid #3a4154;border-radius:18px;overflow:hidden;background:#161b26}
+aside{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:32px;background:radial-gradient(circle at 85% 90%,#1f8a7055,transparent 55%),repeating-radial-gradient(circle at 100% 100%,transparent 0 38px,#ffffff12 39px 40px),#10233f}
+.logo{width:58px;height:58px;border-radius:14px;background:#b7f24a;color:#10233f;display:grid;place-items:center;font-weight:800;font-size:20px}
+aside h2{font-size:25px;line-height:1.35}
+aside p{color:#b9c7e0;font-size:13px}
+main{padding:32px}
+h1{font-size:23px;margin-bottom:14px}
+a{color:#cfe0ff;text-decoration:none}
+a:hover{text-decoration:underline}
+label{display:block;margin-bottom:12px;font-size:13px}
+input{width:100%;font:inherit;background:#1e212a;color:inherit;border:1px solid #626c85;border-radius:8px;padding:10px 12px;margin-top:4px}
+.row{display:flex;gap:8px;align-items:center}
+.row input{margin:0;min-width:0}
+.field{margin-top:4px;position:relative}
+.eye{position:absolute;right:6px;top:7px;background:none;border:0;color:#9fc0ff;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;padding:6px}
+button.main{width:100%;font:600 14px "Be Vietnam Pro",system-ui,sans-serif;background:#2563d9;color:#fff;border:0;border-radius:8px;padding:11px;margin-top:6px;cursor:pointer}
+button.main:hover{filter:brightness(1.08)}
+button.ghost{background:none;border:1px solid #626c85;border-radius:8px;color:inherit;padding:10px 16px;cursor:pointer;white-space:nowrap;font:600 13px "Be Vietnam Pro",system-ui,sans-serif}
+button:disabled{opacity:.6;cursor:not-allowed}
+:focus-visible{outline:2px solid #b7f24a;outline-offset:2px}
+#msg{min-height:24px;margin:8px 0;color:#ffd27a;font-size:13px}
+.links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;margin-top:6px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #3a4154;margin-top:26px;padding-top:14px;font-size:12px;color:#9fb0cf}
+[hidden]{display:none!important}
+@media(max-width:680px){body{padding-top:16px}.box{grid-template-columns:1fr}aside,main{padding:22px}}
 </style>
 </head>
 <body>
-<header><b>SpeedVPN 4G</b><span class="mute" id="who"></span><button id="authBtn"></button></header>
-<nav>
-<a href="#home">Trang chủ</a><a href="#cai-dat">Hướng dẫn sử dụng</a>
-<small>Gói dịch vụ</small><a href="#gia">Mua gói VPN</a><a href="#may-chu">Máy chủ</a>
-<small>Tài chính</small><a href="#nap-tien">Nạp tiền</a><a href="#ma-qua">Nhập mã quà tặng</a><a href="#don-hang">Đơn hàng của tôi</a>
-<small>Người dùng</small><a href="#tai-khoan">Thông tin người dùng</a><a href="#dung-luong">Thống kê dung lượng</a>
-<a href="#hoi-dap">Hỗ trợ</a>
-</nav>
+<div class="wrap">
+<div class="box">
+<aside>
+  <div class="logo">4G</div>
+  <b>SpeedVPN 4G</b>
+  <h2>Mạng di động của bạn,<br>kết nối gọn một chạm.</h2>
+  <p>Xem gói, lấy cấu hình và quản lý tài khoản tại một nơi.</p>
+</aside>
 <main>
-<section id="home">
-<div class="strip"><div><b>Thông tin tài khoản</b><small>Tài khoản của bạn</small></div><div><small>Email</small><span id="hEmail"></span></div><a class="btn" href="#tai-khoan">Xem chi tiết</a></div>
-<div class="strip"><div><b>Cộng đồng SpeedVPN 4G</b><small>Nhận thông báo và hỗ trợ sử dụng.</small></div><div><a class="btn" id="zalo2" target="_blank" rel="noopener">Nhóm Zalo</a> <a class="btn" id="tele2" target="_blank" rel="noopener">Nhóm Telegram</a></div></div>
-<div class="panel">
-<div class="plan"><span class="mute">Gói đang sử dụng</span><h2 id="hPlan">Chưa có gói dịch vụ</h2><p>Dung lượng còn lại: —<br>Thiết bị đang kết nối: —</p><a class="btn" href="#gia">Mua gói VPN</a></div>
-<div class="usage"><h2>Dung lượng sử dụng</h2><div class="big">0 KB</div><p>Chưa có dữ liệu được ghi nhận.</p><p style="margin-top:24px">Tải xuống: 0 KB<br>Tải lên: 0 KB</p></div>
-</div>
-<div class="strip"><b>Máy chủ</b><span class="mute">Việt Nam, Singapore, Hong Kong</span></div>
-<h2>Truy cập nhanh</h2>
-<div class="quick"><a href="#gia">Gia hạn gói</a><a href="#cai-dat">Cài ứng dụng</a><a href="#cai-dat">Liên kết máy chủ</a><a href="#hoi-dap">Trung tâm hỗ trợ</a></div>
-</section>
-<section id="gia">
-<h2>Bảng giá</h2>
-<button class="ghost" data-f="all">Tất cả</button> <button class="ghost" data-f="cycle">Không giới hạn</button> <button class="ghost" data-f="data">Theo dung lượng</button>
-<div class="grid" id="plans"></div>
-<p style="margin-top:14px">Tốc độ là ước tính, phụ thuộc khu vực và chất lượng sóng.</p>
-</section>
-<section id="cai-dat">
-<h2>Hướng dẫn sử dụng</h2>
-<div class="card"><b>Cài đặt trên iPhone hoặc Android</b><p>1. Cài Shadowrocket, Hiddify, v2rayNG hoặc Clash Meta.<br>2. Dán liên kết đăng ký vào ô bên dưới.<br>3. Bấm nút của ứng dụng, chọn máy chủ rồi bật kết nối.</p></div>
-<div class="card" style="margin:12px 0"><b>Sửa lỗi không kết nối được</b><p>Cập nhật lại liên kết đăng ký, đổi máy chủ khác, rồi tắt và bật lại dữ liệu di động. Kiểm tra gói còn hạn và còn dung lượng.</p></div>
-<p>Dán liên kết đăng ký bạn nhận được sau khi mua gói:</p>
-<input id="sub" placeholder="https://…">
-<div id="apps" style="display:flex;flex-wrap:wrap;gap:8px"></div>
-</section>
-<section id="may-chu"><h2>Máy chủ</h2><div class="grid"><div class="card"><b>Việt Nam</b><p>VLESS Reality<br>Trạng thái: chưa có dữ liệu</p></div><div class="card"><b>Singapore</b><p>VLESS Reality<br>Trạng thái: chưa có dữ liệu</p></div><div class="card"><b>Hong Kong</b><p>VLESS Reality<br>Trạng thái: chưa có dữ liệu</p></div></div></section>
-<section id="nap-tien"><h2>Nạp tiền</h2><form class="card narrow" data-api="/topup"><label>Phương thức<select name="method"><option>Chuyển khoản ngân hàng</option></select></label><label>Số tiền (đ)<input name="amount" type="number" required min="5000" step="1000"></label><button>Tạo đơn nạp</button></form></section>
-<section id="ma-qua"><h2>Nhập mã quà tặng</h2><form class="card narrow" data-api="/gift"><label>Mã quà tặng<input name="code" type="text" required ></label><button>Đổi mã</button></form></section>
-<section id="don-hang"><h2>Đơn hàng của tôi</h2><div class="scroll"><table><tr><th>Mã đơn</th><th>Tên gói</th><th>Số tiền</th><th>Trạng thái</th><th>Thời gian</th></tr><tr><td colspan="5">Trống</td></tr></table></div></section>
-<section id="dung-luong"><h2>Thống kê dung lượng</h2><div class="card"><div class="big">0 KB</div><p>Tải xuống: 0 KB. Tải lên: 0 KB.</p></div><div class="scroll"><table><tr><th>Thời gian</th><th>Tải lên</th><th>Tải xuống</th><th>Tổng</th></tr><tr><td colspan="4">Trống</td></tr></table></div></section>
-<section id="hoi-dap">
-<h2>Hỏi đáp</h2>
-<div class="card"><b>Gói dùng được bao lâu?</b><p>Thời hạn ghi trên từng gói ở bảng giá.</p></div>
-<div class="card" style="margin-top:12px"><b>Bấm nút mà ứng dụng không mở?</b><p>Sao chép liên kết rồi chọn “Thêm từ clipboard” trong ứng dụng.</p></div>
-<p style="margin-top:14px">Cần hỗ trợ: <a class="btn" id="zalo" target="_blank" rel="noopener">Zalo</a> <a class="btn" id="tele" target="_blank" rel="noopener">Telegram</a></p>
-</section>
-<section id="tai-khoan">
-<h2>Tài khoản</h2>
-<div class="card" id="account"></div><div class="card"><span class="mute">Ví tiền của tôi</span><div class="big">0đ</div><a class="btn" href="#nap-tien">Nạp số dư</a></div><div class="grid"><form class="card" data-api="/password"><b>Đổi mật khẩu</b><label>Mật khẩu cũ<input name="old" type="password" required ></label><label>Mật khẩu mới<input name="password" type="password" required minlength="8"></label><label>Nhập lại mật khẩu mới<input name="confirm" type="password" required minlength="8"></label><button>Lưu mật khẩu</button></form><form class="card" data-api="/reset-sub"><b>Đặt lại liên kết gói</b><p>Dùng khi liên kết bị lộ. Sau đó bạn cần nhập cấu hình mới vào ứng dụng.</p><button>Đặt lại liên kết</button></form></div>
-</section>
-<p id="msg" role="status"></p>
+<h1 id="title">Đăng nhập</h1>
+<form id="form">
+  <label>Email<input type="email" id="email" required autocomplete="email" placeholder="ten@email.com"></label>
+  <div id="codeBox" hidden>
+    <label for="code">Mã xác nhận email</label>
+    <div class="row" style="margin-bottom:12px">
+      <input id="code" inputmode="numeric" pattern="[0-9]{6}" placeholder="6 chữ số">
+      <button type="button" class="ghost" id="send">Gửi mã</button>
+    </div>
+  </div>
+  <label><span id="passText">Mật khẩu</span>
+    <div class="field">
+      <input type="password" id="pass" required minlength="6" placeholder="Tối thiểu 6 ký tự">
+      <button type="button" class="eye" data-for="pass">Hiện</button>
+    </div>
+  </label>
+  <label id="pass2Box" hidden>Nhập lại mật khẩu
+    <div class="field">
+      <input type="password" id="pass2" minlength="6" autocomplete="new-password" placeholder="Nhập lại mật khẩu">
+      <button type="button" class="eye" data-for="pass2">Hiện</button>
+    </div>
+  </label>
+  <label id="inviteBox" hidden>Mã mời (nếu có)<input id="invite" placeholder="Tùy chọn"></label>
+  <button class="main" id="submit" type="submit">Đăng nhập</button>
+  <p id="msg" role="status"></p>
+</form>
+<p class="links">
+  <a href="#dang-nhap">Đăng nhập</a>
+  <a href="#dang-ky">Đăng ký</a>
+  <a href="#quen-mat-khau">Quên mật khẩu</a>
+</p>
 </main>
-
+</div>
+<footer>
+  <span>© 2026 SpeedVPN 4G</span>
+  <a href="index.html#hoi-dap">Liên hệ hỗ trợ</a>
+</footer>
+</div>
 <script>
-const CONFIG = {
-  api: '', // Địa chỉ máy chủ, ví dụ '/api'. Để trống = chế độ xem thử
-  zalo: 'https://zalo.me', // thay bằng link nhóm của bạn
-  telegram: 'https://t.me'
-};
-// tên, giá, thời hạn, loại, dung lượng, Mbps, thiết bị
-const PLANS = [
- ['Trải nghiệm','5.000đ','1 tuần','data','250 GB','150','1'],
- ['Basic','10.000đ','1 tháng','data','1000 GB','175','1'],
- ['Plus','15.000đ','1 tháng','cycle','Không giới hạn','350','2'],
- ['Pro','25.000đ','1 tháng','cycle','Không giới hạn','600','3'],
- ['Family','39.000đ','1 tháng','cycle','Không giới hạn','300','5'],
- ['Lifetime Lite','65.000đ','Vĩnh viễn','data','500 GB','300','3'],
- ['Admin','1.500.000đ','Không giới hạn','cycle','Không giới hạn','1000','Không giới hạn']
-];
+const API = ''; // Địa chỉ máy chủ, ví dụ '/api'. Để trống = chạy thật bằng localStorage
+const USERS_KEY = 'svpn_users';
+const SESSION_KEY = 'svpn_user';
 const $ = id => document.getElementById(id);
 const say = t => $('msg').textContent = t;
-let user = null;
-try { user = JSON.parse(localStorage.getItem('svpn_user')); } catch {}
-
+const makeToken = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const loadUsers = () => {
+  try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch { return []; }
+};
+const saveUsers = list => {
+  try { localStorage.setItem(USERS_KEY, JSON.stringify(list)); } catch {}
+};
+const VIEWS = {
+  'dang-nhap': ['Đăng nhập', 'Mật khẩu', 'Đăng nhập', '/login'],
+  'dang-ky': ['Đăng ký', 'Mật khẩu (ít nhất 6 ký tự)', 'Tạo tài khoản', '/register'],
+  'quen-mat-khau': ['Quên mật khẩu', 'Mật khẩu mới', 'Đổi mật khẩu', '/reset']
+};
+let view;
+let resetCodes = {};
 async function api(path, body) {
-  const r = await fetch(CONFIG.api + path, {method:'POST', credentials:'include',
+  const r = await fetch(API + path, {method:'POST', credentials:'include',
     headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(d.message || 'Máy chủ báo lỗi, hãy thử lại.');
-  return d;
 }
-function setUser(u) {
-  user = u;
-  try { u ? localStorage.setItem('svpn_user', JSON.stringify(u)) : localStorage.removeItem('svpn_user'); } catch {}
-  render();
-}
-function render() {
-  $('hEmail').textContent = user ? user.email : 'Chưa đăng nhập';
-  $('hPlan').textContent = (user && user.plan) ? user.plan : 'Chưa có gói dịch vụ';
-  $('who').textContent = user ? user.email.split('@')[0] : '';
-  $('authBtn').textContent = user ? 'Đăng xuất' : 'Đăng nhập';
-  $('account').textContent = user
-    ? `${user.email}. ${CONFIG.api ? '' : 'Đang ở chế độ xem thử, chưa có gói thật.'}`
-    : 'Bạn chưa đăng nhập.';
-}
-function showPlans(f) {
-  $('plans').innerHTML = PLANS.filter(p => f === 'all' || p[3] === f).map(([n,price,time,,data,speed,dev]) =>
-    `<div class="card"><b>${n}</b><div class="price">${price}</div><p>${time}</p><div class="big">${data}</div><p>Tốc độ khoảng ${speed} Mbps<br>Tối đa ${dev} thiết bị<br>Máy chủ Việt Nam, Singapore, Hong Kong</p><button data-buy="${n}">Đặt mua</button></div>`).join('');
-}
-const openAuth = () => location.href = 'account.html#login';
-$('authBtn').onclick = async () => {
-  if (!user) return openAuth();
-  if (CONFIG.api) await api('/logout', {}).catch(() => {});
-  setUser(null); say('Đã đăng xuất.');
-};
-document.addEventListener('click', async e => {
-  const f = e.target.dataset.f, plan = e.target.dataset.buy;
-  if (f) showPlans(f);
-  if (!plan) return;
-  if (!user) return openAuth();
-  if (!CONFIG.api) return say(`Để mua gói ${plan}, hãy nhắn hỗ trợ ở mục Hỏi đáp.`);
-  try { await api('/orders', {plan}); say('Đã tạo đơn. Gói được kích hoạt sau khi thanh toán.'); }
-  catch (x) { say(x.message); }
-});
-const APPS = {
-  Shadowrocket: u => 'shadowrocket://add/sub://' + btoa(u),
-  Hiddify: u => 'hiddify://import/' + u,
-  v2rayNG: u => 'v2rayng://install-sub?url=' + encodeURIComponent(u),
-  'Clash Meta': u => 'clash://install-config?url=' + encodeURIComponent(u)
-};
-Object.keys(APPS).forEach(name => {
-  const b = document.createElement('button');
-  b.textContent = 'Thêm vào ' + name;
-  b.onclick = () => {
-    const u = $('sub').value.trim();
-    if (!/^https:\/\/[\x21-\x7e]+$/.test(u)) return say('Hãy dán liên kết đăng ký bắt đầu bằng https://');
-    location.href = APPS[name](u);
-  };
-  $('apps').append(b);
-});
 function route() {
-  const id = location.hash.slice(1), page = document.querySelector(`section[id="${id}"]`) ? id : 'home';
-  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === page));
-  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.hash === '#' + page));
+  const h = location.hash.slice(1);
+  view = VIEWS[h] ? h : 'dang-nhap';
+  const [title, passText, action] = VIEWS[view];
+  const reset = view === 'quen-mat-khau', login = view === 'dang-nhap';
+  $('title').textContent = document.title = title;
+  $('passText').textContent = passText;
+  $('submit').textContent = action;
+  $('codeBox').hidden = !reset;
+  $('code').required = reset;
+  $('pass2Box').hidden = login;
+  $('inviteBox').hidden = view !== 'dang-ky';
+  $('pass2').required = !login;
+  $('pass').minLength = 6;
+  $('pass2').minLength = 6;
+  $('pass').autocomplete = login ? 'current-password' : 'new-password';
+  $('pass').value = $('pass2').value = $('code').value = '';
+  document.querySelectorAll('.links a').forEach(a => a.style.fontWeight = a.hash === '#' + view ? '800' : '400');
   say('');
 }
-document.querySelectorAll('form[data-api]').forEach(f => f.onsubmit = async e => {
-  e.preventDefault();
-  if (!user) return openAuth();
-  const data = Object.fromEntries(new FormData(f));
-  if (data.confirm !== undefined && data.confirm !== data.password) return say('Hai mật khẩu mới chưa khớp.');
-  if (!CONFIG.api) return say('Chế độ xem thử: chức năng này cần máy chủ.');
-  try { await api(f.dataset.api, data); f.reset(); say('Đã gửi yêu cầu.'); }
-  catch (x) { say(x.message); }
+document.querySelectorAll('.eye').forEach(b => b.onclick = () => {
+  const i = $(b.dataset.for), show = i.type === 'password';
+  i.type = show ? 'text' : 'password';
+  b.textContent = show ? 'Ẩn' : 'Hiện';
 });
+$('send').onclick = async () => {
+  if (!$('email').reportValidity()) return;
+  const email = $('email').value.trim().toLowerCase();
+  if (!API) {
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    resetCodes[email] = code;
+    $('code').value = code;
+    say(`Mã xác nhận của bạn (chế độ test): ${code}`);
+    return;
+  }
+  $('send').disabled = true;
+  try { await api('/forgot', {email}); say('Nếu email đã đăng ký, mã sẽ được gửi đến.'); }
+  catch (x) { say(x.message); }
+  setTimeout(() => $('send').disabled = false, 60000);
+};
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const email = $('email').value.trim().toLowerCase(), password = $('pass').value;
+  if (password.length < 6) return say('Mật khẩu phải có ít nhất 6 ký tự.');
+  if (view !== 'dang-nhap' && password !== $('pass2').value) return say('Hai mật khẩu chưa khớp.');
+  $('submit').disabled = true;
+  try {
+    if (API) {
+      await api(VIEWS[view][3], {email, password, code:$('code').value, invite:$('invite').value});
+      if (view === 'quen-mat-khau') {
+        location.hash = 'dang-nhap';
+        setTimeout(() => say('Đã đổi mật khẩu. Hãy đăng nhập lại.'), 50);
+      } else {
+        try { localStorage.setItem(SESSION_KEY, JSON.stringify({email})); } catch {}
+        location.href = 'index.html#home';
+      }
+      return;
+    }
+
+    const users = loadUsers();
+    if (view === 'dang-ky') {
+      if (users.some(u => u.email === email)) return say('Email này đã được đăng ký.');
+      const newUser = {
+        email,
+        password,
+        plan: '',
+        planTime: '',
+        balance: 0,
+        orders: [],
+        usedGifts: [],
+        invite: $('invite').value.trim(),
+        subUrl: 'https://speedvpn4g.env.pm/api/v1/sub?token=' + makeToken()
+      };
+      users.push(newUser);
+      saveUsers(users);
+      localStorage.setItem(SESSION_KEY, JSON.stringify(newUser));
+      location.href = 'index.html#home';
+    } else if (view === 'dang-nhap') {
+      const found = users.find(u => u.email === email && u.password === password);
+      if (!found) return say('Sai email hoặc mật khẩu. Nếu chưa có tài khoản hãy bấm Đăng ký.');
+      localStorage.setItem(SESSION_KEY, JSON.stringify(found));
+      location.href = 'index.html#home';
+    } else if (view === 'quen-mat-khau') {
+      const code = $('code').value.trim();
+      if (!resetCodes[email] || resetCodes[email] !== code) {
+        return say('Mã xác nhận chưa đúng. Hãy bấm "Gửi mã" trước.');
+      }
+      const idx = users.findIndex(u => u.email === email);
+      if (idx === -1) return say('Không tìm thấy tài khoản với email này.');
+      users[idx].password = password;
+      saveUsers(users);
+      delete resetCodes[email];
+      location.hash = 'dang-nhap';
+      setTimeout(() => say('Đã đổi mật khẩu thành công. Hãy đăng nhập lại.'), 50);
+    }
+  } catch (x) {
+    say(x.message);
+  } finally {
+    $('submit').disabled = false;
+  }
+};
 addEventListener('hashchange', route);
-$('zalo2').href = CONFIG.zalo; $('tele2').href = CONFIG.telegram;
-$('zalo').href = CONFIG.zalo; $('tele').href = CONFIG.telegram;
-showPlans('all'); render(); route();
+route();
 </script>
 </body>
 </html>
