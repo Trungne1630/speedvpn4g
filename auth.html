@@ -23,7 +23,7 @@ input{width:100%;font:inherit;background:#1e212a;color:inherit;border:1px solid 
 .row{display:flex;gap:8px;align-items:center}
 .row input{margin:0;min-width:0}
 .field{margin-top:4px;position:relative}
-.eye{position:absolute;right:6px;top:7px;background:none;border:0;color:#9fc0ff;font:600 12px inherit;cursor:pointer;padding:6px}
+.eye{position:absolute;right:6px;top:7px;background:none;border:0;color:#9fc0ff;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;padding:6px}
 button.main{width:100%;font:600 14px "Be Vietnam Pro",system-ui,sans-serif;background:#2563d9;color:#fff;border:0;border-radius:8px;padding:11px;margin-top:6px;cursor:pointer}
 button.ghost{background:none;border:1px solid #626c85;border-radius:8px;color:inherit;padding:10px 16px;cursor:pointer;white-space:nowrap}
 button:disabled{opacity:.6}
@@ -86,6 +86,7 @@ function route() {
   $('pass2').required = !login;
   $('pass').autocomplete = login ? 'current-password' : 'new-password';
   $('pass').value = $('pass2').value = $('code').value = '';
+  document.querySelectorAll('.links a').forEach(a => a.style.fontWeight = a.hash === '#' + view ? '800' : '400');
   say('');
 }
 document.querySelectorAll('.eye').forEach(b => b.onclick = () => {
