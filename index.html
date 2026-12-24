@@ -1383,4 +1383,103 @@
         }
     </script>
 </body>
+    <script>
+(() => {
+const USERS = 'svpn4g_os_users', SESSION = 'svpn4g_os_session';
+const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+const hash = async (email, pass) => Array.from(new Uint8Array(
+  await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email + ':' + pass))),
+  b => b.toString(16).padStart(2, '0')).join('');
+
+// Đổi mật khẩu cũ đang lưu dạng chữ thường
+async function migrate() {
+  const users = read(USERS, []);
+  for (const u of users) if (u.pass) { u.hash = await hash(u.email, u.pass); delete u.pass; }
+  write(USERS, users);
+  const s = read(SESSION, null);
+  if (s) { delete s.pass; write(SESSION, s); }
+}
+const ready = migrate();
+
+// Bỏ cửa sổ đăng nhập lúc mới vào web
+document.getElementById('auth-modal')?.remove();
+window.openGatePage = () => {};
+window.guardAuthenticatedAction = () => true;
+
+function needLogin() {
+  const u = read(SESSION, null);
+  if (!u) { goPage('account'); toast('Vui lòng đăng nhập trước.'); }
+  return u;
+}
+
+window.setAccountMode = m => applyAuthModeUI('acc', m);
+window.onAccountSubmit = (e, mode) => {
+  e.preventDefault();
+  const val = id => document.getElementById(id).value;
+  const p = mode === 'register' ? 'acc-reg-' : 'acc-';
+  authAction(mode, '', val(p + 'email'), val(p + 'pass'),
+    mode === 'register' ? val('acc-reg-pass2') : '', 'acc-err-' + mode);
+};
+window.authAction = async (mode, name, email, pass, pass2, errId) => {
+  await ready;
+  const fail = m => { const el = document.getElementById(errId); el.textContent = m; el.style.display = 'block'; };
+  email = email.trim().toLowerCase();
+  if (!email || pass.length < 6) return fail('Nhập email và mật khẩu từ 6 ký tự.');
+  const users = read(USERS, []);
+  const h = await hash(email, pass);
+  let user = users.find(x => x.email === email);
+  if (mode === 'register') {
+    if (pass !== pass2) return fail('Mật khẩu nhập lại không khớp.');
+    if (user) return fail('Email này đã được đăng ký.');
+    user = { email, hash: h, plan: '', subUrl: '' };
+    write(USERS, [...users, user]);
+  } else if (!user || user.hash !== h) return fail('Sai email hoặc mật khẩu.');
+  write(SESSION, { email, plan: user.plan, subUrl: user.subUrl });
+  document.getElementById(errId).style.display = 'none';
+  syncUI();
+  toast(mode === 'register' ? 'Đăng ký thành công.' : 'Đăng nhập thành công.');
+};
+window.sendResetCode = window.onForgotSubmit = e => {
+  e?.preventDefault?.();
+  toast('Để đặt lại mật khẩu, vui lòng liên hệ hỗ trợ.');
+};
+window.buyPlan = label => { if (needLogin()) toast('Để mua ' + label + ', vui lòng liên hệ hỗ trợ.'); };
+
+// Liên kết đăng ký gói: do máy chủ cấp, hoặc người dùng tự dán vào
+function subLink() {
+  const u = needLogin();
+  if (!u) return null;
+  // bỏ liên kết giả mà mã cũ tự tạo
+  if (u.subUrl && !u.subUrl.includes('speedvpn4g.env.pm/api/v1/sub?token=')) return u.subUrl;
+  const url = (prompt('Dán liên kết đăng ký gói (https://...)') || '').trim();
+  if (!/^https:\/\/[\x21-\x7e]+$/.test(url)) { toast('Chưa có liên kết hợp lệ.'); return null; }
+  u.subUrl = url; write(SESSION, u);
+  write(USERS, read(USERS, []).map(x => x.email === u.email ? { ...x, subUrl: url } : x));
+  return url;
+}
+const enc = encodeURIComponent;
+const APPS = {
+  shadowrocket: u => 'shadowrocket://add/sub://' + btoa(u),
+  stash: u => 'stash://install-config?url=' + enc(u),
+  surge: u => 'surge:///install-config?url=' + enc(u),
+  quantumultx: u => 'quantumult-x:///add-resource?remote-resource=' + enc(JSON.stringify({ server_remote: [u + ', tag=SpeedVPN'] })),
+  hiddify: u => 'hiddify://import/' + u,
+  v2rayng: u => 'v2rayng://install-sub?url=' + enc(u),
+  clash: u => 'clash://install-config?url=' + enc(u),
+  singbox: u => 'sing-box://import-remote-profile?url=' + enc(u)
+};
+window.importApp = app => { const u = subLink(); if (u) location.href = APPS[app](u); };
+window.copySubLink = async () => {
+  const u = subLink();
+  if (!u) return;
+  try { await navigator.clipboard.writeText(u); toast('Đã sao chép liên kết.'); }
+  catch { prompt('Sao chép liên kết này:', u); }
+};
+window.openQr = () => alert('Shadowrocket là ứng dụng trả phí, bạn nên mua bằng Apple ID của mình. Nếu dùng ID được cấp, chỉ đăng nhập trong App Store, không đăng nhập iCloud.');
+document.querySelectorAll('.dash-quick-btn[onclick="copySubLink()"] span:last-child')
+  .forEach(s => s.textContent = 'Sao chép liên kết');
+})();
+</script>
+
 </html>
