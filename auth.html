@@ -53,7 +53,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border
 <p class="links"><a href="#dang-nhap">Đăng nhập</a><a href="#dang-ky">Đăng ký</a><a href="#quen-mat-khau">Quên mật khẩu</a></p>
 </main>
 </div>
-<footer><span>© 2026 SpeedVPN 4G</span><a href="speedvpn4g.html#hoi-dap">Liên hệ hỗ trợ</a></footer>
+<footer><span>© 2026 SpeedVPN 4G</span><a href="index.html#hoi-dap">Liên hệ hỗ trợ</a></footer>
 </div>
 <script>
 const API = ''; // Địa chỉ máy chủ, ví dụ '/api'. Để trống = chế độ xem thử
@@ -115,7 +115,7 @@ $('form').onsubmit = async e => {
       setTimeout(() => say('Đã đổi mật khẩu. Hãy đăng nhập lại.'));
     } else {
       try { localStorage.setItem('svpn_user', JSON.stringify({email})); } catch {}
-      location.href = 'speedvpn4g.html#tai-khoan';
+      location.href = 'index.html#home';
     }
   } catch (x) { say(x.message); }
   $('submit').disabled = false;
